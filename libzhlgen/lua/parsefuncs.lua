@@ -635,7 +635,8 @@ for _,v in pairs(structs) do
     for k,f in pairs(v.fields) do
         if not isDirective(f) then
             local cname = f:cname()
-            if not f:isPointer() and structs[cname] and (f.name == "_entity" or f.name == "_base") then
+            if not f:isPointer() and structs[cname] and 
+                (f.name == "_entity" or f.name == "_base" or f.name == "_targetable" or f.name == "_drone" or f.name == "_collideable") then
                 -- inheritance
                 if v.inherits == nil then
                     v.inherits = {}
