@@ -639,8 +639,7 @@ for _,v in pairs(structs) do
         if not isDirective(f) then
             local cname = f:cname()
             if not f:isPointer() and structs[cname] and 
-                (f.name == "_entity" or f.name == "_base" or f.name == "_targetable" or f.name == "_drone" or f.name == "_collideable" or f.name == "_shipObj" or f.name == "_shipObject" or f.name == "_selectable") then
-                -- inheritance
+                (f.name == "_entity" or f.name == "_base" or f.name == "_shipObject" or f.name == "_selectable") then --or f.name == "_collideable" or f.name == "_targetable" or f.name == "_drone" or f.name == "_shipObj"
                 if v.inherits == nil then
                     v.inherits = {}
                 end
