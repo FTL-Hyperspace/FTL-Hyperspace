@@ -1123,13 +1123,13 @@ HOOK_METHOD(CrewDrone, OnLoop, () -> void)
     LOG_HOOK("HOOK_METHOD -> CrewDrone::OnLoop -> Begin (CustomDrones.cpp)\n")
     if (CustomCrewManager::GetInstance()->IsRace(species) && CustomCrewManager::GetInstance()->GetDefinition(species)->droneMoveFromManningSlot)
     {
-        SetFrozen(_drone.deployed && !_drone.powered);
+        SetFrozen(Drone::deployed && !Drone::powered);
 
         ShipGraph *shipGraph = ShipGraph::GetShipInfo(currentShipId);
 
         if (currentSlot.slotId != -1 && currentSlot.roomId != -1 && !intruder)
         {
-            if (_drone.deployed && !_drone.powered && shipGraph->rooms[currentSlot.roomId]->primarySlot == currentSlot.slotId)
+            if (Drone::deployed && !Drone::powered && shipGraph->rooms[currentSlot.roomId]->primarySlot == currentSlot.slotId)
             {
                 bFrozenLocation = false;
             }
