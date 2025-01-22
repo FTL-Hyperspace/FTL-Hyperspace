@@ -620,7 +620,7 @@ for _,v in pairs(structs) do
     v.dependencies = {}
 end
 
-for _, v in pairs(structs) do
+for _,v in pairs(structs) do
     -- nested classes
     if v.parent then
         local ps = structs[v.parent:cname()]
@@ -631,7 +631,7 @@ for _, v in pairs(structs) do
             error(string.format("namespaces not supported yet (%s)", v.parent:cname()))
         end
     end
-
+    
     -- track indices of fields to remove
     local removeIndices = {}
 
@@ -653,30 +653,19 @@ for _, v in pairs(structs) do
             processField(f, v)
         end
     end
-
+    
     if v.vtable then
-        for _, f in ipairs(v.vtable.fields) do
+        for _,f in ipairs(v.vtable.fields) do
             processField(f, v)
         end
     end
-
-    -- Sort indices in descending order before removing, so we don't mess up the positions
+    
+    -- sort indices in descending order before removing, so we don't mess up the positions
     table.sort(removeIndices, function(a, b) return a > b end)
 
-    -- Remove fields at the specific indices
+    -- remove fields at the specific indices
     for _, index in ipairs(removeIndices) do
         table.remove(v.fields, index)
-    end
-
-    -- Adjust the inheritanceFields order if needed: https://stackoverflow.com/questions/17328921/what-effect-does-the-order-of-inheritance-have-for-multiple-base-classes
-    if #inheritanceFields >= 3 then
-        -- Swap the second and third entries
-        inheritanceFields[2], inheritanceFields[3] = inheritanceFields[3], inheritanceFields[2]
-    end
-
-    -- Add adjusted inheritanceFields to v.inherits
-    for _, f in ipairs(inheritanceFields) do
-        table.insert(v.inherits, f)
     end
 end
 
