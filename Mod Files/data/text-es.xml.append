@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="es">Incrementa la capacidad de Aumentos en 1.</text>
 <text name="aug_CARGO_SLOT_title" language="es">Capacidad de Carga</text>
 <text name="aug_CARGO_SLOT_desc" language="es">Incrementa el espacio de carga en 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="es">PROTOTIPO</text>
+<text name="aug_HS_DUMMYAUG_desc" language="es">Has intentado añadir un aumento que no existe?</text>
 <text name="crew_ghost_desc" language="es">Espectros de antiguos tripulantes.</text>
 <text name="crew_ghost_title" language="es">Espectro</text>
 <text name="crew_ghost_short" language="es">Espectro</text>

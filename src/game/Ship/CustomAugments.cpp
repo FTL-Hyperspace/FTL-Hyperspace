@@ -461,7 +461,6 @@ HOOK_METHOD(BlueprintManager, GetAugmentBlueprint, (const std::string &name) -> 
         if (name == kv.first)
         {
             return super(name);
-            break;
         }
     }
     return super("HS_DUMMYAUG"); // return dummy aug if invalid ID provided, allowing the player to remove it

@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="pl">Zwiększa ilość miejsc na wspomagania o 1.</text>
 <text name="aug_CARGO_SLOT_title" language="pl">Pojemność Ładowni</text>
 <text name="aug_CARGO_SLOT_desc" language="pl">Zwiększa ilość miejsc w ładowni o 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="pl">ZAŚLEPKA</text>
+<text name="aug_HS_DUMMYAUG_desc" language="pl">Czy spróbowałeś dodać ulepszenie, które nie istnieje?</text>
 <text name="crew_ghost_desc" language="pl">Duchy przeszłych załóg.</text>
 <text name="crew_ghost_title" language="pl">Duch</text>
 <text name="crew_ghost_short" language="pl">Duch</text>

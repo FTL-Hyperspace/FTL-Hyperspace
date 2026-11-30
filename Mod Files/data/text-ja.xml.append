@@ -20,6 +20,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="ja">拡張機能スロットを１増やす。</text>
 <text name="aug_CARGO_SLOT_title" language="ja">貨物容量</text>
 <text name="aug_CARGO_SLOT_desc" language="ja">貨物スロットを１増やす。</text>
+<text name="aug_HS_DUMMYAUG_title" language="ja">ダミー</text>
+<text name="aug_HS_DUMMYAUG_desc" language="ja">存在しない拡張機能です。打ち間違えましたか？</text>
 <text name="crew_ghost_desc" language="ja">過去のクルーの亡霊。</text>
 <text name="crew_ghost_title" language="ja">ゴースト</text>
 <text name="crew_ghost_short" language="ja">ゴースト</text>

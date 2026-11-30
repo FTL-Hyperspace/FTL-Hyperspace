@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="fr">Augmente le nombre d'emplacements d'amélioration de 1.</text>
 <text name="aug_CARGO_SLOT_title" language="fr">Capacité de Cargo</text>
 <text name="aug_CARGO_SLOT_desc" language="fr">Augmente le nombre d'emplacements du cargo de 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="fr">CHOSE</text>
+<text name="aug_HS_DUMMYAUG_desc" language="fr">Êtes-vous en train d'essayer d'ajouter une amélioration qui n'existe pas ?</text>
 <text name="crew_ghost_desc" language="fr">Fantome d'un défun.</text>
 <text name="crew_ghost_title" language="fr">Fantome</text>
 <text name="crew_ghost_short" language="fr">Fantome</text>

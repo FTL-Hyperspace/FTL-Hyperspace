@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="ru">Увеличивает слоты модулей на 1.</text>
 <text name="aug_CARGO_SLOT_title" language="ru">Вместимый груз</text>
 <text name="aug_CARGO_SLOT_desc" language="ru">Увеличивает слоты груза на 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="ru">МУЛЯЖ</text>
+<text name="aug_HS_DUMMYAUG_desc" language="ru">Вы пытались добавить несуществующий модуль?</text>
 <text name="crew_ghost_desc" language="ru">Призраки прошлого экипажа.</text>
 <text name="crew_ghost_title" language="ru">Призрак</text>
 <text name="crew_ghost_short" language="ru">Призрак</text>
