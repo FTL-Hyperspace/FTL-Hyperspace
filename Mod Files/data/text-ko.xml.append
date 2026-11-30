@@ -29,9 +29,7 @@
 <text name="crew_ghost_power_3" language="ko">문을 통과할 수 있음</text>
 <text name="no_time_sector" language="ko">성도를 조사하다가 시간이 없으니 빠르게 다음 구역으로 가야 한다는 사실을 깨달았습니다! 퀘스트는 나중으로 미뤄둡시다.</text>
 <!-- Misc Text -->
-<mod:findName type="text" name="no_type_c" language="ko">
-  <mod:setValue>격납고 빔</mod:setValue>
-</mod:findName>
+<text name="no_type_c" language="ko"> 함선 없음</text>
 <mod:findName type="text" name="window_title" language="ko">
   <mod:setValue>FTL: Hyperspace</mod:setValue>
 </mod:findName>
@@ -62,9 +60,7 @@
 <mod:findName type="text" name="power_ready" language="ko">
   <mod:setValue>준비됨: 클릭 시 특수 능력을 사용해 선실을 봉쇄합니다</mod:setValue>
 </mod:findName>
-<mod:findName type="text" name="power_not_ready" language="ko">
-  <mod:setValue>사용불가: 능력 충전중 (초상화 왼편에서 충전량을 확인하세요)</mod:setValue>
-</mod:findName>
+<text name="power_not_ready" language="ko">사용불가: 능력 충전중 (초상화 왼편에서 충전량을 확인하세요)</text>
 <text name="power_not_ready_generic" language="ko">사용불가</text>
 <text name="power_not_ready_player_ship" language="ko">사용불가: 플레이어 함선에 있지 않음</text>
 <text name="power_not_ready_enemy_ship" language="ko">사용불가: 적 함선에 있지 않음</text>
@@ -87,7 +83,6 @@
 <text name="power_not_ready_max_health" language="ko">사용불가: 체력이 \1 보다 많음</text> <!-- \1 is max health req -->
 <text name="power_not_ready_system_damaged" language="ko">사용불가: 손상되지 않은 시스템</text>
 <text name="power_not_ready_mind_enemy" language="ko">사용불가: 적이 조종 중</text>
-<text name="power_not_ready_teleporting" language="ko">사용불가: 순간이동 중에 변신할 수 없음</text>
 <text name="power_not_ready_charges" language="ko">사용불가: 충전 횟수 고갈</text>
 <text name="power_not_ready_silenced" language="ko">사용불가: 침묵</text>
 <text name="power_not_ready_burning" language="ko">사용불가: 불붙음</text>
@@ -271,7 +266,7 @@ For: "temporal_tooltip", "temporal_arm_speed", "temporal_arm_slow"
 <text name="crewlist_more" language="ko"> 외 다수</text>  <!-- Placed at the end of the total crew when they need to be shortened in the credits -->
 <text name="thank_ai" language="ko">정교한 내장 AI가 조종하고 있습니다.</text>
 <text name="font" language="ko">Half-Life 1 + 2의 폰트는 freakyfonts.de로부터 허락을 받고 사용되었습니다.</text>
-<text name="font_halflive" language="ko">Half-Life 1 + 2의 폰트는 freakyfonts.de로부터 허락을 받고 사용되었습니다.</text>
+<text name="font_halflife" language="ko">Half-Life 1 + 2의 폰트는 freakyfonts.de로부터 허락을 받고 사용되었습니다.</text>
 <text name="font_dotgothic" language="ko">'DotGothic' 폰트는 Fontworks Inc.의 라이센스 하에 사용되었습니다.</text>
 <text name="credits_loc_ko" language="ko">한국 커뮤니티 번역</text>
 <text name="credits_loc_ko_names" language="ko">H20, nedsociety</text>
