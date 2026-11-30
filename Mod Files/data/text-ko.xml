@@ -2823,7 +2823,7 @@
 <text name="fleet_speed" language="ko">함대 추격이 \1 도약 빨라짐</text>
 <text name="fleet_speed_1" language="ko">함대 추격이 한 도약 빨라짐</text>
 <text name="folder" language="ko">(자세한 내용은 License 폴더나 readme 파일을 참고하세요)</text>
-<text name="font" language="ko">Half-Life 1 + 2' fonts used with permission from freakyfonts.de</text>
+<text name="font_dotgothic" language="ko">'DotGothic' 폰트는 Fontworks Inc.의 라이센스 하에 사용되었습니다.</text>
 <text name="frame_limit" language="ko">프레임 제한: \1</text>
 <text name="free_drone" language="ko">구매시 무료 증정: \1</text>
 <text name="freetype" language="ko">The FreeType Project (c) 1996-2002, 2006 by David Turner, Robert Wilhelm과 Werner Lemberg</text>
@@ -2952,7 +2952,7 @@
 <text name="hotkey" language="ko">단축키: \1</text>
 <text name="hotkey_activate_battery" language="ko">배터리 활성화</text>
 <text name="hotkey_activate_cloak" language="ko">은폐 활성화</text>
-<text name="hotkey_aim_artillery" language="ko">함포 전력공급</text>
+<text name="hotkey_artillery" language="ko">함포 전력공급</text>
 <text name="hotkey_autofire" language="ko">자동사격 토글</text>
 <text name="hotkey_cloaking" language="ko">은폐장 전력공급</text>
 <text name="hotkey_close" language="ko">전체 문 폐쇄</text>
@@ -5164,7 +5164,6 @@
 <text name="zoltan" language="ko">- 졸탄 추가 전력</text>
 <text name="zoltan_rearrange_drone" language="ko">졸탄 추가 전력: 언제나 첫 번째 슬롯에 있는 드론에 공급됩니다.</text>
 <text name="zoltan_rearrange_weapon" language="ko">졸탄 추가 전력: 언제나 첫 번째 슬롯에 있는 무기에 공급됩니다.</text>
-<text name="continue" language="ko">계속...</text>
 
 </FTL>
 
