@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="it">Aumenta gli slot accessori di 1.</text>
 <text name="aug_CARGO_SLOT_title" language="it">Espansione stiva</text>
 <text name="aug_CARGO_SLOT_desc" language="it">Aumenta gli slot della stiva di 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="it">VUOTO</text>
+<text name="aug_HS_DUMMYAUG_desc" language="it">Hai provato ad aggiungere un accessorio che non esiste?</text>
 <text name="crew_ghost_desc" language="it">Fantasmi dell'equipaggio del passato.</text>
 <text name="crew_ghost_title" language="it">Fantasma</text>
 <text name="crew_ghost_short" language="it">Fant.</text>

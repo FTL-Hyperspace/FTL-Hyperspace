@@ -20,6 +20,8 @@
 <text name="aug_AUGMENT_SLOT_title" language="pt">Capacidade De Reforço</text>
 <text name="aug_AUGMENT_SLOT_desc" language="pt">Aumenta o número de espaços para reforços por 1.</text>
 <text name="aug_CARGO_SLOT_title" language="pt">Capacidade De Carga</text>
+<text name="aug_HS_DUMMYAUG_title" language="pt">NULO</text>
+<text name="aug_HS_DUMMYAUG_desc" language="pt">Você tentou adicionar um reforço que não existe?</text>
 <text name="crew_ghost_desc" language="pt">Fantasmas da tripulação do passado.</text>
 <text name="crew_ghost_title" language="pt">Fantasma</text>
 <text name="crew_ghost_short" language="pt">Fantasma</text>
