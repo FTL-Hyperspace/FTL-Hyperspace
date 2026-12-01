@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="zh-Hans">提高1件战舰可容纳的部件量。</text>
 <text name="aug_CARGO_SLOT_title" language="zh-Hans">货舱容量</text>
 <text name="aug_CARGO_SLOT_desc" language="zh-Hans">提高1件货舱的可容纳量。</text>
+<text name="aug_HS_DUMMYAUG_title" language="zh-Hans">占位符</text>
+<text name="aug_HS_DUMMYAUG_desc" language="zh-Hans">你是否尝试添加一个不存在的增强部件？</text>
 <text name="crew_ghost_desc" language="zh-Hans">死去船员的鬼魂。</text>
 <text name="crew_ghost_title" language="zh-Hans">鬼魂</text>
 <text name="crew_ghost_short" language="zh-Hans">鬼魂</text>

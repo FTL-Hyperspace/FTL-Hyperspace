@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="ko">보조장비 슬롯이 한 칸 늘어납니다.</text>
 <text name="aug_CARGO_SLOT_title" language="ko">창고 확장기</text>
 <text name="aug_CARGO_SLOT_desc" language="ko">창고 슬롯이 한 칸 늘어납니다.</text>
+<text name="aug_HS_DUMMYAUG_title" language="ko">임시 보조장비</text>
+<text name="aug_HS_DUMMYAUG_desc" language="ko">존재하지 않는 보조 장비를 추가하려 시도했나요?</text>
 <text name="crew_ghost_desc" language="ko">떠나버린 선원의 유령.</text>
 <text name="crew_ghost_title" language="ko">고스트</text>
 <text name="crew_ghost_short" language="ko">Ghost</text>
