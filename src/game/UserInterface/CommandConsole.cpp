@@ -402,6 +402,13 @@ bool CommandConsole::RunCommand(CommandGui *commandGui, const std::string& cmd)
 
         return true;
     }
+    if (cmdName == "AUG" && command.length() > 3)
+    {
+        std::string augName = boost::trim_copy(command.substr(4));
+        AugmentBlueprint *augBlueprint = G_->GetBlueprints()->GetAugmentBlueprint(augName);
+        commandGui->equipScreen.AddAugment(augBlueprint, true, false);
+        return true;
+    }
 
     return false;
 }
@@ -419,14 +426,6 @@ HOOK_METHOD(CommandGui, KeyDown, (SDLKey key, bool shiftHeld) -> void)
     if (!menu_pause && key == Settings::GetHotkey("speed"))
     {
         speedEnabled = !speedEnabled;
-    }
-
-    auto custom = CustomOptionsManager::GetInstance();
-    if (key == Settings::GetHotkey("info"))
-    {
-        custom->altMode = !custom->altMode;
-        custom->altModeChanged = true;
-        G_->GetSoundControl()->PlaySoundMix(custom->altMode ? "moreInfoOn" : "moreInfoOff", -1.f, false);
     }
 
     if (console->enabled && key == Settings::GetHotkey("console"))
