@@ -64,11 +64,11 @@
   <mod:setValue>Ausweichen +\1%</mod:setValue>
 </mod:findName>
 <text name="free_missile_chance" language="de">Chance keine Rakete zu verbrauchen: \1%</text>
-<text name="erosion_chance">Erosionschance: \1%</text>
+<text name="erosion_chance" language="de">Erosionschance: \1%</text>
 <text name="crew_statboost_chance" language="de">Verletzungschance: \1%</text>
-<text name="room_statboost_chance">Raumeffektchance: \1%</text>
+<text name="room_statboost_chance" language="de">Raumeffektchance: \1%</text>
 <text name="crew_spawn_chance" language="de">Chance Crew zu spawnen: \1%</text>
-<text name="erosion_effect">Erosion: \1 (\2 Sekunden)</text>
+<text name="erosion_effect" language="de">Erosion: \1 (\2 Sekunden)</text>
 <text name="augment_no_effect" language="de">Dieser Ausbau wird in Kombination mit diesem keinen Effekt aufweisen: </text>
 <text name="seed_prompt" language="de">Seed</text>
 <text name="seed_prompt_disabled" language="de">Seeds deaktiviert</text>
@@ -103,7 +103,6 @@
 <text name="power_not_ready_max_health" language="de">Nicht bereit: Gesundheit ist über \1</text>
 <text name="power_not_ready_system_damaged" language="de">Nicht bereit: Kein beschädigtes System im Raum</text>
 <text name="power_not_ready_mind_enemy" language="de">Nicht bereit: Feind hat die Kontrolle</text>
-<text name="power_not_ready_teleporting" language="de">Nicht bereit: Verwandlung während Teleport nicht möglich</text>
 <text name="power_not_ready_charges" language="de">Nicht bereit: Nicht geladen</text>
 <text name="power_not_ready_silenced" language="de">Nicht bereit: Gestummt</text>
 <text name="power_not_ready_burning" language="de">Nicht bereit: Brennt</text>
@@ -159,7 +158,7 @@
 <text name="shot_radius" language="de">Schussradius: \1</text>
 <text name="shot_radius_angular" language="de">Schussradius: \1 grad</text>
 <text name="beam_length" language="de">Strahllänge: \1</text>
-<text name="pinpoint">Akupunktur</text> <!--No german word exists here so I gave it a bit different name that fits is very good-->
+<text name="pinpoint" language="de">Akupunktur</text> <!--No german word exists here so I gave it a bit different name that fits is very good-->
 <text name="swipe_speed" language="de">Strahlgeschwindigkeit: \1</text>
 <text name="max_shots" language="de">Max. Schüsse: \1</text>
 <text name="redesigned_double_damage" language="de">Doppelter Hüllenschaden auf Räumen ohne System oder Subsystem.</text>
@@ -195,16 +194,16 @@
 <text name="defense_solid_enemy" language="de">Abwehrdrohne:\nSchießt Asteroiden, Raketen und Drohnen ab. Kann deaktiviert werden, indem du die feindliche Drohnensteuerung beschädigst.</text>
 <text name="defense_all_friendly" language="de">Eigene Abwehrdrohne:\nSchießt sämtliche Projektile und Drohnen ab. Funktioniert solange sie nicht getroffen wird oder du springst.</text>
 <text name="defense_all_enemy" language="de">Abwehrdrohne:\nSchießt sämtliche Projektile und Drohnen ab. Kann deaktiviert werden, indem du die feindliche Drohnensteuerung beschädigst.</text>
-<text name="hotkey_weapon1">Waffen/Drohnen Slot 1</text>
-<text name="hotkey_weapon2">Waffen/Drohnen Slot 2</text>
-<text name="hotkey_weapon3">Waffen/Drohnen Slot 3</text>
-<text name="hotkey_weapon4">Waffen/Drohnen Slot 4</text>
-<text name="hotkey_drone1">Waffen/Drohnen Slot 5</text>
-<text name="hotkey_drone2">Waffen/Drohnen Slot 6</text>
-<text name="hotkey_drone3">Waffen/Drohnen Slot 7</text>
-<text name="hotkey_drone4">Waffen/Drohnen Slot 8</text>
-<text name="hotkey_drone5">Waffen/Drohnen Slot 9</text>
-<text name="hotkey_drone6">Waffen/Drohnen Slot 10</text>
+<text name="hotkey_weapon1" language="de">Waffen/Drohnen Slot 1</text>
+<text name="hotkey_weapon2" language="de">Waffen/Drohnen Slot 2</text>
+<text name="hotkey_weapon3" language="de">Waffen/Drohnen Slot 3</text>
+<text name="hotkey_weapon4" language="de">Waffen/Drohnen Slot 4</text>
+<text name="hotkey_drone1" language="de">Waffen/Drohnen Slot 5</text>
+<text name="hotkey_drone2" language="de">Waffen/Drohnen Slot 6</text>
+<text name="hotkey_drone3" language="de">Waffen/Drohnen Slot 7</text>
+<text name="hotkey_drone4" language="de">Waffen/Drohnen Slot 8</text>
+<text name="hotkey_drone5" language="de">Waffen/Drohnen Slot 9</text>
+<text name="hotkey_drone6" language="de">Waffen/Drohnen Slot 10</text>
 <text name="hotkey_speed" language="de">Aktiviere Speedhack</text>
 <text name="hotkey_console" language="de">Öffne Konsole</text>
 <text name="hotkey_info" language="de">Aktiviere Extra Info</text>
@@ -266,14 +265,14 @@ Taste: \1</text>
   <mod:setValue> </mod:setValue>
 </mod:findName>
 <!--Neutral ASB text-->
-<text name="warning_pds_all">NEUTRAL!</text>
+<text name="warning_pds_all" language="de">NEUTRAL!</text>
 <text name="tooltip_PDS_FLEET_ALL" language="de">Die Anti-Schiff Batterien der Flotte feuern auf alle Schiffe im Signalpunkt.</text>
 <text name="tooltip_PDS_FLEET_ENEMY" language="de">Die Anti-Schiff Batterien der Flotte feuern auf deine Gegner.</text>
 
 <text name="tooltip_purchase_limit" language="de">Anzahl der verbleibenden Käufe, Objekte und Reparaturen ausgeschlossen.</text>
 <!--Credits-->
-<text name="crewlist_more" language="it"> und mehr</text>
-<text name="thank_ai">Gesteuert durch die präzise verbaute KI</text>
+<text name="crewlist_more" language="de"> und mehr</text>
+<text name="thank_ai" language="de">Gesteuert durch die präzise verbaute KI</text>
 <text name="font" language="de">"Half-Life 1 + 2"-Schriften mit freundlicher Genehmigung durch freakyfonts.de</text>
 <text name="font_halflife" language="de">"Half-Life 1 + 2"-Schriften mit freundlicher Genehmigung durch freakyfonts.de</text>
 <text name="font_dotgothic" language="de">"DotGothic"-Schriften unter Lizens von Fontworks Inc. genutz</text>
@@ -340,3 +339,7 @@ Taste: \1</text>
 <text name="tooltip_supergrid" language="de">Erweiterte Knotenansicht: \nZeige alle Verknüpfungen auf der Sektorkarte.</text>
 
 <text name="tooltip_bugreport" language="de">Drücke um einen Fehler zu melden.</text>
+<text name="hangar_achievements_title_custom" language="de">Schiffserfolge</text>
+<text name="hangar_achievements_title_default" language="de">Schiffserfolge</text>
+<text name="hangar_no_ship_achievements" language="de">Keine Schiffserfolge</text>
+<text name="hangar_achievements_title_filter" language="de">Siegarten filtern</text>
