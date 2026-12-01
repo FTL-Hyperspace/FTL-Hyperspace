@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="de">Erhöht die Menge an Ausbauplätzen um 1.</text>
 <text name="aug_CARGO_SLOT_title" language="de">Frachtkapazität</text>
 <text name="aug_CARGO_SLOT_desc" language="de">Vergrößert den Frachtraum um einen Platz.</text>
+<text name="aug_HS_DUMMYAUG_title" language="de">PATZHALTER</text>
+<text name="aug_HS_DUMMYAUG_desc" language="de">Hast du versucht einen Ausbau hinzuzufügen den es nicht gibt?</text>
 <text name="crew_ghost_desc" language="de">Geister der vergangenen Crew.</text>
 <text name="crew_ghost_title" language="de">Geist</text>
 <text name="crew_ghost_short" language="de">Geist</text>

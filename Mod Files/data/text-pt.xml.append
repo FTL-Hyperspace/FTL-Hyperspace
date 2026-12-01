@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="pt">Aumenta o número de espaços para reforços por 1.</text>
 <text name="aug_CARGO_SLOT_title" language="pt">Capacidade De Carga</text>
 <text name="aug_CARGO_SLOT_desc" language="pt">Aumenta o número de espaços para carga por 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="pt">NULO</text>
+<text name="aug_HS_DUMMYAUG_desc" language="pt">Você tentou adicionar um reforço que não existe?</text>
 <text name="crew_ghost_desc" language="pt">Fantasmas da tripulação do passado.</text>
 <text name="crew_ghost_title" language="pt">Fantasma</text>
 <text name="crew_ghost_short" language="pt">Fantasma</text>
@@ -323,7 +325,7 @@ Tecla: \1</text> <!-- \1 is more info hotkey -->
 <text name="shields_6" language="pt">7 Barreiras</text>
 <text name="shields_7" language="pt">8 Barreiras</text>
 
-<text name="max_augments" language="pt">Sua nave só pode ter \1 reforços.</text>
+<text name="max_augments" language="pt">Sua nave só pode suportar \1 reforço.</text>
 <text name="shot_limit" language="pt">Limite de Tiros da Arma: \1</text>
 <text name="shots_remaining" language="pt">Tiros: \1</text>
 <text name="warning_shot_limit" language="pt">LIMITE DE TIROS ALCANÇADO</text>
@@ -350,3 +352,4 @@ Tecla: \1</text> <!-- \1 is more info hotkey -->
 <text name="tooltip_supergrid" language="pt">Visão avançada dos sinais: \nMostra todas as conexões no mapa do setor se ativado.</text>
 
 <text name="tooltip_bugreport" language="pt">Clique aqui para reportar um erro.</text>
+<text name="aug_CARGO_SLOT_desc" language="pt">Aumenta em 1 a quantidade de espaço da sua carga.</text>
