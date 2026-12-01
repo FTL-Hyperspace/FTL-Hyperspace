@@ -2,13 +2,11 @@ struct GL_Texture
 {{
 	inline float width()
 	{
-		if (this) return this->width_;
-		return 1.f;
+		return this->width_;
 	}
 
 	inline float height()
 	{
-		if (this) return this->height_;
-		return 1.f;
+		return this->height_;
 	}	
 }};
