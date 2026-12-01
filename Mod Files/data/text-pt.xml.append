@@ -103,7 +103,6 @@
 <text name="power_not_ready_max_health" language="pt">Não Pronto: Vida está acima \1</text> <!-- \1 is max health req -->
 <text name="power_not_ready_system_damaged" language="pt">Não Pronto: Não tem sistema danificado na sala</text>
 <text name="power_not_ready_mind_enemy" language="pt">Não Pronto: Inimigo está em controle</text>
-<text name="power_not_ready_teleporting" language="pt">Não Pronto: Não pode transformar no meio do teleporte</text>
 <text name="power_not_ready_charges" language="pt">Não Pronto: Out of charges</text>
 <text name="power_not_ready_silenced" language="pt">Não Pronto: Silenciado</text>
 <text name="power_not_ready_burning" language="pt">Não Pronto: Incendiado</text>
@@ -325,7 +324,7 @@ Tecla: \1</text> <!-- \1 is more info hotkey -->
 <text name="shields_6" language="pt">7 Barreiras</text>
 <text name="shields_7" language="pt">8 Barreiras</text>
 
-<text name="max_augments" language="pt">Sua nave só pode ter \1 reforços.</text>
+<text name="max_augments" language="pt">Sua nave só pode suportar \1 reforço.</text>
 <text name="shot_limit" language="pt">Limite de Tiros da Arma: \1</text>
 <text name="shots_remaining" language="pt">Tiros: \1</text>
 <text name="warning_shot_limit" language="pt">LIMITE DE TIROS ALCANÇADO</text>
@@ -352,3 +351,4 @@ Tecla: \1</text> <!-- \1 is more info hotkey -->
 <text name="tooltip_supergrid" language="pt">Visão avançada dos sinais: \nMostra todas as conexões no mapa do setor se ativado.</text>
 
 <text name="tooltip_bugreport" language="pt">Clique aqui para reportar um erro.</text>
+<text name="aug_CARGO_SLOT_desc" language="pt">Aumenta em 1 a quantidade de espaço da sua carga.</text>

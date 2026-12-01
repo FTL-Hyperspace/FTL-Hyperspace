@@ -92,7 +92,6 @@
 <text name="power_not_ready_max_health" language="ja">発動不可：HP\1超過</text>
 <text name="power_not_ready_system_damaged" language="ja">発動不可：区画に無傷のシステム不在</text>
 <text name="power_not_ready_mind_enemy" language="ja">発動不可：敵に操られている</text>
-<text name="power_not_ready_teleporting" language="ja">発動不可：テレポート中</text>
 <text name="power_not_ready_charges" language="ja">発動不可：料金不足</text>
 <text name="power_not_ready_silenced" language="ja">Not Ready: Silenced</text>
 <text name="power_not_ready_burning" language="ja">発動不可：火災</text>
