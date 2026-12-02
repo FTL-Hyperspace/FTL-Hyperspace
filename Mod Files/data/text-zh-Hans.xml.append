@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="zh-Hans">提高1件战舰可容纳的部件量。</text>
 <text name="aug_CARGO_SLOT_title" language="zh-Hans">货舱容量</text>
 <text name="aug_CARGO_SLOT_desc" language="zh-Hans">提高1件货舱的可容纳量。</text>
+<text name="aug_HS_DUMMYAUG_title" language="zh-Hans">占位符</text>
+<text name="aug_HS_DUMMYAUG_desc" language="zh-Hans">你是否尝试添加一个不存在的增强部件？</text>
 <text name="crew_ghost_desc" language="zh-Hans">死去船员的鬼魂。</text>
 <text name="crew_ghost_title" language="zh-Hans">鬼魂</text>
 <text name="crew_ghost_short" language="zh-Hans">鬼魂</text>
@@ -105,7 +107,6 @@
 <text name="power_not_ready_max_health" language="zh-Hans">无法使用：船员生命值高于\1点</text> <!-- \1 is max health req -->
 <text name="power_not_ready_system_damaged" language="zh-Hans">无法使用：舱室内无损坏的系统</text>
 <text name="power_not_ready_mind_enemy" language="zh-Hans">无法使用：船员被敌方控制中</text>
-<text name="power_not_ready_teleporting" language="zh-Hans">无法使用：船员传送中</text>
 <text name="power_not_ready_charges" language="zh-Hans">无法使用：使用次数已耗尽</text>
 <text name="power_not_ready_silenced" language="zh-Hans">无法使用：船员已被沉默</text>
 <text name="power_not_ready_burning" language="zh-Hans">无法使用：船员被灼烧中</text>
@@ -300,6 +301,8 @@ For: "temporal_tooltip", "temporal_arm_speed", "temporal_arm_slow"
 <text name="crewlist_more" language="zh-Hans"> 等船员</text>  <!-- Placed at the end of the total crew when they need to be shortened in the credits -->
 <text name="thank_ai" language="zh-Hans">及其精密的舰载人工智能</text>
 <text name="font" language="zh-Hans">在 freakyfonts.de 的许可下使用了“半条命 1 + 2”字体</text>
+<text name="font_halflife" language="zh-Hans">在 freakyfonts.de 的许可下使用了“半条命 1 + 2”字体</text>
+<text name="font_dotgothic" language="zh-Hans">'DotGothic' 字体由 Fontworks Inc. 授权使用。</text>
 <text name="credits_loc_ko" language="zh-Hans"> 韩语版</text>
 <text name="credits_loc_ko_names" language="zh-Hans">H20, nedsociety</text>
 <text name="credits_hyperspace_project" language="zh-Hans">超空间(Hyperspace)项目</text>

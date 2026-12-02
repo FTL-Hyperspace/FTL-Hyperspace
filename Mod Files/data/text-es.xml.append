@@ -21,6 +21,8 @@
 <text name="aug_AUGMENT_SLOT_desc" language="es">Incrementa la capacidad de Aumentos en 1.</text>
 <text name="aug_CARGO_SLOT_title" language="es">Capacidad de Carga</text>
 <text name="aug_CARGO_SLOT_desc" language="es">Incrementa el espacio de carga en 1.</text>
+<text name="aug_HS_DUMMYAUG_title" language="es">PROTOTIPO</text>
+<text name="aug_HS_DUMMYAUG_desc" language="es">Has intentado añadir un aumento que no existe?</text>
 <text name="crew_ghost_desc" language="es">Espectros de antiguos tripulantes.</text>
 <text name="crew_ghost_title" language="es">Espectro</text>
 <text name="crew_ghost_short" language="es">Espectro</text>
@@ -102,7 +104,6 @@
 <text name="power_not_ready_max_health" language="es">No listo: Salud sobre \1</text> <!-- \1 is max health req -->
 <text name="power_not_ready_system_damaged" language="es">No listo: No hay sistemas dañados en la habitación</text>
 <text name="power_not_ready_mind_enemy" language="es">No listo: Enemigo tiene control</text>
-<text name="power_not_ready_teleporting" language="es">No listo: No puede transformarse mientras se teletransporta</text>
 <text name="power_not_ready_charges" language="es">No listo: Sin cargas</text>
 <text name="power_not_ready_silenced" language="es">No listo: Silenciado</text>
 <text name="power_not_ready_burning" language="es">No listo: En llamas</text>
@@ -349,3 +350,4 @@ tecla: \1</text> <!-- \1 is more info hotkey -->
 <!-- <text name="confirm_report_failed_no" language="es"> </text> -->
 
 <text name="tooltip_bugreport" language="es">Hacer click a reportar un bug.</text>
+<text name="tooltip_supergrid" language="es">Vista de nodos avanzada: \nMuestra todas las conexiones en el mapa del sector si esta habilitada.</text>
