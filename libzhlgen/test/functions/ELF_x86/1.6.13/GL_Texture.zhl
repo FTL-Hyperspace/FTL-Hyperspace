@@ -1,0 +1,12 @@
+struct GL_Texture
+{{
+	inline float width()
+	{
+		return this->width_;
+	}
+
+	inline float height()
+	{
+		return this->height_;
+	}		
+}};
