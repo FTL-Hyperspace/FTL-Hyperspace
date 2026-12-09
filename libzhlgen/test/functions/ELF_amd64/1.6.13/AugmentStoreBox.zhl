@@ -10,7 +10,11 @@ cleanup __amd64 void AugmentStoreBox::constructor(AugmentStoreBox *this, ShipMan
 cleanup __amd64 void AugmentStoreBox::Purchase(AugmentStoreBox *this); // 0056d510
 ".5531c9534889fb488d":  // unique sig
 cleanup __amd64 void AugmentStoreBox::MouseMove(AugmentStoreBox *this, int mX, int mY); // 0056f470
-".534889fb4883ec10":  // non-unique sig
+"!.534889fb4883ec10":  // non-unique sig
+noHook __amd64 void AugmentStoreBox::__DO_NOT_HOOK_570720(); // 00570720 anchor before AugmentStoreBox::destructor
+"!.53":  // non-unique sig
+noHook __amd64 void AugmentStoreBox::__DO_NOT_HOOK_570940(); // 00570940 anchor before AugmentStoreBox::destructor
+".53":  // non-unique sig
 cleanup __amd64 void AugmentStoreBox::destructor(AugmentStoreBox *this); // 00570b60 DWARF original prototype
 
 

@@ -8,11 +8,11 @@ cleanup __amd64 void CommandGui::SpaceBar(CommandGui *this); // 004f84e0 DWARF o
 cleanup __amd64 void CommandGui::ExportData(CommandGui *this, int fd); // 004f8540 DWARF original prototype
 ".41564989fe89f7":  // unique sig
 cleanup __amd64 void CommandGui::ImportData(CommandGui *this, int fd); // 004f8660 DWARF original prototype
-".0fb6":  // non-unique sig
+"!.0fb6":  // non-unique sig
 cleanup __amd64 void CommandGui::AddWeapon(CommandGui *this, WeaponBlueprint *blueprint, bool free); // 004f8750 DWARF original prototype, cross-version alternative
-".0fb6":  // non-unique sig
+"!.0fb6":  // non-unique sig
 cleanup __amd64 void CommandGui::AddAugment(CommandGui *this, AugmentBlueprint *augment, bool free); // 004f8770 DWARF original prototype, cross-version alternative
-".0fb6":  // non-unique sig
+"!.0fb6":  // non-unique sig
 cleanup __amd64 void CommandGui::AddDrone(CommandGui *this, DroneBlueprint *blueprint, bool free); // 004f8790 DWARF original prototype, cross-version alternative
 ".53":  // non-unique sig
 cleanup __amd64 int CommandGui::GetChoice(CommandGui *this); // 004f87b0 DWARF original prototype
@@ -36,9 +36,9 @@ cleanup __amd64 void CommandGui::CheckGameover(CommandGui *this);
 cleanup __amd64 bool CommandGui::IsGameOver(CommandGui *this);
 ".55":  // non-unique sig
 cleanup __amd64 void CommandGui::KeyUp(CommandGui *this, SDLKey sym); // 004f9100 DWARF original prototype, cross-version alternative
-".80bf884600000075":  // non-unique sig
+".80bf":  // non-unique sig
 cleanup __amd64 void CommandGui::OnTextInput(CommandGui *this, int ch); // 004f9190 DWARF original prototype, cross-version alternative
-".80bf88":  // non-unique sig
+".80":  // non-unique sig
 cleanup __amd64 void CommandGui::OnTextEvent(CommandGui *this, CEvent::TextEvent event); // 004f91d0 DWARF original prototype, cross-version alternative
 ".4084":  // non-unique sig
 noHook __amd64 void CommandGui::SetSecretSector(CommandGui *this, bool secret); // 004f9210 DWARF original prototype

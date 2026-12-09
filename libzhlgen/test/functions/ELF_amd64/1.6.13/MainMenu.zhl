@@ -16,9 +16,9 @@ cleanup __amd64 void MainMenu::OnTextEvent(MainMenu *this, CEvent::TextEvent eve
 cleanup __amd64 void MainMenu::MouseUp(MainMenu *this, int mX, int mY); // 00530470 DWARF original prototype, cross-version alternative
 ".80bf????0000007509":  // non-unique sig
 cleanup __amd64 void MainMenu::MouseRClick(MainMenu *this, int mX, int mY); // 005304b0 DWARF original prototype, cross-version alternative
-"!.4881c748040000e9????????0f1f40008b":  // unique sig
+"!.4881c748":  // non-unique sig
 cleanup __amd64 void MainMenu::OpenShipBuilder(MainMenu *this); // 005304e0 DWARF original prototype
-".8b":  // unique sig
+".8b":  // non-unique sig
 cleanup __amd64 int MainMenu::Choice(MainMenu *this); // 005304f0 DWARF original prototype
 "!.4881c748040000be":  // unique sig
 cleanup __amd64 ShipManager *MainMenu::GetTutorialShip(MainMenu *this); // 00530500 DWARF original prototype

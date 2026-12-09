@@ -66,7 +66,7 @@ cleanup __amd64 void CApp::OnRender(CApp *this);
 cleanup __amd64 bool CApp::OnInit(CApp *this);
 ".41":  // non-unique sig
 cleanup __amd64 int CApp::OnExecute(CApp *this); // 0041c520
-"!.e9????????66":  // non-unique sig
+"!.e9????????6666":  // non-unique sig
 cleanup __amd64 void CApp::OnEvent(CApp *this, const InputEvent *Event); // 0041ed70 DWARF original prototype
 ".41545548":  // non-unique sig
 cleanup __amd64 void CApp::destructor(CApp *this); // 0041f300 DWARF original prototype, Itanium D2 destructor, cross-version alternative

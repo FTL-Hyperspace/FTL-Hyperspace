@@ -4,7 +4,7 @@ cleanup __amd64 Point Door::GetPosition(Door *this); //004968f0
 cleanup __amd64 bool Door::ApplyDamage(Door *this, float amount); //00496930
 ".415641554154554889fd534883ec1048c707????????48c7":  // unique sig
 cleanup __amd64 void Door::destructor(Door *this); // 004969b0 DWARF original prototype, Itanium D2 destructor
-"4157415641554589cd415449":  // unique sig
+".41":  // non-unique sig
 cleanup __amd64 void Door::constructor(Door *this, int roomId1, int roomId2, int locX, int locY, bool bVertical, int doorId, int shipId); //00496e30
 "!.554889fd5389f34883ec088bb7cc":  // unique sig
 cleanup __amd64 void Door::SaveState(Door *this, int fd); //00498290

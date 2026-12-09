@@ -18,9 +18,9 @@ cleanup __amd64 void Fire::Reset(Fire *this); // 0049aa40 DWARF original prototy
 cleanup __amd64 void Fire::SetOxygenLevel(Fire *this, float oxygen); // 0049aa60 DWARF original prototype
 ".53":  // non-unique sig
 cleanup __amd64 void Fire::OnRender(Fire *this); // 0049aa70 DWARF original prototype
-".488b07":  // non-unique sig
+"!.488b07":  // non-unique sig
 cleanup __amd64 bool Fire::Present(Fire *this); // 0049ab60 DWARF original prototype
-"!.48":  // non-unique sig
+"!.488b07":  // non-unique sig
 cleanup __amd64 void Fire::Spread(Fire *this); // 0049ab70 DWARF original prototype
 ".41":  // non-unique sig
 cleanup __amd64 void Fire::destructor(Fire *this); // 0049ab90 DWARF original prototype, Itanium D1 destructor

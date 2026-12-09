@@ -26,9 +26,9 @@ cleanup __amd64 bool ShipSystem::PartialDamage(ShipSystem *this, float amount); 
 cleanup __amd64 bool ShipSystem::Powered(ShipSystem *this); // 004cf130 DWARF original prototype
 ".538b76":  // unique sig
 cleanup __amd64 std::string ShipSystem::GetName(ShipSystem *this); // 004cf150 DWARF original prototype
-"!.488b07c687240200000031f6488b80c8000000ffe090662e0f1f84000000000031":  // unique sig
+"!.488b07c68724":  // non-unique sig
 cleanup __amd64 void ShipSystem::Jump(ShipSystem *this); // 00648e30 DWARF original prototype
-".31c08b9778":  // unique sig
+".31c0":  // non-unique sig
 cleanup __amd64 bool ShipSystem::NeedsRepairing(ShipSystem *this); // 00648e50 DWARF original prototype
 ".f3c366":  // unique sig
 cleanup __amd64 void ShipSystem::OnRenderHighlight(ShipSystem *this); // 00648e80 DWARF original prototype, cross-version alternative
@@ -50,9 +50,9 @@ cleanup __amd64 bool ShipSystem::Ioned(ShipSystem *this, int num);
 cleanup __amd64 void ShipSystem::Restart(ShipSystem *this); // 00649710 DWARF original prototype
 ".415441bc05":  // unique sig
 cleanup __amd64 void ShipSystem::destructor(ShipSystem *this);
-".554889fd5389":  // non-unique sig
+"!.554889fd5389":  // non-unique sig
 cleanup __amd64 void ShipSystem::SaveState(ShipSystem *this, int file);
-".5589f5534889fb89f74883ec08e8????????89ef898390":  // unique sig
+".55":  // non-unique sig
 cleanup __amd64 void ShipSystem::LoadState(ShipSystem *this, int file);
 ".8b474831d285":  // unique sig
 cleanup __amd64 int ShipSystem::GetEffectivePower(ShipSystem *this);
@@ -104,7 +104,7 @@ cleanup __amd64 void ShipSystem::RenderSystemSymbol(ShipSystem *this, bool forPo
 static cleanup __amd64 int ShipSystem::RenderPowerBoxesPlain(int x, int y, int width, int height, int gap, int current, int temp, int max);
 ".83ff0c":  // unique sig
 static cleanup __amd64 bool ShipSystem::IsSubsystem(int systemType);
-".41574989ff41564189ce415541":  // unique sig
+"!.41574989ff41564189ce415541":  // unique sig
 cleanup __amd64 int ShipSystem::RenderPowerBoxes(ShipSystem *this, int x, int y, int width, int height, int gap, int heightMod, bool flash);
 "!.488b3d(???????\?)":
 offsetVariable GL_Primitive** ShipSystem__glowWhite;

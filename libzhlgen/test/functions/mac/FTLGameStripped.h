@@ -6039,6 +6039,8 @@ struct WeaponStoreBox
 struct ToggleButton;
 
 /* 406 */
+struct TextCacheItem;
+
 struct freetype__font_data
 {
   float h;

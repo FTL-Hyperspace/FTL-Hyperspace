@@ -1,6 +1,6 @@
 "e9????????90662e0f1f840000000000534889fbe8????????488b":  // unique sig
 cleanup __amd64 bool OxygenSystem::Functioning(OxygenSystem *this); // 00644070 DWARF original prototype
-"!.53":  // unique sig
+"!534889fbe8????????488bb3":  // unique sig
 cleanup __amd64 void OxygenSystem::Restart(OxygenSystem *this); // 00644080 DWARF original prototype
 "!.e9????00":  // non-unique sig
 cleanup __amd64 void OxygenSystem::OnRender(OxygenSystem *this); // 006440f0 DWARF original prototype

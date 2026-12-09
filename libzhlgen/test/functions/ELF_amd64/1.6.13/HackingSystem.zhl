@@ -1,8 +1,8 @@
 "534889fbe8????????c683":  // unique sig
 cleanup __amd64 void HackingSystem::Restart(HackingSystem *this); // 00641f00 DWARF original prototype
-".53":  // non-unique sig
+"!.53":  // non-unique sig
 cleanup __amd64 void HackingSystem::ShipDestroyed(HackingSystem *this); // 00641f20 DWARF original prototype
-"!534889fbe8????????488bbb28":  // unique sig
+"!.53":  // non-unique sig
 cleanup __amd64 void HackingSystem::Jump(HackingSystem *this); // 00641f70 DWARF original prototype
 ".488bbf4008":  // unique sig
 cleanup __amd64 int HackingSystem::GetQueuedHackingCommand(HackingSystem *this); // 00641fd0 DWARF original prototype

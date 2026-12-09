@@ -16,6 +16,8 @@ cleanup __amd64 void OptionsScreen::Open(OptionsScreen *this, bool mainMenu);
 cleanup __amd64 void OptionsScreen::OnLoop(OptionsScreen *this);
 ".534889fbe8????????85c078":  // unique sig
 cleanup __amd64 void OptionsScreen::CheckSelection(OptionsScreen *this); // 005478f0 DWARF original prototype
+"!.89d0e9????????90":  // non-unique sig
+noHook __amd64 void OptionsScreen::__DO_NOT_HOOK_548420(); // 00548420 anchor before OptionsScreen::OnInit
 ".41":  // non-unique sig
 cleanup __amd64 void OptionsScreen::OnInit(OptionsScreen *this);
 ".41574156415541544189f4554889fd53":  // unique sig

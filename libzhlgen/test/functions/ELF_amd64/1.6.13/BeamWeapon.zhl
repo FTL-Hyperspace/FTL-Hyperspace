@@ -22,7 +22,9 @@ cleanup __amd64 void BeamWeapon::SetWeaponAnimation(BeamWeapon *this, WeaponAnim
 cleanup __amd64 void BeamWeapon::EnterDestinationSpace(BeamWeapon *this); // 00430550 DWARF original prototype
 ".b8":  // non-unique sig
 cleanup __amd64 int BeamWeapon::GetType(BeamWeapon *this); // 00430560 DWARF original prototype
-".f30f100d????????53":  // non-unique sig
+"!.f30f100d????????53":  // non-unique sig
+noHook __amd64 void BeamWeapon::__DO_NOT_HOOK_430640(); // 00430640 anchor before BeamWeapon::CollisionMoving
+".f3":  // non-unique sig
 cleanup __amd64 CollisionResponse BeamWeapon::CollisionMoving(BeamWeapon *this, Pointf start, Pointf finish, Damage damage, bool raytrace); // 00430680 DWARF original prototype
 ".415741564989fe4155415455534883ec58488b871003000048c707????????48c74708????????4889c648890424488b87080300004839c60f8482":  // unique sig
 cleanup __amd64 void BeamWeapon::destructor(BeamWeapon *this); // 00431220 DWARF original prototype, Itanium D1 destructor

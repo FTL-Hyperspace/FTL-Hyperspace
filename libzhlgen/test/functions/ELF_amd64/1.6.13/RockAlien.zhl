@@ -8,7 +8,9 @@ cleanup __amd64 float RockAlien::GetMoveSpeedMultipler(RockAlien *this); // 0049
 cleanup __amd64 bool RockAlien::FireFightingSoundEffect(RockAlien *this); // 00493c00 DWARF original prototype
 ".f3":  // non-unique sig
 cleanup __amd64 float RockAlien::GetFireRepairMultiplier(RockAlien *this); // 00493c10 DWARF original prototype
-".53be44fa":  // non-unique sig
+"!.53":  // non-unique sig
+noHook __amd64 void RockAlien::__DO_NOT_HOOK_493ce0(); // 00493ce0 anchor before RockAlien::GetUniqueRepairing
+".53":  // non-unique sig
 cleanup __amd64 std::string RockAlien::GetUniqueRepairing(RockAlien *this); // 00493d00 DWARF original prototype
 ".48c70770":  // non-unique sig
 cleanup __amd64 void RockAlien::destructor(RockAlien *this); // 00493da0 DWARF original prototype, Itanium D2 destructor

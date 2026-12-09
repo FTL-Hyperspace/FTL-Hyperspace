@@ -2,7 +2,7 @@
 static cleanup __amd64 Point Globals::LineCollide(Point p1, Point p2, Point p3, Point p4); // 005b52a0
 ".8b164889f9":  // unique sig
 static cleanup __amd64 bool Globals::PointOnRect(Point p1, Globals::Rect *rect); // 005b5340
-"55534883ec48660fd6542408":
+".55":
 static cleanup __amd64 Pointf Globals::GetNextPoint(Pointf current, float mag_speed, Pointf dest);
 ".0f28d0f30f101d????????f30f10":  // unique sig
 static cleanup __amd64 float Globals::AngleDifference(float angle1, float angle2); // 005b5540

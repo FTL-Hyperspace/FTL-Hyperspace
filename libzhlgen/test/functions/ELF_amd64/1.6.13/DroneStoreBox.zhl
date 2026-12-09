@@ -12,7 +12,7 @@ noHook __amd64 void DroneStoreBox::__DO_NOT_HOOK_56d3bf(); // 0056d3bf
 cleanup __amd64 void DroneStoreBox::Purchase(DroneStoreBox *this); // 0056d3c0
 ".534889fb488d7f1831c94883ec30e8????????48":  // non-unique sig
 cleanup __amd64 void DroneStoreBox::MouseMove(DroneStoreBox *this, int mX, int mY); // 0056f760 DWARF original prototype
-".534889fb4883ec1048c707????7700488bbfa8000000e825"  // unique sig
+".534889fb4883ec1048c707????7700488bbfa8000000e825":  // unique sig
 cleanup __amd64 void DroneStoreBox::destructor(DroneStoreBox *this); // 00570d80
 
 

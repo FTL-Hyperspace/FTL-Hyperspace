@@ -12,7 +12,7 @@ cleanup __amd64 int MenuScreen::GetCommand(MenuScreen *this); // 00539070 DWARF 
 cleanup __amd64 void MenuScreen::constructor(MenuScreen *this);
 ".554889fd5331db4883ec18488b4f":  // unique sig
 cleanup __amd64 void MenuScreen::destructor(MenuScreen *this); // 0053a520 DWARF original prototype, Itanium D2 destructor
-"41564155415455534889fb4881eca000000080":  // unique sig
+".41":  // non-unique sig
 cleanup __amd64 void MenuScreen::OnRender(MenuScreen *this);
 ".41564155415455534889fb4883ec3080bf":  // unique sig
 cleanup __amd64 void MenuScreen::MouseMove(MenuScreen *this, int mX, int mY);

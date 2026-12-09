@@ -44,7 +44,7 @@ cleanup __amd64 void Store::OnTouch(Store *this, TouchAction action, int id, int
 cleanup __amd64 void Store::OnRender(Store *this);
 ".415531c941545548":  // unique sig
 cleanup __amd64 void Store::destructor(Store *this);
-"4883bf48":  // unique sig
+".4883bf":  // non-unique sig
 cleanup __amd64 bool Store::PriorityPopup(Store *this); // 005776b0 DWARF original prototype
 
 

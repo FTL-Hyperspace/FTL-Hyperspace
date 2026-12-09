@@ -66,7 +66,7 @@ cleanup __amd64 void ScoreKeeper::CheckCrystalUnlock(ScoreKeeper *this); // 0045
 cleanup __amd64 void ScoreKeeper::LoadVersionThree(ScoreKeeper *this, int fd); // 004595c0 DWARF original prototype
 ".41574889f8415641554189":  // unique sig
 cleanup __amd64 void ScoreKeeper::LoadVersionFour(ScoreKeeper *this, int file, int version);
-"!.e9????????90662e0f1f840000000000415631":  // unique sig
+"!.e9????????9066":  // non-unique sig
 cleanup __amd64 void ScoreKeeper::LoadCurrent(ScoreKeeper *this, int fd, int version); // 0045a020 DWARF original prototype
 ".41":  // non-unique sig
 cleanup __amd64 void ScoreKeeper::OnInit(ScoreKeeper *this);
