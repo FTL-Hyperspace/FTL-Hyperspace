@@ -1,5 +1,4 @@
-// Chained with Global_CFPS_FPSControl
-".c6410400c7415cffffffffc3":  // unique sig
+"c6410400c7415cffffffffc3":  // unique sig
 __thiscall void ChoiceBox::Close(ChoiceBox *this); // 004e82a0 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389ce83ec2c8b470489":  // unique sig
 __thiscall void ChoiceBox::MouseMove(ChoiceBox *this, int x, int y);
