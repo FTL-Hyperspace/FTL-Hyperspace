@@ -8,7 +8,7 @@ set(CMAKE_SYSTEM_PROCESSOR x86_64)
 set(_ftl_sysroot "/opt/sysroot/linux-amd64")
 set(CMAKE_SYSROOT "${_ftl_sysroot}")
 
-string(CONCAT _compiler_flags 
+string(CONCAT _compiler_flags
     "--target=x86_64-linux-gnu"
     " --gcc-install-dir=${_ftl_sysroot}/usr/lib/gcc/x86_64-linux-gnu/4.8"
     " -D_GLIBCXX_USE_CXX11_ABI=0"
@@ -23,10 +23,10 @@ string(CONCAT _compiler_flags
 )
 string(CONCAT _linker_flags
     "--target=x86_64-linux-gnu"
-    "--gcc-install-dir=${_ftl_sysroot}/usr/lib/gcc/x86_64-linux-gnu/4.8"
+    " --gcc-install-dir=${_ftl_sysroot}/usr/lib/gcc/x86_64-linux-gnu/4.8"
 
     # Workaround for Lua
-    "-lm"
+    " -lm"
 
     # Use lld instead of ld
     " -fuse-ld=lld"

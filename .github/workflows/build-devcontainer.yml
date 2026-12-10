@@ -2,7 +2,7 @@ name: 'Build devcontainer'
 on:
   schedule:
     # 1st every months
-    - cron: '0 0 1 * *' 
+    - cron: '0 0 1 * *'
   workflow_dispatch:
     # Manual run
   push:
