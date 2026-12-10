@@ -17,6 +17,10 @@ on:
       - '.devcontainer/**'
       - '.github/workflows/build-devcontainer.yml'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   # One native build per architecture, emulating the clang build would take hours
   build:
@@ -45,27 +49,30 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build container (and push it by digest)
-        id: build
+      - name: Image name
+        id: image
         run: |
           source .devcontainer/devcontainer.sh
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            output="type=cacheonly"
-          else
-            output="type=image,name=${DEVCONTAINER_IMAGE},push-by-digest=true,name-canonical=true,push=true"
-          fi
-          docker buildx build \
-            --platform ${{ matrix.platform }} \
-            --cache-from type=gha,scope=devcontainer-${{ matrix.arch }} \
-            --cache-to type=gha,scope=devcontainer-${{ matrix.arch }},mode=max \
-            --metadata-file /tmp/metadata.json \
-            --output "$output" \
-            -f .devcontainer/Dockerfile-actual .devcontainer
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
-            mkdir -p /tmp/digests
-            digest=$(jq -r '."containerimage.digest"' /tmp/metadata.json)
-            touch "/tmp/digests/${digest#sha256:}"
-          fi
+          echo "name=${DEVCONTAINER_IMAGE}" >> "$GITHUB_OUTPUT"
+
+      # The action, not a plain docker buildx call: only actions get the token for the GitHub Actions cache
+      - name: Build container (and push it by digest)
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .devcontainer
+          file: .devcontainer/Dockerfile-actual
+          platforms: ${{ matrix.platform }}
+          cache-from: type=gha,scope=devcontainer-${{ matrix.arch }}
+          cache-to: type=gha,scope=devcontainer-${{ matrix.arch }},mode=max
+          outputs: ${{ github.event_name == 'pull_request' && 'type=cacheonly' || format('type=image,name={0},push-by-digest=true,name-canonical=true,push=true', steps.image.outputs.name) }}
+
+      - name: Note digest
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.build.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
 
       - name: Store digest
         if: github.event_name != 'pull_request'
