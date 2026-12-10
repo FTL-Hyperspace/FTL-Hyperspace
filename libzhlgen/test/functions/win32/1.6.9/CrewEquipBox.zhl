@@ -14,7 +14,7 @@ __thiscall void CrewEquipBox::CloseRename(CrewEquipBox *this);
 __thiscall void CrewEquipBox::RenderLabels(CrewEquipBox *this, bool dragging, bool isNew);
 ".578d7c240883e4f0ff77fc5589e557565383ec6c8b71":  // unique sig
 __thiscall void CrewEquipBox::MouseClick(CrewEquipBox *this);
-".c2":  // non-unique sig
+".c204":  // non-unique sig
 __thiscall void CrewEquipBox::OnKeyDown(CrewEquipBox *this, SDLKey sym); // 0052d650
 "c20400908db6000000008dbf00000000578d7c240883e4f0ff77fc5589e55756538d":  // unique sig
 __thiscall void CrewEquipBox::OnKeyUp(CrewEquipBox *this, SDLKey sym); // 0052d660 DWARF original prototype

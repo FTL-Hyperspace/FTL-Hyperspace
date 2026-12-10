@@ -18,7 +18,7 @@ __thiscall void ShipStatus::RenderEvadeOxygen(ShipStatus *this, bool renderText)
 __thiscall void ShipStatus::RenderShields1(ShipStatus *this, bool renderText); // 0053bc80 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565381ecac00000080":  // unique sig
 __thiscall void ShipStatus::RenderHealth(ShipStatus *this, bool renderText);
-".31":  // non-unique sig
+".31c0":  // non-unique sig
 __thiscall bool ShipStatus::OnLButtonUp(ShipStatus *this); // 0053c3e0 DWARF original prototype
 ".31":  // non-unique sig
 __thiscall bool ShipStatus::OnRButtonUp(ShipStatus *this); // 0053c3f0 DWARF original prototype
