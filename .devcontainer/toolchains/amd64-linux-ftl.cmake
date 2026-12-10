@@ -2,9 +2,17 @@ if(NOT _FTL_TOOLCHAIN)
 set(_FTL_TOOLCHAIN 1)
 
 set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
 
-string(CONCAT _compiler_flags 
-    "--gcc-toolchain=/usr/gcc-4.8-clang-toolchain/"
+# FTL is built against GCC 4.8's libstdc++, later versions changed the ABI of std library members. The image keeps
+# it with glibc and the SDL3 dependencies in an amd64 sysroot (see Dockerfile-actual), so the build reads nothing
+# of the image's own Ubuntu, which may also be arm64.
+set(_ftl_sysroot "/opt/sysroot/linux-amd64")
+set(CMAKE_SYSROOT "${_ftl_sysroot}")
+
+string(CONCAT _compiler_flags
+    "--target=x86_64-linux-gnu"
+    " --gcc-install-dir=${_ftl_sysroot}/usr/lib/gcc/x86_64-linux-gnu/4.8"
     " -D_GLIBCXX_USE_CXX11_ABI=0"
 
     # Note on -fPIC:
@@ -16,8 +24,11 @@ string(CONCAT _compiler_flags
     " -fPIC"
 )
 string(CONCAT _linker_flags
+    "--target=x86_64-linux-gnu"
+    " --gcc-install-dir=${_ftl_sysroot}/usr/lib/gcc/x86_64-linux-gnu/4.8"
+
     # Workaround for Lua
-    "-lm"
+    " -lm"
 
     # Use lld instead of ld
     " -fuse-ld=lld"
@@ -41,8 +52,12 @@ set(CMAKE_EXE_LINKER_FLAGS_INIT "${_linker_flags}")
 # Workaround for Lua: FindLua module in CMake seems to invoke `find_library(... m)` which doesn't work if anything is
 # defined in CMAKE_FIND_ROOT_PATH. In that case the path to libm MUST be specified in both CMAKE_FIND_ROOT_PATH
 # and CMAKE_SYSTEM_LIBRARY_PATH.
-list(APPEND CMAKE_FIND_ROOT_PATH "/usr/gcc-4.8-clang-toolchain" "/usr/lib/x86_64-linux-gnu")
+list(APPEND CMAKE_FIND_ROOT_PATH "${_ftl_sysroot}" "${_ftl_sysroot}/usr/lib/x86_64-linux-gnu")
 list(APPEND CMAKE_SYSTEM_LIBRARY_PATH "/usr/lib/x86_64-linux-gnu")
+
+# pkg-config (SDL3 looks up wayland and xkbcommon) has to answer from the sysroot as well
+set(ENV{PKG_CONFIG_LIBDIR} "${_ftl_sysroot}/usr/lib/x86_64-linux-gnu/pkgconfig:${_ftl_sysroot}/usr/share/pkgconfig")
+set(ENV{PKG_CONFIG_SYSROOT_DIR} "${_ftl_sysroot}")
 set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

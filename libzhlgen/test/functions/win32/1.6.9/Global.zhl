@@ -19,6 +19,8 @@ struct GlobalPre
 	#include <queue>
 	#include <io.h>
 	#include <stdio.h>
+	#include <cstdint>  // newer libstdc++ headers do not pull these in on their own
+	#include <array>
 	#undef LoadImage
 
 	#ifndef M_PI

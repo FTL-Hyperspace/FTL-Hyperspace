@@ -1,148 +1,171 @@
-# 1st image: Build mingw-w64 and llvm with modified configuration
-FROM --platform=linux/amd64 ubuntu:focal@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214 as toolchain-builder
+# Hyperspace build image for Linux and Windows, for amd64 and arm64 hosts (docker buildx --platform linux/amd64,linux/arm64).
+# Built and pushed by .github/workflows/build-devcontainer.yml, the tag is in devcontainer.sh.
+#
+# Stages:
+#   toolchain-builder  clang/lld with the FTL ABI patch, and a wayland-scanner matching the Linux sysroot
+#   linux-sysroot      amd64 headers and libraries the Linux build compiles and links against
+#   final image        Ubuntu 26.04 with the toolchains, MinGW-w64, vcpkg and prefetched dependencies
 
-ENV DEBIAN_FRONTEND=noninteractive
-COPY mingw.patch /mingw-build/
-COPY llvm.patch /llvm-build/
-
-# Fetch build tools and deps
-RUN sed -Ei 's/^# deb-src /deb-src /' /etc/apt/sources.list \
-    && apt update \
-    && apt install -y --no-install-recommends \
-        ca-certificates gnupg build-essential dpkg-dev devscripts locales \
-        make python3 zlib1g wget subversion unzip git curl \
-    && ln -s /usr/bin/autoconf /usr/bin/autoconf2.69 \
-    && ln -s /usr/bin/autom4te /usr/bin/autom4te2.69 \
-    && (LC_ALL=en_US.UTF-8 LANGUAGE=en_US.UTF-8 locale-gen en_US.UTF-8) \
-    && apt build-dep -y g++-mingw-w64-i686
-
-# Setup CMake
-RUN cd /usr/local \
-    && (curl -sL https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-linux-x86_64.sh) \
-        > /tmp/cmakeinstall.sh \
-    && bash /tmp/cmakeinstall.sh --skip-license
-
-# Install ninja
-# TODO: Upgrade the version to the latest
-RUN wget "https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-linux.zip" && \
-    echo "0830252db77884957a1a4b87b05a1e2d9b5f658b8367f82999a941884cbe0238 ninja-linux.zip" \
-        | sha256sum -c  && \
-    unzip ninja-linux.zip -d /usr/local/bin && \
-    rm ninja-linux.zip
-
-# mingw-w64: Fetch source
-RUN mkdir -p /mingw-build/mingw-dwarf2-build \
-    && cd /mingw-build/mingw-dwarf2-build \
-    && apt source g++-mingw-w64-i686
-
-# mingw-w64: Patch .deb buildscripts and build. Patch details:
-# * Just build C/C++ toolchain, for posix thread models
-# * Switch exception model from sjlj to dwarf2 that FTL uses
-RUN cd /mingw-build/mingw-dwarf2-build \
-    && patch -p1 -s < /mingw-build/mingw.patch \
-    && cd gcc-mingw-w64-22~exp1ubuntu4 \
-    && debuild -b -uc -us
-
-# llvm: Fetch source and patch. Patch details:
-# * ABI incompatibility fix for llvm-project#58255
-RUN git clone -b llvmorg-18.1.4 --single-branch "https://github.com/llvm/llvm-project.git" --depth=1 /llvm-build/src \
-    && cd /llvm-build/src \
-    && patch -p1 -s < /llvm-build/llvm.patch
-
-# llvm: Build
-RUN mkdir -p /llvm-build/install /llvm-build/build \
-    && cd /llvm-build/build \
-    && cmake -GNinja -DCMAKE_INSTALL_PREFIX=/llvm-build/install -DCMAKE_BUILD_TYPE=Release \
-        -DLLVM_ENABLE_PROJECTS="clang;lld" /llvm-build/src/llvm \
-    && ninja install-clang install-clang-resource-headers install-lld \
-    && cd /tmp \
-    && rm -rf /llvm-build/build
+ARG UBUNTU=ubuntu:26.04
 
 # -------------------------------------------------------------------------------
-
-# 2nd image: devcontainer
-FROM --platform=linux/amd64 ubuntu:focal@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214
+# 1st stage: clang/lld and wayland-scanner, for the architecture of the image
+FROM ${UBUNTU} AS toolchain-builder
 
 ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates build-essential cmake ninja-build python3 git curl xz-utils \
+        meson pkg-config libexpat1-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN echo deb http://no.archive.ubuntu.com/ubuntu/ xenial main >> /etc/apt/sources.list \
-    && echo deb http://no.archive.ubuntu.com/ubuntu/ xenial universe >> /etc/apt/sources.list \
-    && dpkg --add-architecture i386 \
-    && apt update
+# llvm: Fetch source and patch. Patch details:
+# * ABI incompatibility fix for llvm-project#58255: clang drops empty structs passed by value on i686,
+#   GCC (and so FTL) passes them. Still needed with current llvm.
+ARG LLVM_TAG=llvmorg-23.1.7
+COPY llvm.patch /llvm-build/
+RUN git clone -b ${LLVM_TAG} --single-branch --depth=1 "https://github.com/llvm/llvm-project.git" /llvm-build/src \
+    && cd /llvm-build/src \
+    && patch -p1 < /llvm-build/llvm.patch
 
-# SDL3 dependencies for linux (Required to build from vcpkg).
-RUN apt install -y --no-install-recommends \
+# llvm: Build clang and lld. They only ever target x86 (i686 Windows, x86_64 Linux), whatever the host is.
+# One compile job per 1.5 GB of memory, every core runs out of memory in an 8 GB Docker Desktop VM.
+RUN jobs=$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 1500000 )) \
+    && if [ "$jobs" -lt 1 ]; then jobs=1; fi \
+    && if [ "$jobs" -gt "$(nproc)" ]; then jobs=$(nproc); fi \
+    && echo "Building llvm with $jobs jobs" \
+    && mkdir -p /llvm-build/install /llvm-build/build \
+    && cd /llvm-build/build \
+    && cmake -GNinja -DCMAKE_INSTALL_PREFIX=/llvm-build/install -DCMAKE_BUILD_TYPE=Release \
+        -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_TARGETS_TO_BUILD=X86 \
+        -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF \
+        -DCLANG_INCLUDE_TESTS=OFF -DLLVM_ENABLE_ZSTD=OFF -DLLVM_ENABLE_LIBXML2=OFF \
+        -DLLVM_PARALLEL_LINK_JOBS=2 \
+        /llvm-build/src/llvm \
+    && ninja -j "$jobs" install-clang install-clang-resource-headers install-lld \
+        install-llvm-ar install-llvm-ranlib install-llvm-nm install-llvm-objcopy install-llvm-objdump \
+        install-llvm-strip install-llvm-readobj \
+    && cd / \
+    && rm -rf /llvm-build/build /llvm-build/src
+
+# wayland-scanner of the libwayland in the Linux sysroot (1.18). A newer scanner writes calls to
+# wl_proxy_marshal_flags, which the 1.18 headers SDL3 compiles against do not have.
+ARG WAYLAND_VERSION=1.18.0
+ARG WAYLAND_SHA256=4675a79f091020817a98fd0484e7208c8762242266967f55a67776936c2e294d
+RUN cd /tmp \
+    && curl -sSfLO "https://wayland.freedesktop.org/releases/wayland-${WAYLAND_VERSION}.tar.xz" \
+    && echo "${WAYLAND_SHA256}  wayland-${WAYLAND_VERSION}.tar.xz" | sha256sum -c - \
+    && tar -xJf wayland-${WAYLAND_VERSION}.tar.xz \
+    && cd wayland-${WAYLAND_VERSION} \
+    && meson setup build --prefix=/wayland-scanner --buildtype=release \
+        -Dlibraries=false -Ddocumentation=false -Ddtd_validation=false \
+    && ninja -C build install \
+    && cd / \
+    && rm -rf /tmp/wayland-*
+
+# -------------------------------------------------------------------------------
+# 2nd stage: the Linux sysroot. FTL's Linux binary is built against GCC 4.8's libstdc++ (later versions changed
+# the ABI of std library members), so the Linux build takes headers and libraries from here, never from the
+# image itself: libstdc++ 4.8 from xenial, glibc 2.31 and the SDL3 dependencies from focal. focal also keeps
+# the glibc symbols the binary needs at the version it always had. Always amd64, it is only read.
+FROM --platform=linux/amd64 ubuntu:focal@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214 AS linux-sysroot
+
+ENV DEBIAN_FRONTEND=noninteractive
+# xenial is past its support, fall back to old-releases once the archive drops it
+RUN echo deb http://no.archive.ubuntu.com/ubuntu/ xenial main universe > /etc/apt/sources.list.d/xenial.list \
+    && (apt-get update \
+        || (echo deb http://old-releases.ubuntu.com/ubuntu/ xenial main universe > /etc/apt/sources.list.d/xenial.list \
+            && apt-get update))
+
+RUN apt-get install -y --no-install-recommends \
+        g++-4.8 libc6-dev linux-libc-dev \
         libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev \
         libxrender-dev libxss-dev libxtst-dev \
         libwayland-dev wayland-protocols libxkbcommon-dev libegl1-mesa-dev
 
-# Install common build tools
-# TODO: Use latest ninja instead of one from system packages (vcpkg requires it)
-RUN apt install -y --no-install-recommends \
-        ca-certificates curl zip unzip tar git ninja-build pkg-config \
-        swig lua5.3 lua-lpeg lua-filesystem locales lsb-release wget software-properties-common gpg-agent \
-    && (LC_ALL=en_US.UTF-8 LANGUAGE=en_US.UTF-8 locale-gen en_US.UTF-8)
+# Copy what a compiler and linker read into /sysroot, and turn absolute symlinks (libpthread.so ->
+# /lib/x86_64-linux-gnu/...) into relative ones so they resolve inside the sysroot on any host
+RUN set -e; \
+    mkdir /sysroot; \
+    for path in /usr/include /usr/lib/x86_64-linux-gnu /usr/lib/gcc/x86_64-linux-gnu/4.8 \
+                /usr/share/pkgconfig /usr/share/wayland /usr/share/wayland-protocols /lib64; do \
+        mkdir -p "/sysroot$(dirname $path)"; \
+        cp -a "$path" "/sysroot$path"; \
+    done; \
+    for path in /lib /lib32 /libx32 /bin /sbin; do \
+        if [ -L "$path" ]; then cp -a "$path" "/sysroot$path"; fi; \
+    done; \
+    rm -rf /sysroot/usr/lib/x86_64-linux-gnu/dri /sysroot/usr/lib/x86_64-linux-gnu/gconv \
+        /sysroot/usr/lib/x86_64-linux-gnu/perl* /sysroot/usr/lib/x86_64-linux-gnu/gtk*; \
+    find /sysroot -type l | while read -r link; do \
+        target=$(readlink "$link"); \
+        case "$target" in /*) ln -sfn "$(realpath -m --relative-to="$(dirname "$link")" "/sysroot$target")" "$link" ;; esac; \
+    done
 
-# Setup llvm
+# -------------------------------------------------------------------------------
+# 3rd stage: devcontainer
+FROM ${UBUNTU}
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Build tools. MinGW-w64 from Ubuntu: i686, posix threads, dwarf2 exceptions and msvcrt.dll, which is
+# what FTL uses (older images had to rebuild it for dwarf2).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates curl zip unzip tar git cmake ninja-build pkg-config python3 make \
+        swig lua5.3 lua-lpeg lua-filesystem locales \
+        g++-mingw-w64-i686-posix gcc-mingw-w64-i686-posix mingw-w64-i686-dev binutils-mingw-w64-i686 \
+        libicu-dev \
+    && (LC_ALL=en_US.UTF-8 LANGUAGE=en_US.UTF-8 locale-gen en_US.UTF-8) \
+    && ln -s /usr/bin/lua5.3 /usr/local/bin/lua \
+    && rm -rf /var/lib/apt/lists/*
+
+# Setup llvm and wayland-scanner
 COPY --from=toolchain-builder /llvm-build/install/ /usr/local/
+COPY --from=toolchain-builder /wayland-scanner/bin/wayland-scanner /usr/local/bin/wayland-scanner
 
-# Setup CMake
-RUN cd /usr/local \
-    && (curl -sL https://github.com/Kitware/CMake/releases/download/v3.26.4/cmake-3.26.4-linux-x86_64.sh) \
-        > /tmp/cmakeinstall.sh \
-    && bash /tmp/cmakeinstall.sh --skip-license
+# Setup the Linux sysroot (see amd64-linux-ftl.cmake)
+COPY --from=linux-sysroot /sysroot /opt/sysroot/linux-amd64
 
-# Setup Linux toolchain
-# (See https://github.com/FTL-Hyperspace/FTL-Hyperspace/blob/master/BUILDING.LINUX.md#compiling-requires-llvm-clang)
-RUN apt install -y --no-install-recommends g++-4.8-multilib \
-    && mkdir -p /usr/gcc-4.8-clang-toolchain/lib/gcc/x86_64-linux-gnu \
-    && cd /usr/gcc-4.8-clang-toolchain \
-    && ln -s /usr/include include \
-    && ln -s /usr/bin bin \
-    && cd lib/gcc/x86_64-linux-gnu \
-    && ln -s /usr/lib/gcc/x86_64-linux-gnu/4.8 4.8
-
-# Setup Windows toolchain (Powershell is required for Windows build when vcpkg is involved)
-COPY --from=toolchain-builder /mingw-build/mingw-dwarf2-build/*.deb /mingw-build/mingw-dwarf2-build/
-RUN (curl -sL \
-    https://github.com/PowerShell/PowerShell/releases/download/v7.2.4/powershell-lts_7.2.4-1.deb_amd64.deb) \
-    > /tmp/pwsh.deb \
-    && apt install -y --no-install-recommends /mingw-build/mingw-dwarf2-build/*.deb /tmp/pwsh.deb \
-    && pwsh -Command "Write-Output 'Powershell installed successfully.'"
-
-# Focal has the mingw-w64 7.0.0 headers, which are too old for SDL3: the Direct3D renderers need
-# dxgidebug.h and the WASAPI backend needs the stream options from a newer audioclient.h. Jammy has
-# 8.0.0 with both, and they are architecture independent so the compiler above stays untouched.
-# Keep in sync with upgrade_mingw_headers() in devcontainer-fixes.sh.
-RUN cd /tmp \
-    && echo "deb http://archive.ubuntu.com/ubuntu jammy universe" > /etc/apt/sources.list.d/jammy.list \
-    && apt update \
-    && apt-get download mingw-w64-common/jammy mingw-w64-i686-dev/jammy \
-    && dpkg -i --force-overwrite mingw-w64-common_*.deb mingw-w64-i686-dev_*.deb \
-    && rm -f mingw-w64-*.deb /etc/apt/sources.list.d/jammy.list
-
-
-# Setup vcpkg
-RUN cd / \
-    && git clone -b 2023.06.20 https://github.com/microsoft/vcpkg \
-    && cd /vcpkg \
-    && ./bootstrap-vcpkg.sh \
-    && ln -s /vcpkg/vcpkg /usr/bin/vcpkg
-COPY triplets/* /vcpkg/triplets/
-COPY toolchains/* /vcpkg/scripts/toolchains/
-
-# Workarounds for SDL2
-RUN ln -s /usr/gcc-4.8-clang-toolchain/include/asm-generic /usr/gcc-4.8-clang-toolchain/include/asm
+# Powershell: vcpkg runs applocal.ps1 after linking Windows binaries
+ARG PWSH_VERSION=7.7.1
+ARG PWSH_SHA256_X64=a65a8c81e51dbc4d4f492c737b0a0c635444107748bfb470b04819932dde79eb
+ARG PWSH_SHA256_ARM64=e406d329edfec0a7c14b97acfce69c58365a4c709c8b682f1b4f71c0988d8ea1
+ARG TARGETARCH
+RUN set -e; \
+    if [ "$TARGETARCH" = "arm64" ]; then arch=arm64; sha="$PWSH_SHA256_ARM64"; else arch=x64; sha="$PWSH_SHA256_X64"; fi; \
+    curl -sSfL -o /tmp/pwsh.tar.gz \
+        "https://github.com/PowerShell/PowerShell/releases/download/v${PWSH_VERSION}/powershell-${PWSH_VERSION}-linux-${arch}.tar.gz"; \
+    echo "${sha}  /tmp/pwsh.tar.gz" | sha256sum -c -; \
+    mkdir -p /opt/microsoft/powershell; \
+    tar -xzf /tmp/pwsh.tar.gz -C /opt/microsoft/powershell; \
+    chmod +x /opt/microsoft/powershell/pwsh; \
+    ln -s /opt/microsoft/powershell/pwsh /usr/local/bin/pwsh; \
+    rm /tmp/pwsh.tar.gz; \
+    pwsh -NoProfile -Command "Write-Output 'Powershell installed successfully.'"
 
 # Workaround for clang-mingw incompatibilities
 # Clang has different sets of vector intrinsics compared to gcc.
 # This command "overwrites" those intrinsic defs to Clang's ones instead.
 # See https://clang.llvm.org/compatibility.html#vector_builtins for more description.
-RUN rm /usr/lib/gcc/i686-w64-mingw32/9.4-posix/include/*intrin* \
-    && cp /usr/local/lib/clang/18/include/*intrin* /usr/lib/gcc/i686-w64-mingw32/9.4-posix/include/
+RUN mingw_root=$(ls -d /usr/lib/gcc/i686-w64-mingw32/*-posix) \
+    && rm "$mingw_root"/include/*intrin* \
+    && cp "$(clang -print-resource-dir)"/include/*intrin* "$mingw_root/include/" \
+    # libstdc++ 13.2 references ios_base_library_init from <iostream> by its ELF name, the i686 COFF name has
+    # an extra underscore and clang leaves it undefined. GCC 13.3 limits this to ELF, same change here.
+    && sed -i 's/^#elif defined(_GLIBCXX_SYMVER_GNU)$/#elif defined(_GLIBCXX_SYMVER_GNU) \&\& defined(__ELF__)/' \
+        "$mingw_root/include/c++/iostream" \
+    && grep -q 'defined(_GLIBCXX_SYMVER_GNU) && defined(__ELF__)' "$mingw_root/include/c++/iostream"
 
-# Cleanup apt lists from the image
-RUN rm -rf /var/lib/apt/lists/*
+# Setup vcpkg. The vcpkg tool has no bundled cmake/ninja for arm64, use the system ones everywhere.
+ENV VCPKG_FORCE_SYSTEM_BINARIES=1
+RUN cd / \
+    && git clone https://github.com/microsoft/vcpkg \
+    && cd /vcpkg \
+    && ./bootstrap-vcpkg.sh -disableMetrics \
+    && ln -s /vcpkg/vcpkg /usr/bin/vcpkg
+COPY triplets/* /vcpkg/triplets/
+COPY toolchains/* /vcpkg/scripts/toolchains/
 
 # Try to build a test project with vcpkg.json to prefetch dependencies into the image
 COPY deps_prefetch_project/ /tmp/deps_prefetch_project

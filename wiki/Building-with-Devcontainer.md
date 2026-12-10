@@ -9,11 +9,11 @@ Currently support for debugging is incomplete. IntelliSense should only work whe
 
 ## Manually building without vscode
 
-Requires Docker.
+Requires Docker. The image exists for amd64 and arm64 hosts (Apple Silicon runs it natively).
 
 1. Ensure that your current working directory is the repository's root directory.
      - For example, if your repository is at `/home/$USER`, then your current working directory should be `/home/$USER/FTL-Hyperspace`
-2. `docker run -it --rm -v $PWD:/ftl ghcr.io/ftl-hyperspace/hs-devcontainer:v2`
+2. `docker run -it --rm -v $PWD:/ftl ghcr.io/ftl-hyperspace/hs-devcontainer:v3`
   * (`$PWD` may vary by your shell, e.g. if it's cmd then use `%cd%` instead)
   * If you want to build the image by yourself (e.g., changed the .devcontainer directory),
     build and run the image using following command:
@@ -57,6 +57,6 @@ On changing the build target (like changing to linux build or debug build), dele
 * vscode: delete `build/` then re-run `CMake: Build`.
 * manually: delete `build/` then redo from step 5 (`ninja`)
 
-On changing the compiler toolchain files in the .devcontainer folder, you need to (re)build your container image (may take several hours). And also you delete `build/` directory for clean rebuild.
+On changing the compiler toolchain files in the .devcontainer folder, you need to (re)build your container image (may take an hour or more, it compiles clang). And also you delete `build/` directory for clean rebuild.
 * vscode: Open `.devcontainer/devcontainer.json` then change `build.dockerfile` from `Dockerfile` to `Dockerfile-actual`. Then run `Dev Containers: Rebuild Container` command.
 * manually: see additional instruction from step 2.
