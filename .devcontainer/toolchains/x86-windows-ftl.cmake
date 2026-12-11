@@ -23,6 +23,9 @@ string(CONCAT _compiler_flags
     # REF: https://github.com/msys2/MINGW-packages/issues/9052#issuecomment-756456305
     " -D__MINGW_FORCE_SYS_INTRINS"
 
+    # Skip mingw-w64 11's own __cpuidex, it clashes with clang's from cpuid.h
+    " -D__INTRINSIC_DEFINED___cpuidex"
+
     # Disable multiple definition of std::type_info::operator==
     " -D__GXX_TYPEINFO_EQUALITY_INLINE=0"
 

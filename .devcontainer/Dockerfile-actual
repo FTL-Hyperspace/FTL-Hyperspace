@@ -1,4 +1,4 @@
-ARG UBUNTU=ubuntu:26.04
+ARG UBUNTU=ubuntu:24.04
 
 # 1st image: Build llvm and wayland-scanner
 FROM ${UBUNTU} AS toolchain-builder
