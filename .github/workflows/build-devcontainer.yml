@@ -2,7 +2,7 @@ name: 'Build devcontainer'
 on:
   schedule:
     # 1st every months
-    - cron: '0 0 1 * *' 
+    - cron: '0 0 1 * *'
   workflow_dispatch:
     # Manual run
   push:
@@ -10,13 +10,92 @@ on:
     branches: [master]
     paths:
       - '.devcontainer/**'
+  pull_request:
+    branches: [master]
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/build-devcontainer.yml'
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
   build:
+    strategy:
+      matrix:
+        include:
+          - platform: linux/amd64
+            arch: amd64
+            runner: ubuntu-latest
+          - platform: linux/arm64
+            arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image name
+        id: image
+        run: |
+          source .devcontainer/devcontainer.sh
+          echo "name=${DEVCONTAINER_IMAGE}" >> "$GITHUB_OUTPUT"
+
+      - name: Build container (and push it by digest)
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: .devcontainer
+          file: .devcontainer/Dockerfile-actual
+          platforms: ${{ matrix.platform }}
+          cache-from: type=gha,scope=devcontainer-${{ matrix.arch }}
+          cache-to: type=gha,scope=devcontainer-${{ matrix.arch }},mode=max
+          outputs: ${{ github.event_name == 'pull_request' && 'type=cacheonly' || format('type=image,name={0},push-by-digest=true,name-canonical=true,push=true', steps.image.outputs.name) }}
+
+      - name: Note digest
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/digests
+          digest="${{ steps.build.outputs.digest }}"
+          touch "/tmp/digests/${digest#sha256:}"
+
+      - name: Store digest
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: digest-${{ matrix.arch }}
+          path: /tmp/digests/*
+          retention-days: 1
+
+  merge:
+    if: github.event_name != 'pull_request'
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Fetch digests
+        uses: actions/download-artifact@v7
+        with:
+          pattern: digest-*
+          merge-multiple: true
+          path: /tmp/digests
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
@@ -25,9 +104,9 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build container and cache it
-        # Should match to devcontainer.json setup
+      - name: Push the multi-architecture tag
         run: |
           source .devcontainer/devcontainer.sh
-          docker buildx build --load --build-arg BUILDKIT_INLINE_CACHE=1 -f .devcontainer/Dockerfile-actual -t $DEVCONTAINER_FULL .devcontainer
-          docker push $DEVCONTAINER_FULL
+          docker buildx imagetools create -t "$DEVCONTAINER_FULL" \
+            $(cd /tmp/digests && printf "${DEVCONTAINER_IMAGE}@sha256:%s " *)
+          docker buildx imagetools inspect "$DEVCONTAINER_FULL"
