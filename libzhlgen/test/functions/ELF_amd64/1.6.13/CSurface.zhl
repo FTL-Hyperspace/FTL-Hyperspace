@@ -85,7 +85,7 @@ static cleanup __amd64 void CSurface::GL_RenderPrimitiveWithColor(GL_Primitive *
 ".4885ff534889fb74178b":  // unique sig
 static cleanup __amd64 void CSurface::GL_DestroyPrimitive(GL_Primitive *primitive);
 ".534883ec40660fd644":  // unique sig
-cleanup __amd64 GL_Primitive *CSurface::GL_CreateTrianglePrimitive(CSurface *this, Point p1, Point p2, Point p3, GL_Color color); // 005a8af0
+static cleanup __amd64 GL_Primitive *CSurface::GL_CreateTrianglePrimitive(Point p1, Point p2, Point p3, GL_Color color); // 005a8af0
 ".415548ba00":  // unique sig
 cleanup __amd64 GL_Primitive *CSurface::GL_CreateMultiTrianglePrimitive(CSurface *this, std::vector<Pointf> *points, GL_Color color); // 005a8c60
 ".53f30f58":  // unique sig
