@@ -42,6 +42,8 @@
 #include <queue>
 #include <io.h>
 #include <stdio.h>
+#include <cstdint>
+#include <array>
 #undef LoadImage
 
 #ifndef M_PI
