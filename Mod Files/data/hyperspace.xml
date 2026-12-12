@@ -3365,4 +3365,56 @@ example: <text>This text is painted, like [style[color:FF0000]]Red[[/style]], [s
 
 <multipleOverCapacity enabled="false"/>
 
+<!-- Overwrite programmatic UI colors
+
+NOTE: This feature existed before hyperspace went open source
+in 1.0.1, but was never documented (only multiverse used it)
+
+A few UI elements gain their color in the hardcode of FTL,
+unlike most buttons that get their color from the textures.
+
+Syntax ->
+
+<colors>
+	<textButtons>
+	      <inactive r="160" g="162" b="171" a="0.8"/>
+	      <active/> A tag can remain empty without any effects
+	</textButtons>
+    <systemDetails>
+    
+    </systemDetails>
+</colors>
+
+rgb atributes are integers randing between 0-255
+a is a floating point between 0.0 - 1.0 (Calcualate by x / 255)
+
+Full skelleton below:
+
+-->
+
+<colors>
+	<textButtons>
+		<inactive/>
+		<active/>
+		<selected/>
+		<text/>
+		<autofireOff/>
+		<autofireOffSelected/>
+		<autofireOn/>
+		<autofireOnSelected/>
+		<jumpNoEngines/>
+		<jumpNoEnginesText/>
+		<jumpActive/>
+		<jumpSelected/>
+		<jumpText/>
+		<jumpTextSelected/>
+		<jumpNoFuel/>
+		<jumpNoFuelText/>
+	</textButtons>
+	<textButtons>
+		<detailsBarOn/>
+		<detailsBarOff/>
+	</textButtons>
+<colors/>
+
 </FTL>
