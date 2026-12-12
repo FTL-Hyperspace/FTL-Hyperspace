@@ -412,6 +412,8 @@ __thiscall CrewMember *ShipManager::AddCrewMemberFromString(ShipManager *this, c
 __thiscall void ShipManager::ExportShip(ShipManager *this, int file);
 ".578d7c240883e4f0ff77fc5589e557565389ce83ec3cc701":  // unique sig
 __thiscall void ShipManager::destructor(ShipManager *this);
+".5589e553":  // non-unique sig
+__thiscall void ShipManager::destructor2(ShipManager *this);
 ".578d7c240883e4f0ff77fc5589e557565383ec3c8b3fc7":  // unique sig
 __thiscall SpaceDrone *ShipManager::CreateSpaceDrone(ShipManager *this, const DroneBlueprint *bp);
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b37893424e8????????83ec0485c074??8d65f405":  // unique sig

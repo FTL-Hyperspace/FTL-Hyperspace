@@ -4,6 +4,8 @@ cleanup __amd64 void ShipManager::constructor(ShipManager *this, int _shipId); /
 cleanup __amd64 void ShipManager::destructor(ShipManager *this);
 ".5548":  //
 cleanup __amd64 void ShipManager::OnCleanup(ShipManager *this); // 100081380 Linux DWARF prototype catalog by linkage
+"!.554889e553":  //
+cleanup __amd64 void ShipManager::destructor2(ShipManager *this); // 100081680 Linux DWARF original prototype, Itanium D0 destructor
 ".554889e531":  //
 cleanup __amd64 void ShipManager::ModifyBP(ShipManager *this, int value); // 100081700 Linux DWARF prototype catalog by linkage
 ".55":  //

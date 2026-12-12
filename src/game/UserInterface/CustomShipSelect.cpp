@@ -2344,7 +2344,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, MouseClick, 9999, (int mX, int mY) -> void)
             this->currentShipId = this->shipSelect.GetSelection();
             if (this->currentShip)
             {
-                this->currentShip->destructor();
+                this->currentShip->destructor2();
             }
             this->SwitchShip(this->currentShipId, this->shipSelect.currentType);
             this->shipSelect.Close();
@@ -2487,7 +2487,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, MouseClick, 9999, (int mX, int mY) -> void)
 
         if (this->currentShip)
         {
-            this->currentShip->destructor();
+            this->currentShip->destructor2();
         }
 
         this->SwitchShip(shipId, shipType);
@@ -2504,7 +2504,7 @@ HOOK_METHOD(ShipBuilder, MouseClick, (int x, int y) -> void)
 
     if (customSel->Initialized() && customSel->GetSelection() != -1)
     {
-        currentShip->destructor();
+        currentShip->destructor2();
 
         customSel->SwitchShip(this, customSel->GetSelectedId(), shipSelect.currentType, true);
         customSel->ClearSelection();
@@ -2537,7 +2537,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CycleShipNext, 9999, () -> void)
     int nextShipId = customSel->CycleShipNext(currentShipId, currentType);
     if (nextShipId >= 100)
     {
-        currentShip->destructor();
+        currentShip->destructor2();
         customSel->SwitchShip(this, nextShipId, currentType);
     }
     else
@@ -2556,7 +2556,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CycleShipPrevious, 9999, () -> void)
     int prevShipId = customSel->CycleShipPrevious(currentShipId, currentType);
     if (prevShipId >= 100)
     {
-        currentShip->destructor();
+        currentShip->destructor2();
         customSel->SwitchShip(this, prevShipId, currentType);
     }
     else
@@ -2618,7 +2618,7 @@ HOOK_METHOD(ShipBuilder, MouseClick, (int x, int y) -> void)
             {
                 auto randomShip = unlocked[random32() % unlocked.size()];
 
-                currentShip->destructor();
+                currentShip->destructor2();
 
                 customSel->SwitchShip(this, randomShip.first, randomShip.second, true);
             }
@@ -3828,7 +3828,7 @@ HOOK_METHOD(ShipBuilder, Open, () -> void)
 
     if (customSel->hideFirstPage)
     {
-        currentShip->destructor();
+        currentShip->destructor2();
 
         customSel->SwitchShip(this, customSel->GetShipButtonIdFromName(customSel->customShipOrder[0]) + 100, 0);
     }
@@ -3895,7 +3895,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, OnKeyDown, 9999, (SDLKey key) -> void)
                     CycleTypeNext();
                     break;
                 case SDLK_ESCAPE:
-                    currentShip->destructor();
+                    currentShip->destructor2();
                     Close();
                     break;
                 default:
