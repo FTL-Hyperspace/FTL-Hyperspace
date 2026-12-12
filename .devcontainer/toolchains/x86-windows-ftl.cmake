@@ -5,12 +5,12 @@ set(CMAKE_SYSTEM_NAME Windows)
 
 # Get clang version
 execute_process(
-    COMMAND clang -v
-    ERROR_VARIABLE _clang_v_output
+    COMMAND clang -print-resource-dir
+    OUTPUT_VARIABLE _clang_resource_dir
+    OUTPUT_STRIP_TRAILING_WHITESPACE
     COMMAND_ERROR_IS_FATAL ANY
 )
-string(REGEX REPLACE ".*version ([0-9]+\\.[0-9]+\\.[0-9]+).*" "\\1" _clang_version "${_clang_v_output}")
-message(STATUS "clang version: ${_clang_version}")
+message(STATUS "clang resource dir: ${_clang_resource_dir}")
 
 # Get mingw root
 file(GLOB _mingw_versioned_root LIST_DIRECTORIES true "/usr/lib/gcc/i686-w64-mingw32/*-posix")
@@ -22,6 +22,9 @@ string(CONCAT _compiler_flags
     # Force mingw to use clang intrinsics
     # REF: https://github.com/msys2/MINGW-packages/issues/9052#issuecomment-756456305
     " -D__MINGW_FORCE_SYS_INTRINS"
+
+    # Skip mingw-w64 11's own __cpuidex, it clashes with clang's from cpuid.h
+    " -D__INTRINSIC_DEFINED___cpuidex"
 
     # Disable multiple definition of std::type_info::operator==
     " -D__GXX_TYPEINFO_EQUALITY_INLINE=0"
@@ -60,7 +63,7 @@ foreach(lang C CXX)
     list(APPEND CMAKE_${lang}_STANDARD_INCLUDE_DIRECTORIES
         # clang++ -target i686-w64-windows-gnu -E -x c -v - < /dev/null
         # This should override xmmintrin.h so that gcc intrinsics for vector instructions are not used
-        "/usr/local/lib/clang/${_clang_version}/include"
+        "${_clang_resource_dir}/include"
         
         # i686-w64-mingw32-g++-posix -E -x c++ - -v < /dev/null
         "${_mingw_versioned_root}/include/c++"

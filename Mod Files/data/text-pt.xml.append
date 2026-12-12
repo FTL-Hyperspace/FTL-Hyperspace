@@ -325,7 +325,7 @@ Tecla: \1</text> <!-- \1 is more info hotkey -->
 <text name="shields_6" language="pt">7 Barreiras</text>
 <text name="shields_7" language="pt">8 Barreiras</text>
 
-<text name="max_augments" language="pt">Sua nave só pode suportar \1 reforço.</text>
+<text name="max_augments" language="pt">Sua nave só pode ter \1 reforços.</text>
 <text name="shot_limit" language="pt">Limite de Tiros da Arma: \1</text>
 <text name="shots_remaining" language="pt">Tiros: \1</text>
 <text name="warning_shot_limit" language="pt">LIMITE DE TIROS ALCANÇADO</text>
@@ -352,4 +352,3 @@ Tecla: \1</text> <!-- \1 is more info hotkey -->
 <text name="tooltip_supergrid" language="pt">Visão avançada dos sinais: \nMostra todas as conexões no mapa do setor se ativado.</text>
 
 <text name="tooltip_bugreport" language="pt">Clique aqui para reportar um erro.</text>
-<text name="aug_CARGO_SLOT_desc" language="pt">Aumenta em 1 a quantidade de espaço da sua carga.</text>
