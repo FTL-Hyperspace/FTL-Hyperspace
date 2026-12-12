@@ -1,5 +1,5 @@
 "554889e54157415641554154534883ec284189??89":
-cleanup __amd64 void RockAlien::constructor(RockAlien *this, const CrewBlueprint& _blueprint, int _shipId, bool _intruder, CrewAnimation* _animation); // 100061f10 Linux DWARF prototype catalog by linkage
+noHook __amd64 void RockAlien::DO_NOT_HOOK(); // 100061f10 Linux DWARF prototype catalog by linkage
 "!.5548":  //
 cleanup __amd64 void RockAlien::destructor(RockAlien *this); // 100061fe0 Itanium source destructor prototype, Itanium D1 destructor
 ".554889e531":  //

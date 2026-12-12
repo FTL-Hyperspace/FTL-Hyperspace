@@ -17,7 +17,7 @@ noHook __amd64 void ShipSelect::GetSelection();
 // mac reached the same conclusion and anchored its copy, so no platform binds it:
 // cleanup __amd64 int ShipSelect::GetSelectedShip(ShipSelect *this);
 ".415789f241":  // unique sig
-cleanup __amd64 void ShipSelect::PreSelectShip(ShipSelect *this, int ship); // 00558e00 DWARF original prototype
+noHook __amd64 void ShipSelect::PreSelectShip(ShipSelect *this, int ship); // 00558e00 DWARF original prototype
 "!.85f6534889fb78":  // unique sig
 cleanup __amd64 void ShipSelect::SelectShip(ShipSelect *this, int ship); // 0055ae80 DWARF original prototype
 ".4157415641554154554889fd5389f34883ec38":  // unique sig
@@ -30,12 +30,6 @@ cleanup __amd64 void ShipSelect::Open(ShipSelect *this, int currentId, int curre
 cleanup __amd64 void ShipSelect::destructor(ShipSelect *this); // 0055ea40 DWARF original prototype, Itanium D1 destructor
 ".41564155415455534889fb4883ec5080":  // unique sig
 cleanup __amd64 void ShipSelect::OnRender(ShipSelect *this);
-/* PreSelect is inlined on Mac, luckily both unused - commented out for now
-".415789f241564989fe4155415455534881eca8020000":
-cleanup __amd64 void ShipSelect::SelectShip(ShipSelect *this, int shipType);
-"!.85f6534889fb":
-cleanup __amd64 void ShipSelect::PreSelectShip(ShipSelect *this, int shipType);
-*/
 
 
 struct ShipSelect

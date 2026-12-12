@@ -1,5 +1,5 @@
 "554889e54157415641554154534883ec58??????????????????????????????????????????c745":
-cleanup __amd64 void BoarderDrone::constructor(BoarderDrone *this, const std::string& _type, const std::string& _name, int _shipId, const DroneBlueprint* _blueprint, CrewAnimation* _anim); // 10001a210 legacy Mac prototype with hidden leading args
+noHook __amd64 void BoarderDrone::DO_NOT_HOOK(); // 10001a210 legacy Mac prototype with hidden leading args
 ".554889e583":  //
 cleanup __amd64 void BoarderDrone::Jump(BoarderDrone *this); // 10001bf50 Linux DWARF prototype catalog by linkage
 "!.554889e553504889fb488d05??????00488903488d05??????00488983f8080000488dbb300a0000e8??a2":  //

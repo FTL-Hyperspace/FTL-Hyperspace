@@ -26,13 +26,6 @@ cleanup __amd64 void ShipSelect::OnRender(ShipSelect *this);
 ".55":  //
 cleanup __amd64 void ShipSelect::Open(ShipSelect *this, int currentId, int currentType);
 
-/* Inlined into SelectShip - luckily both unused
-"NULL":
-cleanup __amd64 void ShipSelect::PreSelectShip(ShipSelect *this, int shipType);
-*/
-// "!.55":
-// cleanup __amd64 int ShipSelect::GetSelectedShip(ShipSelect *this); // Unused and actually called GetSelection
-
 
 struct ShipSelect
 {{

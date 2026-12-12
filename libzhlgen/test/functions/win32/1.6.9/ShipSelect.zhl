@@ -29,13 +29,6 @@ __thiscall void ShipSelect::destructor(ShipSelect *this); // 00518180 DWARF orig
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec6c80b948":  // unique sig
 __thiscall void ShipSelect::OnRender(ShipSelect *this);
 
-/* PreSelect is inlined on Mac, luckily both unused - commented out for now
-"578d7c240883e4f0ff77fc5589e55756538d9d48f9ffff81ec????????8b07":
-__thiscall void ShipSelect::SelectShip(ShipSelect *this, int shipType);
-".578d7c240883e4f0ff77fc5589e5575389cb83ec108b0785c078??83b9780100000274??89d9890424e8????????83ec048d65f8":
-__thiscall void ShipSelect::PreSelectShip(ShipSelect *this, int shipType);
-*/
-
 
 struct ShipSelect
 {{
