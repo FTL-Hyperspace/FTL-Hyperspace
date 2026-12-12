@@ -1,6 +1,4 @@
-"578d7c240883e4f0ff77fc5589e55756538d9d48":  // unique sig
-__thiscall void ShipSelect::SelectShip(ShipSelect *this, int ship); // 0050eb00 DWARF original prototype
-".578d7c240883e4f0ff77fc5589e5575389cb83ec10c74424046e":  // unique sig
+"578d7c240883e4f0ff77fc5589e5575389cb83ec10c74424046e":  // unique sig
 __thiscall void ShipSelect::constructor(ShipSelect *this);
 ".5589e55756538b7920":  // unique sig
 __thiscall void ShipSelect::ClearShipButtons(ShipSelect *this);
@@ -15,7 +13,7 @@ __thiscall void ShipSelect::MouseClick(ShipSelect *this);
 ".578d7c240883e4f0ff77fc5589e557565389ce83ec5c8b0780":  // unique sig
 __thiscall void ShipSelect::OnTouch(ShipSelect *this, TouchAction action, int id, int x, int y, int initialX, int initialY); // 00515400 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e5575389cb83ec108b0785":  // unique sig
-__thiscall void ShipSelect::SelectShip1(ShipSelect *this, int ship); // 00515880 DWARF original prototype
+__thiscall void ShipSelect::SelectShip(ShipSelect *this, int ship); // 00515880 DWARF original prototype
 ".5581c144":  // unique sig
 __thiscall void ShipSelect::Close(ShipSelect *this);
 ".8b4138c38db6000000008d":  // unique sig
@@ -30,13 +28,6 @@ __thiscall void ShipSelect::Open(ShipSelect *this, int currentId, int currentTyp
 __thiscall void ShipSelect::destructor(ShipSelect *this); // 00518180 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec6c80b948":  // unique sig
 __thiscall void ShipSelect::OnRender(ShipSelect *this);
-
-/* PreSelect is inlined on Mac, luckily both unused - commented out for now
-"578d7c240883e4f0ff77fc5589e55756538d9d48f9ffff81ec????????8b07":
-__thiscall void ShipSelect::SelectShip(ShipSelect *this, int shipType);
-".578d7c240883e4f0ff77fc5589e5575389cb83ec108b0785c078??83b9780100000274??89d9890424e8????????83ec048d65f8":
-__thiscall void ShipSelect::PreSelectShip(ShipSelect *this, int shipType);
-*/
 
 
 struct ShipSelect
