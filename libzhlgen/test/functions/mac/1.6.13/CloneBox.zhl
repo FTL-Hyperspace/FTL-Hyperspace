@@ -1,7 +1,11 @@
 "554889e54157415641554154534881ecc80000004889d3":
 cleanup __amd64 void CloneBox::constructor(CloneBox *this, Point _loc, CloneSystem* _clone);
-"!.554889e553":  //
-cleanup __amd64 void CloneBox::destructor(CloneBox *this); // 1000f0ca0 Itanium source destructor prototype, Itanium D2 destructor
+"!554889e553504889fb488d05????24":  //
+cleanup __amd64 void CloneBox::destructor2(CloneBox *this); // 1000f0ca0 Itanium source destructor prototype, Itanium D2 destructor
+"!.55":  //
+cleanup __amd64 void CloneBox::destructor1(CloneBox *this); // 1000f0ce0 Itanium source destructor prototype, Itanium D1 destructor
+"!.55":  //
+cleanup __amd64 void CloneBox::destructor(CloneBox *this); // 1000f0d20 Itanium source destructor prototype, Itanium D0 destructor
 ".554889e5b8":  //
 cleanup __amd64 int CloneBox::GetCooldownLevel(CloneBox *this); // 1000f0d60 Linux DWARF prototype catalog by linkage
 ".55":  //
