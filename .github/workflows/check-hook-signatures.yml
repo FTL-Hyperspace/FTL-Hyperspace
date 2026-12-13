@@ -21,7 +21,7 @@ jobs:
           python-version: '3.x'
 
       - name: Install lua
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.3 lua-lpeg lua-filesystem
+        run: sudo add-apt-repository -y universe && sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.3 lua-lpeg lua-filesystem
 
       - name: Generate hook definitions
         run: LUA=lua5.3 libzhlgen/parsefuncs.sh

@@ -3854,6 +3854,8 @@ HOOK_METHOD(ShipBuilder, CycleTypeNext, () -> void)
     {
         auto customSel = CustomShipSelect::GetInstance();
         int type = customSel->CycleType(currentShipId, currentType, true);
+
+        // TODO: Maybe add delete check here like the vanilla implementation?
         customSel->SwitchShip(this, currentShipId, type);
     }
 }
@@ -3865,6 +3867,8 @@ HOOK_METHOD(ShipBuilder, CycleTypePrev, () -> void)
     {
         auto customSel = CustomShipSelect::GetInstance();
         int type = customSel->CycleType(currentShipId, currentType, false);
+
+        // TODO: Maybe add delete check here like the vanilla implementation?
         customSel->SwitchShip(this, currentShipId, type);
     }
 }
