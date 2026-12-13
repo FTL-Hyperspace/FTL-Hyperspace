@@ -179,7 +179,7 @@ __thiscall std::vector<CrewMember*> ShipManager::GetCrewList(ShipManager *this);
 ".5531d289e557565389cb83e4f083ec208b7d088b771c":  // unique sig
 __thiscall std::vector<ShipSystem*> ShipManager::GetSystemList(ShipManager *this); // 00493c10 DWARF original prototype
 ".5589e583e4f083ec108b4104890424e8????????89":  // unique sig
-__thiscall std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this); // 00493ca0 DWARF original prototype
+noHook std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this); // 00493ca0 DWARF original prototype
 ".558b81c804000089e583e4f08b55088b049083f8ff74??8b51188b0c82e8":  // unique sig
 __thiscall int ShipManager::GetSystemPower(ShipManager *this, int systemId);
 ".5589e5565331db":  // unique sig
@@ -453,14 +453,21 @@ struct ShipManager depends (PowerManager, ShieldPower)
 		this->constructor(shipId);
 	}
 
-	inline Pointf GetRoomCenter(int roomId)
-	{
-		return ship.GetRoomCenter(roomId);
-	}
-
 	~ShipManager()
 	{
 		this->destructor();
+	}
+
+	std::pair<int, int> GetAvailablePower()
+	{
+		PowerManager *powerMan = PowerManager::GetPowerManager(iShipId);
+
+		return std::pair<int, int>(powerMan->currentPower.second, powerMan->currentPower.second - powerMan->currentPower.first);
+	}
+
+	inline Pointf GetRoomCenter(int roomId)
+	{
+		return ship.GetRoomCenter(roomId);
 	}
 
 	inline int GetSelectedRoom(int x, int y, bool bIncludeWalls)

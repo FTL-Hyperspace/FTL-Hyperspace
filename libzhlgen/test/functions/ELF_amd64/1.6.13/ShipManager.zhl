@@ -167,7 +167,7 @@ cleanup __amd64 std::vector<CrewMember*> ShipManager::GetCrewList(ShipManager *t
 ".41544531c04531e4554889f553488b4e30":  // unique sig
 cleanup __amd64 std::vector<ShipSystem*> ShipManager::GetSystemList(ShipManager *this); // 004ba110 DWARF original prototype
 ".4883ec088b7f08e8????????4889c7e8????????48":  // unique sig
-cleanup __amd64 std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this); // 004ba1d0 DWARF original prototype
+noHook __amd64 std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this); // 004ba1d0 DWARF original prototype
 ".488b87580600004863f6486304b083f8ff740d488b5728488b3cc2e9????????f3":  // unique sig
 cleanup __amd64 int ShipManager::GetSystemPower(ShipManager *this, int systemId);
 ".4883ec08488b8758060000486350":  // unique sig
@@ -458,6 +458,13 @@ struct ShipManager depends (PowerManager, ShieldPower)
 	~ShipManager()
 	{
 		this->destructor();
+	}
+
+	std::pair<int, int> GetAvailablePower()
+	{
+		PowerManager *powerMan = PowerManager::GetPowerManager(iShipId);
+
+		return std::pair<int, int>(powerMan->currentPower.second, powerMan->currentPower.second - powerMan->currentPower.first);
 	}
 
 	inline Pointf GetRoomCenter(int roomId)

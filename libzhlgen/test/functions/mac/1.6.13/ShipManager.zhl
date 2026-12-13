@@ -301,7 +301,7 @@ cleanup __amd64 std::vector<CrewMember*> ShipManager::GetCrewList(ShipManager *t
 ".55":  //
 cleanup __amd64 std::vector<ShipSystem*> ShipManager::GetSystemList(ShipManager *this); // 100097810 Linux DWARF prototype catalog by linkage
 "!.55":  //
-cleanup __amd64 std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this); // 1000978b0 Linux DWARF prototype catalog by linkage
+noHook __amd64 std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this); // 1000978b0 Linux DWARF prototype catalog by linkage
 "!.55":  //
 cleanup __amd64 void ShipManager::ClearStatusAll(ShipManager *this); // 1000978d0 Linux DWARF prototype catalog by linkage
 ".83fe":  //
@@ -450,6 +450,13 @@ struct ShipManager depends (PowerManager, ShieldPower)
 	~ShipManager()
 	{
 		this->destructor();
+	}
+	
+	std::pair<int, int> GetAvailablePower()
+	{
+		PowerManager *powerMan = PowerManager::GetPowerManager(iShipId);
+
+		return std::pair<int, int>(powerMan->currentPower.second, powerMan->currentPower.second - powerMan->currentPower.first);
 	}
 
 	inline Pointf GetRoomCenter(int roomId)
