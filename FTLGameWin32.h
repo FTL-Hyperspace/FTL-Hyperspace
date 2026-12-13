@@ -84,9 +84,7 @@ struct CachedPrimitive
 
 	LIBZHL_API void CreatePrimitive();
 	LIBZHL_API void OnRender(const GL_Color &color);
-	LIBZHL_API CachedPrimitive *copy_assign_1(CachedPrimitive *rhs);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	void *vptr;
 	GL_Primitive *primitive;
@@ -129,14 +127,13 @@ struct CachedImage : CachedPrimitive
 	LIBZHL_API void SetPosition(int x, int y);
 	LIBZHL_API void SetRotation(float _rotation);
 	LIBZHL_API void SetScale(float wScale, float hScale);
-	LIBZHL_API void constructor(const std::string &path, int x, int y);
 	LIBZHL_API void constructor(const std::string &path, CachedImage::Centered centered);
-	LIBZHL_API void constructor(GL_Texture *texture, CachedImage::Centered centered);
+	LIBZHL_API void constructor();
 	LIBZHL_API void constructor(const CachedImage &other);
+	LIBZHL_API void constructor(const std::string &path, int x, int y);
 	LIBZHL_API void constructor(GL_Texture *texture, int x, int y);
-	LIBZHL_API CachedImage *copy_assign_1(CachedImage *rhs);
+	LIBZHL_API void constructor(GL_Texture *texture, CachedImage::Centered centered);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::string imageName;
 	GL_Texture *texture;
@@ -193,6 +190,7 @@ struct Point
 	LIBZHL_API Point RotatePoint(float angle, Point p);
 	LIBZHL_API Point RotatePoint(float angle);
 	LIBZHL_API float Slope(Point p);
+	LIBZHL_API void constructor();
 	LIBZHL_API void constructor(int x, int y);
 	LIBZHL_API bool equals(Point p);
 	
@@ -216,7 +214,13 @@ struct TextLibrary
 	}
 
 	LIBZHL_API void Clear();
+	LIBZHL_API std::string DoFormatText_template_float(int index, const std::string &text, float v);
+	LIBZHL_API std::string DoFormatText_template_int(int index, const std::string &text, int v);
+	LIBZHL_API std::string DoFormatText_template_std_string(int index, const std::string &text, const std::string &v);
 	LIBZHL_API std::string FormatText_template_TextString(const std::string &name, TextString *param_2);
+	LIBZHL_API std::string FormatText_template_float(const std::string &name);
+	LIBZHL_API std::string FormatText_template_int(const std::string &name);
+	LIBZHL_API std::string FormatText_template_std_string(const std::string &name);
 	LIBZHL_API std::string GetText(const std::string &name, const std::string &lang);
 	LIBZHL_API void LoadText(const std::string &data, const std::string &filename);
 	
@@ -628,7 +632,6 @@ struct LIBZHL_INTERFACE AnimationTracker
 	LIBZHL_API void StartReverse(float time);
 	LIBZHL_API void Stop(bool resetTime);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float time;
 	bool loop;
@@ -878,13 +881,9 @@ struct Animation
 	LIBZHL_API void Start(bool reset);
 	LIBZHL_API void StartReverse(bool reset);
 	LIBZHL_API void Update();
-	LIBZHL_API void constructor(Animation **param_1);
-	LIBZHL_API void constructor(Animation *param_1);
 	LIBZHL_API void constructor(const std::string &_image, int _length, float _time, Pointf _position, int _imageWidth, int _imageHeight, int _stripStartX, int _numFrames);
-	LIBZHL_API void constructor(const std::string &image, float length, AnimationDescriptor descriptor, Pointf position);
 	LIBZHL_API void constructor(GL_Texture *image, float length, AnimationDescriptor descriptor, Pointf position);
-	LIBZHL_API Animation *copy_assign_1(Animation *param_2);
-	LIBZHL_API Animation *copy_assign_2(Animation *param_2);
+	LIBZHL_API void constructor(const std::string &image, float length, AnimationDescriptor descriptor, Pointf position);
 	LIBZHL_API void destructor();
 	
 	GL_Texture *animationStrip;
@@ -1151,7 +1150,6 @@ struct LIBZHL_INTERFACE ArmamentControl
 	LIBZHL_API void SetPosition(Point loc);
 	LIBZHL_API void constructor(int systemId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int systemId;
 	CommandGui *gui;
@@ -1233,7 +1231,6 @@ struct WarningMessage
 	LIBZHL_API void Start();
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	void *vptr;
 	AnimationTracker tracker;
@@ -1294,7 +1291,6 @@ struct LIBZHL_INTERFACE SystemBox
 	LIBZHL_API int TapBoxSystemHeight(int bar_h, int bar_gap, bool returnManningOffset);
 	LIBZHL_API void constructor(Point pos, ShipSystem *sys, bool playerUI);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Point location;
 	GL_Primitive *timerCircle[10];
@@ -1354,7 +1350,6 @@ struct CooldownSystemBox : SystemBox
 	LIBZHL_API void OnRender(bool ignoreStatus);
 	LIBZHL_API void constructor(Point pos, ShipSystem *sys, bool roundDown);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Primitive *box[5];
 	GL_Texture *bar[5];
@@ -1380,7 +1375,6 @@ struct ArtilleryBox : CooldownSystemBox
 	LIBZHL_API void OnRender(bool ignoreStatus);
 	LIBZHL_API void constructor(Point pos, ArtillerySystem *sys);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ArtillerySystem *artSystem;
 	Point buttonOffset;
@@ -1396,12 +1390,10 @@ struct CachedRect : CachedPrimitive
 	LIBZHL_API void CreatePrimitive();
 	LIBZHL_API void SetPosition(int x, int y);
 	LIBZHL_API void SetSize(int w, int h);
-	LIBZHL_API void constructor();
 	LIBZHL_API void constructor(CachedRect *source);
+	LIBZHL_API void constructor();
 	LIBZHL_API void constructor(int x, int y, int w, int h);
-	LIBZHL_API CachedRect *copy_assign_1(CachedRect *rhs);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int x;
 	int y;
@@ -1418,6 +1410,8 @@ struct CachedRectOutline : CachedPrimitive
 	int thickness;
 };
 
+struct ComputerGlowInfo;
+
 struct ShipObject;
 
 struct ShipObject
@@ -1426,8 +1420,8 @@ struct ShipObject
 	int HasCargo(const std::string& equip);
 	void CheckCargo(const std::string& equip, int& ret);
 
-	LIBZHL_API bool AddAugmentation(const std::string &augment);
 	LIBZHL_API void AddAugmentation(const std::string &augId, int slot);
+	LIBZHL_API bool AddAugmentation(const std::string &augment);
 	LIBZHL_API void AddEquipment(const std::string &blueName);
 	LIBZHL_API void ClearShipInfo();
 	LIBZHL_API int GetAugmentationCount();
@@ -1439,7 +1433,6 @@ struct ShipObject
 	LIBZHL_API void RemoveEquipment(const std::string &blueName, bool completely);
 	LIBZHL_API void SetEquipmentLevel(const std::string &blueName, int level);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	void *vptr;
 	int iShipId;
@@ -1540,6 +1533,7 @@ struct LIBZHL_INTERFACE ShipSystem
 	LIBZHL_API int GetEffectivePower();
 	LIBZHL_API static int __stdcall GetEngineDodgeFactor(int level);
 	LIBZHL_API bool GetExploded();
+	LIBZHL_API static ComputerGlowInfo *__stdcall GetGlowInfoForImage(const std::string &image);
 	LIBZHL_API std::string GetInteriorImageName();
 	LIBZHL_API bool GetIonPulse();
 	LIBZHL_API static std::string __stdcall GetLevelDescription(int systemId, int level, bool tooltip);
@@ -1583,7 +1577,6 @@ struct LIBZHL_INTERFACE ShipSystem
 	LIBZHL_API bool UpgradeSystem(int amount);
 	LIBZHL_API void constructor(int systemId, int roomId, int shipId, int startingPower);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int selectedState;
 	ShipObject _shipObj;
@@ -1663,7 +1656,6 @@ struct ArtillerySystem : ShipSystem
 	LIBZHL_API void SetEnemy(Targetable *ship);
 	LIBZHL_API void constructor(WeaponBlueprint *weapBlueprint, int roomId, int shipId, int starting_power);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ProjectileFactory *projectileFactory;
 	Targetable *target;
@@ -1809,7 +1801,6 @@ struct LIBZHL_INTERFACE Projectile : Collideable
 	LIBZHL_API void constructor(Projectile *param_1);
 	LIBZHL_API void constructor(Pointf position, int ownerId, int targetId, Pointf target);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Targetable _targetable;
 	Pointf position;
@@ -1855,7 +1846,6 @@ struct Asteroid : Projectile
 	LIBZHL_API void OnUpdate();
 	LIBZHL_API void constructor(Pointf pos, int destinationSpace);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *imageId;
 	float angle;
@@ -1896,8 +1886,6 @@ struct Description
 {
 	LIBZHL_API void constructor(Description *param_1);
 	LIBZHL_API void constructor();
-	LIBZHL_API Description &copy_assign_1(Description &other);
-	LIBZHL_API Description &copy_assign_2(const Description &other);
 	LIBZHL_API void destructor();
 	
 	TextString title;
@@ -1920,7 +1908,6 @@ struct LIBZHL_INTERFACE Blueprint
 	LIBZHL_API virtual std::string GetNameShort();
 	LIBZHL_API virtual int GetType();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::string name;
 	Description desc;
@@ -2007,7 +1994,6 @@ struct LIBZHL_INTERFACE EquipmentBox
 	LIBZHL_API void constructor(Point loc, int slot, Point size);
 	LIBZHL_API void constructor(Point pos, int slot);
 	LIBZHL_API virtual void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Primitive *blocked_overlay;
 	GL_Color overlayColor;
@@ -2051,7 +2037,6 @@ struct AugmentEquipBox : EquipmentBox
 	LIBZHL_API void SetShipManager(ShipManager *ship);
 	LIBZHL_API void constructor(Point loc, ShipManager *shipManager, int slot);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ShipManager *ship;
 };
@@ -2217,7 +2202,6 @@ struct LIBZHL_INTERFACE GenericButton
 	LIBZHL_API virtual void ResetPrimitives();
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Point position;
 	Globals::Rect hitbox;
@@ -2258,7 +2242,7 @@ struct Button : GenericButton
 	LIBZHL_API void SetInactiveImage(GL_Texture *texture);
 	LIBZHL_API void SetLocation(const Point pos);
 	LIBZHL_API void constructor();
-	LIBZHL_API void destructor1();
+	LIBZHL_API void destructor();
 	
 	GL_Texture *images[3];
 	GL_Primitive *primitives[3];
@@ -2307,7 +2291,6 @@ struct LIBZHL_INTERFACE StoreBox
 	LIBZHL_API void SetShopper(ShipManager *ship);
 	LIBZHL_API void constructor(const std::string &buttonImage, ShipManager *shopper, Equipment *equip);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int itemId;
 	int itemBox;
@@ -2342,8 +2325,8 @@ struct AugmentStoreBox : StoreBox
 	LIBZHL_API void Purchase();
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *ship, const AugmentBlueprint *bp);
+	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	AugmentBlueprint *blueprint;
 };
@@ -2368,7 +2351,6 @@ struct BatteryBox : CooldownSystemBox
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void constructor(Point pos, BatterySystem *sys);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	BatterySystem *batterySystem;
 	Button batteryButton;
@@ -2404,6 +2386,7 @@ struct CrewLaser : Projectile
 	LIBZHL_API void OnUpdate();
 	LIBZHL_API void SetColor(int r, int g, int b);
 	LIBZHL_API void constructor(Point pos, Pointf destination);
+	LIBZHL_API void destructor();
 	
 	int r;
 	int g;
@@ -2481,8 +2464,8 @@ struct LIBZHL_INTERFACE CrewAnimation
 	LIBZHL_API void RenderIcon(bool border);
 	LIBZHL_API void RenderTarget();
 	LIBZHL_API void SaveState(int fd);
-	LIBZHL_API void SetDirection(int dir);
 	LIBZHL_API void SetDirection(Pointf newPosition, Pointf goal);
+	LIBZHL_API void SetDirection(int dir);
 	LIBZHL_API void SetLayers(std::vector<GL_Color> *layers);
 	LIBZHL_API void SetMale(bool male);
 	LIBZHL_API void SetPosition(int x, int y);
@@ -2493,7 +2476,6 @@ struct LIBZHL_INTERFACE CrewAnimation
 	LIBZHL_API void UpdateShooting1();
 	LIBZHL_API void constructor(int shipId, const std::string &race, Pointf unk, bool hostile);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int iShipId;
 	std::vector<std::vector<Animation>> anims;
@@ -2551,10 +2533,7 @@ struct CrewBlueprint : Blueprint
 	LIBZHL_API static std::string __stdcall ShortenName(const std::string &name);
 	LIBZHL_API void constructor(CrewBlueprint **param_1);
 	LIBZHL_API void constructor();
-	LIBZHL_API CrewBlueprint *copy_assign_1(CrewBlueprint *param_2);
-	LIBZHL_API CrewBlueprint *copy_assign_2(CrewBlueprint *param_2);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	LIBZHL_API static std::string __stdcall skillToString(int skill);
 	
 	TextString crewName;
@@ -2710,6 +2689,7 @@ struct LIBZHL_INTERFACE CrewMember
 	LIBZHL_API virtual bool IsAnaerobic();
 	LIBZHL_API virtual void UpdateRepair();
 	LIBZHL_API virtual bool CanStim();
+	LIBZHL_API void Arrived();
 	LIBZHL_API bool AtFinalGoal();
 	LIBZHL_API bool AtGoal();
 	LIBZHL_API bool BadAtCombat();
@@ -2922,7 +2902,6 @@ struct LIBZHL_INTERFACE Drone
 	LIBZHL_API bool Rebuilding();
 	LIBZHL_API void UpdateRebuilding();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int iShipId;
 	int selfId;
@@ -2947,7 +2926,6 @@ struct DroneBlueprint : Blueprint
 	LIBZHL_API void RenderIcon(float scale);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::string typeName;
 	int level;
@@ -3037,7 +3015,6 @@ struct CrewDrone : CrewMember
 	LIBZHL_API bool ShipDamage(float amount);
 	LIBZHL_API void constructor(const std::string &type, const std::string &name, int shipId, const DroneBlueprint *blueprint, CrewAnimation *anim);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Drone _drone;
 	int droneRoom;
@@ -3071,10 +3048,9 @@ struct BeamWeapon : Projectile
 	LIBZHL_API void SaveProjectile(int fd);
 	LIBZHL_API void SetMovingTarget(Targetable *target);
 	LIBZHL_API void SetWeaponAnimation(WeaponAnimation *animation);
-	LIBZHL_API void constructor(BeamWeapon *beam);
 	LIBZHL_API void constructor(Pointf _position, int _ownerId, int _targetId, Pointf _target, Pointf _target2, int _length, Targetable *_targetable, float heading);
+	LIBZHL_API void constructor(BeamWeapon *beam);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Pointf sub_end;
 	Pointf sub_start;
@@ -3152,11 +3128,9 @@ struct ShipBlueprint : Blueprint
 	};
 	
 	LIBZHL_API std::string Print();
-	LIBZHL_API void constructor(ShipBlueprint *param_1);
 	LIBZHL_API void constructor();
-	LIBZHL_API ShipBlueprint *copy_assign_1(ShipBlueprint *param_2);
+	LIBZHL_API void constructor(ShipBlueprint *param_1);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Description desc;
 	std::string blueprintName;
@@ -3228,7 +3202,6 @@ struct WeaponBlueprint : Blueprint
 	LIBZHL_API void RenderIcon(float scale);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::string typeName;
 	Damage damage;
@@ -3339,7 +3312,6 @@ struct BoarderDrone : CrewDrone
 	LIBZHL_API void Jump();
 	LIBZHL_API bool ReadyToFight();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -3397,7 +3369,6 @@ struct LIBZHL_INTERFACE SpaceDrone : Drone
 	LIBZHL_API void UpdatePoweredDown();
 	LIBZHL_API void constructor(int iShipId, int selfId, DroneBlueprint *blueprint);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Targetable _targetable;
 	Collideable _collideable;
@@ -3467,7 +3438,6 @@ struct BoarderPodDrone : SpaceDrone
 	LIBZHL_API void SetPowered(bool powered);
 	LIBZHL_API void constructor(int _iShipId, int _selfId, const DroneBlueprint &_bp);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *baseSheet;
 	GL_Texture *colorSheet;
@@ -3507,7 +3477,6 @@ struct BombProjectile : Projectile
 	LIBZHL_API void SaveProjectile(int fd);
 	LIBZHL_API void constructor(Pointf _position, int _ownerId, int _targetId, Pointf _target);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	bool bMissed;
 	DamageMessage *missMessage;
@@ -3666,9 +3635,9 @@ struct LIBZHL_INTERFACE CompleteShip
 	LIBZHL_API virtual void Restart();
 	LIBZHL_API virtual bool IncomingFire();
 	LIBZHL_API void AddBoarders(int amount, const std::string &race, bool unk2);
-	LIBZHL_API void *AddCrewMember(CrewMember *member, int unk);
-	LIBZHL_API CrewMember *AddCrewMember(const std::string &race, const std::string &name, bool hostile);
 	LIBZHL_API CrewMember *AddCrewMember(const CrewBlueprint *blueprint, bool hostile);
+	LIBZHL_API CrewMember *AddCrewMember(const std::string &race, const std::string &name, bool hostile);
+	LIBZHL_API void *AddCrewMember(CrewMember *member, int unk);
 	LIBZHL_API Drone *AddDrone(const DroneBlueprint *blueprint, int unk);
 	LIBZHL_API int CountCrew(bool boarders);
 	LIBZHL_API bool DeadCrew();
@@ -3688,7 +3657,6 @@ struct LIBZHL_INTERFACE CompleteShip
 	LIBZHL_API std::vector<CrewMember*> TeleportCrew(int roomId, bool intruders);
 	LIBZHL_API void constructor(SpaceManager *space, bool unk, int unk2);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int iShipId;
 	ShipManager *shipManager;
@@ -3718,7 +3686,6 @@ struct BossShip : CompleteShip
 	LIBZHL_API void StartStage();
 	LIBZHL_API void constructor(SpaceManager *space);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int currentStage;
 	TimerHelper powerTimer;
@@ -3766,7 +3733,6 @@ struct CEvent
 	LIBZHL_API void OnWindowResize(int new_x, int new_y);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	void *vptr;
 };
@@ -3797,7 +3763,6 @@ struct FocusWindow
 	LIBZHL_API void SetPosition(Point p);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	void *vptr;
 	bool bOpen;
@@ -3823,7 +3788,6 @@ struct LanguageChooser : FocusWindow
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void Open();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::vector<TextButton*> buttons;
 	int iChoice;
@@ -3869,7 +3833,6 @@ struct ChoiceText
 	{
 	}
 
-	LIBZHL_API void constructor(ChoiceText *param_1);
 	LIBZHL_API void destructor();
 	
 	int type;
@@ -3920,7 +3883,6 @@ struct ChoiceBox : FocusWindow
 	LIBZHL_API void SetOpen(bool open);
 	LIBZHL_API void UpdateMainText(const std::string &text);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *textBox;
 	WindowFrame *box;
@@ -3966,8 +3928,8 @@ public:
 	LIBZHL_API __int64 GetSize_orig();
 	LIBZHL_API void InitColors();
 	LIBZHL_API void InitPrimitives();
-	LIBZHL_API void OnInit(Globals::Rect &rect, int cornerInset, TextString &buttonLabel, int font);
 	LIBZHL_API void OnInit(Point pos, Point size, int cornerInset, TextString *buttonLabel, int font);
+	LIBZHL_API void OnInit(Globals::Rect &rect, int cornerInset, TextString &buttonLabel, int font);
 	LIBZHL_API void OnRender();
 	LIBZHL_API void ResetPrimitives();
 	LIBZHL_API void SetActiveColor(GL_Color color);
@@ -3981,7 +3943,6 @@ public:
 	LIBZHL_API void UpdateAutoWidth();
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Primitive *primitives[3];
 	GL_Texture *baseImage;
@@ -4022,7 +3983,6 @@ struct ConfirmWindow : FocusWindow
 	LIBZHL_API void UpdateSize();
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	TextString text;
 	int textHeight;
@@ -4143,7 +4103,6 @@ struct OptionsScreen : ChoiceBox
 	LIBZHL_API void Open(bool mainMenu);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Point position;
 	Point wipeProfilePosition;
@@ -4282,7 +4241,6 @@ struct ShipSelect
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void Open(int currentId, int currentType);
 	LIBZHL_API void SelectShip(int ship);
-	LIBZHL_API void SelectShip1(int ship);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
 	
@@ -4558,7 +4516,6 @@ struct CApp : CEvent
 	LIBZHL_API void UpdateWindowSettings();
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	bool Running;
 	bool shift_held;
@@ -4653,7 +4610,6 @@ struct CloakingBox : CooldownSystemBox
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void constructor(Point pos, CloakingSystem *sys);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::vector<Button*> buttons;
 	Button *currentButton;
@@ -4675,7 +4631,6 @@ struct CloakingSystem : ShipSystem
 	LIBZHL_API void SetTurnedOn(bool val);
 	LIBZHL_API void constructor(int type, int roomId, int shipId, int starting_power);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	bool bTurnedOn;
 	TimerHelper timer;
@@ -4728,7 +4683,6 @@ struct CloneSystem : ShipSystem
 	LIBZHL_API void SetTimeToClone(float val);
 	LIBZHL_API void constructor(int type, int roomId, int shipId, int starting_power);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float fTimeToClone;
 	CrewMember *clone;
@@ -4763,7 +4717,6 @@ struct DroneControl : ArmamentControl
 	LIBZHL_API void SwapArmaments(unsigned int a, unsigned int b);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	WarningMessage droneMessage;
 	WarningMessage noTargetMessage;
@@ -4820,7 +4773,6 @@ struct WeaponControl : ArmamentControl
 	LIBZHL_API void SwapArmaments(unsigned int a, unsigned int b);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Targetable *currentTarget;
 	ProjectileFactory *armedWeapon;
@@ -4860,8 +4812,9 @@ struct CombatControl
 	LIBZHL_API ShipManager *GetCurrentTarget();
 	LIBZHL_API Point GetEnemyPosition();
 	LIBZHL_API Point GetHostileBoxSize();
-	LIBZHL_API CrewMember *GetSelectedCrew(int mX, int mY);
+	LIBZHL_API Point GetPositionOffset();
 	LIBZHL_API std::vector<CrewMember*> GetSelectedCrew(int x, int y, int firstX, int firstY);
+	LIBZHL_API CrewMember *GetSelectedCrew(int mX, int mY);
 	LIBZHL_API Point GetTargetBoxPosition();
 	LIBZHL_API Point GetTargetOffset();
 	LIBZHL_API std::pair<int, int> GetTeleportationCommand();
@@ -4979,7 +4932,6 @@ struct CombatDrone : SpaceDrone
 	LIBZHL_API bool ValidTargetObject(Targetable *target);
 	LIBZHL_API void constructor(int iShipId, int selfId, const DroneBlueprint *bp);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Pointf lastDestination;
 	float progressToDestination;
@@ -5109,7 +5061,6 @@ struct CrewManifest : FocusWindow
 	LIBZHL_API void Update();
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Primitive *box;
 	DropBox overBox;
@@ -5152,7 +5103,6 @@ struct Equipment : FocusWindow
 	LIBZHL_API bool ValidBox(int boxNum);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *box;
 	GL_Texture *storeBox;
@@ -5219,9 +5169,7 @@ struct FTLButton : TextButton0
 	LIBZHL_API void OnRender();
 	LIBZHL_API bool OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void RenderPullout(bool engines, bool pilot);
-	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	bool autoShrinkText;
 	bool ready;
@@ -5267,7 +5215,6 @@ struct GameOver : FocusWindow
 	LIBZHL_API void SetVictory(bool victory, const std::string &shipName, std::vector<std::string> *crew);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::vector<TextButton*> buttons;
 	GL_Primitive *box;
@@ -5297,7 +5244,6 @@ struct InputBox : FocusWindow
 	LIBZHL_API void TextEvent(CEvent::TextEvent event);
 	LIBZHL_API void TextInput(int ch);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	WindowFrame *textBox;
 	std::string mainText;
@@ -5326,7 +5272,6 @@ struct MenuScreen : FocusWindow
 	LIBZHL_API void SetSaveEnabled(bool val);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *mainImage;
 	GL_Primitive *menuPrimitive;
@@ -5368,6 +5313,7 @@ struct ShipStatus
 	LIBZHL_API void LinkShip(ShipManager *ship);
 	LIBZHL_API void OnCleanup();
 	LIBZHL_API void OnInit(Point location, float size);
+	LIBZHL_API bool OnLButtonUp();
 	LIBZHL_API void OnLoop();
 	LIBZHL_API void OnMouseMove(int mX, int mY);
 	LIBZHL_API bool OnRButtonUp();
@@ -5566,7 +5512,6 @@ struct TabbedWindow : FocusWindow
 	LIBZHL_API void SetTab(unsigned int tab);
 	LIBZHL_API void constructor(int buttonType_, Point loc);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::vector<Button*> buttons;
 	std::vector<FocusWindow*> windows;
@@ -5593,7 +5538,6 @@ struct ReactorButton : Button
 	LIBZHL_API bool OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void Undo();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int tempUpgrade;
 	ShipManager *ship;
@@ -5620,7 +5564,6 @@ struct Upgrades : FocusWindow
 	LIBZHL_API void Open();
 	LIBZHL_API void SetPosition(Point p);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *box;
 	std::vector<UpgradeBox*> vUpgradeBoxes;
@@ -5784,6 +5727,10 @@ struct CommandGui
 	bool suppressWriteError;
 };
 
+struct ComputerGlowInfo
+{
+};
+
 struct CrewBox
 {
 	CrewBox(Point pos_, CrewMember *crew_, int number_)
@@ -5868,6 +5815,7 @@ struct CrewEquipBox : EquipmentBox
 	LIBZHL_API bool IsCargoBox();
 	LIBZHL_API void MouseClick();
 	LIBZHL_API void MouseMove(int mX, int mY);
+	LIBZHL_API void OnKeyDown(SDLKey sym);
 	LIBZHL_API void OnKeyUp(SDLKey sym);
 	LIBZHL_API void OnRender(bool unk);
 	LIBZHL_API void OnTextEvent(CEvent::TextEvent event);
@@ -5880,7 +5828,6 @@ struct CrewEquipBox : EquipmentBox
 	LIBZHL_API void SetShipManager(ShipManager *ship);
 	LIBZHL_API void constructor(Point pos, ShipManager *ship, int slot);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ShipManager *ship;
 	bool bDead;
@@ -5911,7 +5858,6 @@ struct CrewCustomizeBox : CrewEquipBox
 	LIBZHL_API void SetCustomizeMode(Point location);
 	LIBZHL_API void constructor(Point location, ShipManager *shipManager, int slot);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	TextButton customizeButton;
 	bool bCustomizing;
@@ -6006,7 +5952,6 @@ struct CrewStoreBox : StoreBox
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *ship, int worldLevel, const std::string &type);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::string name;
 	Animation crewPortrait;
@@ -6033,7 +5978,6 @@ struct LIBZHL_INTERFACE CrewTarget
 	LIBZHL_API virtual bool IsCloned();
 	LIBZHL_API virtual bool IsDrone();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int iShipId;
 };
@@ -6056,9 +6000,8 @@ struct CrystalAlien : CrewMember
 	LIBZHL_API bool PowerReady();
 	LIBZHL_API void ResetPower();
 	LIBZHL_API void SaveState(int fd);
-	LIBZHL_API void constructor(CrewBlueprint *blueprint, int shipId, bool intruder);
+	LIBZHL_API void constructor(const CrewBlueprint &blueprint, int shipId, bool intruder);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::pair<float, float> powerCooldown;
 };
@@ -6130,7 +6073,6 @@ struct DefenseDrone : SpaceDrone
 	LIBZHL_API bool ValidTargetObject(Targetable *target);
 	LIBZHL_API void constructor(int iShipId, int selfId, DroneBlueprint *blueprint);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int currentTargetId;
 	int shotAtTargetId;
@@ -6184,9 +6126,6 @@ struct Room : Selectable
 			}
 		}
 
-
-
-
 		Point center = Point(rectX + rectW / 2, rectY + rectH / 2);
 
 		Point toGrid = Point((posX + 2 * (center.x > posX) - 1) / 35, (posY + 2 * (center.y > posY) - 1) / 35);
@@ -6233,7 +6172,6 @@ struct Room : Selectable
 	LIBZHL_API void TriggerSparks(bool firstTrigger);
 	LIBZHL_API void constructor(int iShipId, int x, int y, int w, int h, int roomId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ShipObject _shipObject;
 	Globals::Rect rect;
@@ -6493,7 +6431,6 @@ public:
 	LIBZHL_API bool ValidTarget(int shipId);
 	LIBZHL_API void constructor(int roomId1, int roomId2, int locX, int locY, bool bVertical, int doorId, int shipId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Selectable _selectable;
 	int iRoom1;
@@ -6542,7 +6479,6 @@ struct DoorBox : SystemBox
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void constructor(Point pos, ShipSystem *sys, ShipManager *ship);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *box;
 	Button openDoors;
@@ -6580,7 +6516,6 @@ struct DroneEquipBox : EquipmentBox
 	LIBZHL_API void SetShipManager(ShipManager *ship);
 	LIBZHL_API void constructor(Point location, DroneSystem *sys, int slot);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -6604,8 +6539,8 @@ struct DroneStoreBox : StoreBox
 	LIBZHL_API void Purchase();
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *ship, Equipment *equip, const DroneBlueprint *bp);
+	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	DroneBlueprint *blueprint;
 };
@@ -6639,7 +6574,6 @@ struct DroneSystem : ShipSystem
 	LIBZHL_API void UpdateBonusPower();
 	LIBZHL_API void constructor(int roomId, int shipId, int starting_power, int slot_count);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::vector<Drone*> drones;
 	int drone_count;
@@ -6712,9 +6646,8 @@ struct LIBZHL_INTERFACE EnergyAlien
 	virtual bool IsAnaerobic() LIBZHL_PLACEHOLDER
 	virtual void UpdateRepair() LIBZHL_PLACEHOLDER
 	virtual bool CanStim() LIBZHL_PLACEHOLDER
-	LIBZHL_API void constructor(CrewBlueprint *blueprint, int shipId, bool intruder);
+	LIBZHL_API void constructor(const CrewBlueprint &blueprint, int shipId, bool intruder);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int iShipId;
 	float x;
@@ -6840,7 +6773,6 @@ struct ShipEvent
 	LIBZHL_API void Save(int fd);
 	LIBZHL_API void constructor();
 	LIBZHL_API void constructor(const ShipEvent &event);
-	LIBZHL_API ShipEvent *copy_assign_1(ShipEvent *param_2);
 	LIBZHL_API void destructor();
 	
 	bool present;
@@ -7212,7 +7144,6 @@ struct ExplosionAnimation : AnimationTracker
 	LIBZHL_API void SetJumpOut(bool val);
 	LIBZHL_API void Update();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ShipObject shipObj;
 	std::vector<Animation> explosions;
@@ -7351,7 +7282,6 @@ struct LIBZHL_INTERFACE Fire : Spreadable
 	LIBZHL_API void SetOxygenLevel(float oxygen);
 	LIBZHL_API void constructor(int shipId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float fDeathTimer;
 	float fStartTimer;
@@ -7453,7 +7383,6 @@ struct HackingDrone : SpaceDrone
 	LIBZHL_API void SetMovementTarget(Targetable *target);
 	LIBZHL_API void constructor(int iShipId, int selfId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Pointf startingPosition;
 	GL_Texture *droneImage_on;
@@ -7498,7 +7427,6 @@ struct HackingSystem : ShipSystem
 	LIBZHL_API bool SystemDestroyed();
 	LIBZHL_API void constructor(int type, int roomId, int shipId, int starting_power);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	bool bHacking;
 	HackingDrone drone;
@@ -7544,7 +7472,6 @@ struct IonDrone : BoarderDrone
 	LIBZHL_API void UpdateRepair();
 	LIBZHL_API void constructor(int iShipId, DroneBlueprint *blueprint);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	int lastRoom;
 };
@@ -7567,7 +7494,6 @@ struct IonDroneAnimation : CrewAnimation
 	LIBZHL_API void UpdateShooting();
 	LIBZHL_API void constructor(int iShipId, Pointf position, bool enemy);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Animation ionExplosion;
 	Animation ionAnimation;
@@ -7590,7 +7516,6 @@ struct ItemStoreBox : StoreBox
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *ship, const std::string &resourceName);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ItemBlueprint *blueprint;
 };
@@ -7626,7 +7551,6 @@ struct LaserBlast : Projectile
 	LIBZHL_API void SaveProjectile(int fd);
 	LIBZHL_API void SetSpin(float spin);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Targetable *movingTarget;
 	float spinAngle;
@@ -7718,7 +7642,6 @@ struct MantisAnimation : CrewAnimation
 	LIBZHL_API int GetFiringFrame();
 	LIBZHL_API std::string GetShootingSound();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -7752,7 +7675,6 @@ struct MindBox : CooldownSystemBox
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void constructor(Point pos, MindSystem *sys);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	MindSystem *mindSystem;
 	Button mindControl;
@@ -7785,7 +7707,6 @@ struct MindSystem : ShipSystem
 	LIBZHL_API void ShipDestroyed();
 	LIBZHL_API void constructor(int type, int roomId, int shipId, int starting_power);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::pair<float, float> controlTimer;
 	bool bCanUse;
@@ -7812,7 +7733,6 @@ struct Missile : Projectile
 	LIBZHL_API void constructor(Missile *missile);
 	LIBZHL_API void constructor(Pointf _position, int _ownerId, int _targetId, Pointf _target, float _heading);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -7903,7 +7823,6 @@ struct OuterHull : Repairable
 	LIBZHL_API void SetDamage(float diff);
 	LIBZHL_API void constructor(int shipId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Animation breach;
 	Animation heal;
@@ -7935,7 +7854,6 @@ struct OxygenSystem : ShipSystem
 	LIBZHL_API void UpdateBreach(int roomId, int count, bool silent);
 	LIBZHL_API void constructor(int numRooms, int roomId, int shipId, int startingPower);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float max_oxygen;
 	std::vector<float> oxygenLevels;
@@ -7962,7 +7880,6 @@ struct PDSFire : LaserBlast
 	LIBZHL_API void SaveProjectile(int fd);
 	LIBZHL_API void constructor(Point pos, int destinationSpace, Pointf destination);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Pointf startPoint;
 	bool passedTarget;
@@ -8076,7 +7993,6 @@ struct ProjectileFactory : ShipObject
 	LIBZHL_API void Update();
 	LIBZHL_API void constructor(const WeaponBlueprint *bp, int shipId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::pair<float, float> cooldown;
 	std::pair<float, float> subCooldown;
@@ -8124,7 +8040,6 @@ struct RepairAnimation : CrewAnimation
 	LIBZHL_API bool FireShot();
 	LIBZHL_API int GetFiringFrame();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -8147,7 +8062,6 @@ struct RepairStoreBox : StoreBox
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *ship, bool repairAll, int price);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	bool repairAll;
 	int repairCost;
@@ -8198,7 +8112,6 @@ struct ResourceControl
 	  SWAP_SHIP_SETS = 0x1,
 	  SWAP_DYNAMIC_SHIPS = 0x2,
 	};
-
 
 	struct DynamicImageInfo
 	{
@@ -8297,7 +8210,6 @@ struct RockAlien
 	LIBZHL_API float GetMoveSpeedMultipler();
 	LIBZHL_API std::string GetUniqueRepairing();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -8317,7 +8229,6 @@ struct RockAnimation : CrewAnimation
 	LIBZHL_API void UpdateFiring();
 	LIBZHL_API void constructor(const std::string &subRace, int iShipId, Pointf position, bool enemy);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -8591,7 +8502,6 @@ struct Shields : ShipSystem
 	LIBZHL_API bool SingleCollisionCheck(float x, float y);
 	LIBZHL_API void constructor(int roomId, int shipId, int startingPower, const std::string &shieldFile);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float ellipseRatio;
 	Point center;
@@ -8744,8 +8654,8 @@ struct Ship : ShipObject
 	LIBZHL_API std::vector<Room*> GetRoomListConst();
 	LIBZHL_API Globals::Rect GetRoomRect(int id);
 	LIBZHL_API Door *GetSelectedDoor(int x, int y, float doorScale);
-	LIBZHL_API int GetSelectedRoomId(int x, int y, bool unk);
 	LIBZHL_API int GetSelectedRoomId(Point p, bool bIncludeWalls);
+	LIBZHL_API int GetSelectedRoomId(int x, int y, bool unk);
 	LIBZHL_API Point GetShipCorner();
 	LIBZHL_API Repairable *GetSpecificHull(int grid_x, int grid_y);
 	LIBZHL_API WeaponMount GetWeaponMount(int val);
@@ -8801,7 +8711,6 @@ struct Ship : ShipObject
 	LIBZHL_API void UpdateDoorsPrimitive(bool doorControlMode);
 	LIBZHL_API void constructor(int shipId);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	std::vector<Room*> vRoomList;
 	std::vector<Door*> vDoorList;
@@ -8852,7 +8761,6 @@ struct ShipButton : Button
 	LIBZHL_API void OnRender();
 	LIBZHL_API void constructor(int shipType, int shipVariant);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *iShipImage;
 	bool bShipLocked;
@@ -8925,9 +8833,10 @@ struct Spreader_Fire : ShipObject
 	LIBZHL_API std::vector<Repairable*> GetSquares(int roomId);
 	LIBZHL_API void OnInit();
 	LIBZHL_API void OnRender();
-	LIBZHL_API void Spreader(int shipId);
 	LIBZHL_API bool StartInRoom(int roomId, int count);
 	LIBZHL_API void UpdateSpread();
+	LIBZHL_API void constructor(int shipId);
+	LIBZHL_API void destructor();
 	
 	int count;
 	std::vector<int> roomCount;
@@ -8943,22 +8852,9 @@ struct ShipManager : ShipObject
 		this->constructor(shipId);
 	}
 
-	Pointf GetRandomRoomCenter()
-	{
-		auto rng = rand();
-		auto graph = ShipGraph::GetShipInfo(this->iShipId);
-		auto rooms = graph->rooms.size();
-		return this->ship.GetRoomCenter(rng % rooms);
-	}
-
-	Pointf GetRoomCenter(int roomId)
-	{
-		return ship.GetRoomCenter(roomId);
-	}
-
 	~ShipManager()
 	{
-		this->destructor2();
+		this->destructor();
 	}
 
 	std::pair<int, int> GetAvailablePower()
@@ -8966,6 +8862,11 @@ struct ShipManager : ShipObject
 		PowerManager *powerMan = PowerManager::GetPowerManager(iShipId);
 
 		return std::pair<int, int>(powerMan->currentPower.second, powerMan->currentPower.second - powerMan->currentPower.first);
+	}
+
+	inline Pointf GetRoomCenter(int roomId)
+	{
+		return ship.GetRoomCenter(roomId);
 	}
 
 	inline int GetSelectedRoom(int x, int y, bool bIncludeWalls)
@@ -8976,37 +8877,6 @@ struct ShipManager : ShipObject
 	inline void LockdownRoom(int roomId, Pointf position)
 	{
 		return this->ship.LockdownRoom(roomId, position);
-	}
-
-	void DestroyBoardingDrones()
-	{
-		for (CrewMember* crew : this->vCrewList)
-		{
-			if (crew->GetIntruder() && crew->IsDrone() && this->iShipId == 0)
-			{
-				crew->DirectModifyHealth(-1000.f);
-			}
-		}
-	}
-
-	bool ResistDamage(const std::string& augment) // Called in DamageArea & DamageBeam
-	{
-		if (this->HasAugmentation(augment) != 0)
-		{
-			/*
-			Begin: inline int randNumber(int min, int max)
-			Begin: inline int Get(RandomNumberGenerator * this)
-			if (Globals::RNG.useSysRand == false) {
-			iVar4 = random32();
-			}
-			else {
-			iVar4 = rand();
-			}
-			*/
-			int random = rand();
-			return random % 100 + 1 <= static_cast<float>(this->GetAugmentationValue(augment) * 100);
-		}
-		return false;
 	}
 
 	bool SetDummyOxygen(bool useDummyOxygen);
@@ -9081,6 +8951,7 @@ struct ShipManager : ShipObject
 	LIBZHL_API bool DePowerDrone(Drone *drone, bool userDriven);
 	LIBZHL_API bool DePowerWeapon(ProjectileFactory *weapon, bool userDriven);
 	LIBZHL_API bool DeadCrew();
+	LIBZHL_API void DestroyBoardingDrones();
 	LIBZHL_API bool DoSensorsProvide(int vision);
 	LIBZHL_API bool DoorsFunction();
 	LIBZHL_API void DrainSuperShields();
@@ -9103,8 +8974,8 @@ struct ShipManager : ShipObject
 	LIBZHL_API int GetDroneTotal();
 	LIBZHL_API int GetDroneValue(int slot);
 	LIBZHL_API std::vector<std::string> GetEquipmentList();
-	LIBZHL_API int GetFireCount();
 	LIBZHL_API int GetFireCount(int roomId);
+	LIBZHL_API int GetFireCount();
 	LIBZHL_API std::vector<Repairable*> GetFires(int roomId);
 	LIBZHL_API bool GetIsDying();
 	LIBZHL_API bool GetIsJumping();
@@ -9122,6 +8993,7 @@ struct ShipManager : ShipObject
 	LIBZHL_API std::vector<float> GetOxygenLevels();
 	LIBZHL_API int GetOxygenPercentage();
 	LIBZHL_API int GetRandomCrewLocation();
+	LIBZHL_API Pointf GetRandomRoomCenter();
 	LIBZHL_API int GetRandomSabotage();
 	LIBZHL_API Pointf GetRandomTargettingPoint(bool valuable);
 	LIBZHL_API std::vector<CrewMember*> GetSelectedCrew(int x, int y, int w, int h, bool intruders);
@@ -9202,6 +9074,7 @@ struct ShipManager : ShipObject
 	LIBZHL_API void RenderChargeBars();
 	LIBZHL_API void RenderWeapons();
 	LIBZHL_API void ResetScrapLevel();
+	LIBZHL_API bool ResistDamage(const std::string &augment);
 	LIBZHL_API void Restart();
 	LIBZHL_API bool RestoreCrewPositions();
 	LIBZHL_API void SaveCrewPositions();
@@ -9585,7 +9458,6 @@ struct StarMap : FocusWindow
 	LIBZHL_API void UpdateSectorMap(Sector *unk0);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float visual_size;
 	std::vector<Location*> locations;
@@ -9749,7 +9621,6 @@ struct Store : FocusWindow
 	LIBZHL_API void SetWorldLevel(int world);
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *box;
 	TextString headingTitle[4];
@@ -9798,7 +9669,6 @@ struct SuperShieldDrone : DefenseDrone
 	LIBZHL_API void SetWeaponTarget(Targetable *target);
 	LIBZHL_API void constructor(int iShipId, int selfId, DroneBlueprint *blueprint);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Shields *shieldSystem;
 	CachedImage drone_image_on;
@@ -9820,7 +9690,6 @@ struct SystemCustomBox : SystemBox
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void constructor(Point pos, ShipSystem *sys, ShipManager *ship);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ShipManager *shipManager;
 	Button button;
@@ -9853,7 +9722,6 @@ struct SystemStoreBox : StoreBox
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *shopper, Equipment *equip, int sys);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	SystemBlueprint *blueprint;
 	int type;
@@ -9880,7 +9748,6 @@ struct TeleportBox : SystemBox
 	LIBZHL_API void OnTouch(TouchAction action, int id, int x, int y, int initialX, int initialY);
 	LIBZHL_API void constructor(Point pos, TeleportSystem *sys);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	GL_Texture *box;
 	Button teleportLeave;
@@ -9911,7 +9778,6 @@ struct TeleportSystem : ShipSystem
 	LIBZHL_API void UpdateCrewLocation(int unk);
 	LIBZHL_API void constructor(int systemId, int roomId, int shipId, int startingPower);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	float chargeLevel;
 	bool bCanSend;
@@ -10085,7 +9951,6 @@ struct WeaponBox : ArmamentBox
 	LIBZHL_API void UpdateCooldownBox(bool forIcon, Point p);
 	LIBZHL_API void constructor(Point loc);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	ProjectileFactory *pWeapon;
 	bool armed;
@@ -10124,7 +9989,6 @@ struct WeaponEquipBox : EquipmentBox
 	LIBZHL_API void SetShipManager(ShipManager *ship);
 	LIBZHL_API void constructor(Point location, WeaponSystem *sys, int slot);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 };
 
@@ -10148,8 +10012,8 @@ struct WeaponStoreBox : StoreBox
 	LIBZHL_API void Purchase();
 	LIBZHL_API int SetInfoBox(InfoBox &box, int forceSystemInfoWidth);
 	LIBZHL_API void constructor(ShipManager *ship, Equipment *equip, const WeaponBlueprint *weaponBp);
+	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	WeaponBlueprint *blueprint;
 };
@@ -10157,8 +10021,8 @@ struct WeaponStoreBox : StoreBox
 struct WeaponSystem : ShipSystem
 {
 	LIBZHL_API void AddDamage(int amount);
-	LIBZHL_API int AddWeapon(WeaponBlueprint *blueprint, int slot);
 	LIBZHL_API ProjectileFactory *AddWeapon(ProjectileFactory *weapon, int slot);
+	LIBZHL_API int AddWeapon(WeaponBlueprint *blueprint, int slot);
 	LIBZHL_API void ChargeAll();
 	LIBZHL_API void CheckMaxPower();
 	LIBZHL_API bool DePowerWeapon(ProjectileFactory *weapon, bool userDriven);
@@ -10184,7 +10048,6 @@ struct WeaponSystem : ShipSystem
 	LIBZHL_API void UpdateBonusPower();
 	LIBZHL_API void constructor(int roomId, int shipId, int starting_power, int slot_count);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	Pointf target;
 	std::vector<ProjectileFactory*> weapons;
@@ -10220,7 +10083,6 @@ struct WeaponSystemBox : SystemBox
 	LIBZHL_API void RenderUnderTapBox();
 	LIBZHL_API void constructor(Point pos, ShipSystem *sys, WeaponControl *weapCtrl);
 	LIBZHL_API void destructor();
-	LIBZHL_API void destructor1();
 	
 	WeaponControl *weapControl;
 	TextButton autofireButton;
@@ -10365,7 +10227,6 @@ extern LIBZHL_API void **VTable_RepairAnimation;
 extern LIBZHL_API ResourceControl *Global_ResourceControl_GlobalResources;
 extern LIBZHL_API ScoreKeeper *Global_ScoreKeeper_Keeper;
 extern LIBZHL_API SettingValues *Global_Settings_Settings;
-extern LIBZHL_API GL_Color *Global_COLOR_GREEN;
 extern LIBZHL_API ShipInfo **Global_ShipObject_ShipInfoList;
 extern LIBZHL_API GL_Primitive **ShipSystem__glowBlue;
 extern LIBZHL_API GL_Primitive **ShipSystem__glowWhite;

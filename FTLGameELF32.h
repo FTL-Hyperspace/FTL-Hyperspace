@@ -4881,6 +4881,10 @@ struct CommandGui
 	bool suppressWriteError;
 };
 
+struct ComputerGlowInfo
+{
+};
+
 struct CrewBox
 {
 	CrewBox(Point pos_, CrewMember *crew_, int number_)
@@ -7446,14 +7450,14 @@ struct ShipManager : ShipObject
 		return this->ship.GetRoomCenter(rng % rooms);
 	}
 
-	Pointf GetRoomCenter(int roomId)
+	inline Pointf GetRoomCenter(int roomId)
 	{
 		return ship.GetRoomCenter(roomId);
 	}
 
 	~ShipManager()
 	{
-		this->destructor2();
+		this->destructor();
 	}
 
 	std::pair<int, int> GetAvailablePower()
