@@ -13,6 +13,7 @@ cleanup __amd64 void CloneBox::constructor(CloneBox *this, Point pos, CloneSyste
 ".415731d241564989fe":  // unique sig
 cleanup __amd64 void CloneBox::OnRender(CloneBox *this, bool ignoreStatus);
 
+
 struct CloneBox
 {{
 	CloneBox(Point pos, CloneSystem* sys)
