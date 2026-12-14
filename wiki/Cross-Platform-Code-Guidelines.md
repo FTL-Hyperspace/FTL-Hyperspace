@@ -40,6 +40,11 @@ destroy_object(box);
 destroy_object(ship);
 ```
 
+Put one of these comments before every `new` of a game struct, to keep track of who frees it:
+- `// freed by owner`: already freed by the existing code that holds it, no special handling needed. For example a `LaserBlast` added to `SpaceManager::projectiles` is freed by FTL.
+- `// freed by destroy_object`: Hyperspace code frees it with `destroy_object`
+- `// allocated once per game lifecycle`: never freed, created once or a fixed number of times. If it can be created again and again, it is a leak.
+
 ### Math.h
 Turns out there's fun bugs between C99, early C++11 and the final implementations in GCC6+
 Because of this some macros in `math.h` that differ from `<cmath>` like `isnan` and `isinf` provide an issue.
