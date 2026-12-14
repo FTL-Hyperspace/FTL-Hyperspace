@@ -6,6 +6,7 @@
  - `DWORD` use C standard type of `uint32_t` instead
  - Instead of using `VirtualProtect` directly for memory protection & unprotection, use the macros in `src/helpers/PALMemoryProtection.h` for a cross-platform compatible way.
    - Note you need to always use `MEMPROT_SAVE_PROT` & `MEMPROT_PAGESIZE` although you might get no errors for forgetting one but both are required for proper cross platform use of the other macros.
+ - Instead of `delete`, `->destructor()` or `->destructor2()` on a game struct, use `destroy_object` from `src/helpers/DestroyObject.h`. See [Freeing game structs](#freeing-game-structs).
    
 ### Unordered_map and Enum keys
 If using an unordered_map and the key of the map is any Enum type you must also use EnumClassHash in its template for hash matching.
@@ -22,6 +23,22 @@ Must become
 std::unordered_map<CrewStat, std::vector<StatBoost>, EnumClassHash> statBoosts;
 ```
 Because `CrewStat` is an `enum`.
+
+### Freeing game structs
+Free game structs created with `new` with `destroy_object`. It picks the right destructor for the type and platform.
+
+Instead of
+```c++
+delete box;
+ship->destructor2();
+```
+Do
+```c++
+#include "helpers/DestroyObject.h"
+// ...
+destroy_object(box);
+destroy_object(ship);
+```
 
 ### Math.h
 Turns out there's fun bugs between C99, early C++11 and the final implementations in GCC6+
