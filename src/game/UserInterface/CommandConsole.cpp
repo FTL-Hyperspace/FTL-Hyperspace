@@ -8,6 +8,7 @@
 #include "CustomAchievements.h"
 #include "CustomShips.h"
 #include "CustomSystems.h"
+#include "LazyResourceLoading.h"
 #include <boost/algorithm/string.hpp>
 #include <boost/lexical_cast.hpp>
 #include <cmath>
@@ -21,6 +22,7 @@ bool speedEnabled = true;
 static bool squishyTextEnabled = false;
 static std::string squishyText = "";
 static bool printCenterToLeft = false;
+// allocated once per game lifecycle
 static Point *consolePos = new Point(381, 235);
 
 HOOK_METHOD(MouseControl, OnRender, () -> void)
@@ -204,6 +206,14 @@ bool CommandConsole::RunCommand(CommandGui *commandGui, const std::string& cmd)
     }
     if (cmdName == "DEBUG")
     {
+        return true;
+    }
+    if (cmdName == "PRELOAD_ALL")
+    {
+        ResourceControl* resources = G_->GetResources();
+
+        force_preload_all_resources(resources);
+
         return true;
     }
     if (command == "SHIP ALL")

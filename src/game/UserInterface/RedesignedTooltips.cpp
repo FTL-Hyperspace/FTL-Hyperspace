@@ -8,6 +8,7 @@
 #include <boost/algorithm/string.hpp>
 #include <iomanip>
 #include <boost/algorithm/string/predicate.hpp>
+#include "helpers/DestroyObject.h"
 
 std::string GetWeaponStatsString(const WeaponBlueprint* bp, bool drone = false, int dronePower = 0, int droneSpeed = 0)
 {
@@ -1060,7 +1061,7 @@ HOOK_METHOD(InfoBox, SetBlueprint, (const AugmentBlueprint* bp) -> void)
     }
     descBoxSize.y = s.y;
 
-    delete primaryBox;
+    destroy_object(primaryBox);
     primaryBox = new WindowFrame(7, 7, 323, s.y + 58);
 
     bDetailed = false;
@@ -1318,7 +1319,7 @@ HOOK_METHOD(InfoBox, SetBlueprint, (const DroneBlueprint* bp, int status, bool h
         Pointf boxSize = titleSize + descSize + Pointf(0, 45.f);
         boxSize.y = std::max(boxSize.y, 162.f);
 
-        delete primaryBox;
+        destroy_object(primaryBox);
         primaryBox = new WindowFrame(7, 7, 323, boxSize.y);
 
         descBoxSize.y = boxSize.y + 14.f;
@@ -1333,7 +1334,7 @@ HOOK_METHOD(InfoBox, SetBlueprint, (const DroneBlueprint* bp, int status, bool h
         Pointf boxSize = titleSize + descSize + Pointf(0, 28.f);
         boxSize.y = std::max(boxSize.y, 162.f);
 
-        delete primaryBox;
+        destroy_object(primaryBox);
         primaryBox = new WindowFrame(7, 7, 323, boxSize.y);
 
         descBoxSize.y = boxSize.y + 14.f;

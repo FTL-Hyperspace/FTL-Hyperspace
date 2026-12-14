@@ -3,7 +3,7 @@ __thiscall bool RepairAnimation::FireShot(RepairAnimation *this); // 00437bc0 DW
 ".b8ffffffffc3909090909090909090905589e557565383e4f083":  // unique sig
 __thiscall int RepairAnimation::GetFiringFrame(RepairAnimation *this); // 0072cf30 DWARF original prototype
 ".55":  // non-unique sig
-noHook void RepairAnimation::__DO_NOT_HOOK_72cf40(); // 0072cf40
+__thiscall void RepairAnimation::destructor2(RepairAnimation *this); // 0072cf40 D0 destructor
 ".55":  // non-unique sig
 __thiscall void RepairAnimation::destructor(RepairAnimation *this); // 0072d200 DWARF original prototype
 

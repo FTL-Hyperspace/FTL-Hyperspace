@@ -56,6 +56,7 @@ static void initMoreInfo(int x, int y)
     if (moreInfoButton == nullptr)
     {
         auto custom = CustomOptionsManager::GetInstance();
+        // allocated once per game lifecycle
         moreInfoButton = new Button();
         moreInfoButton->OnInit("statusUI/moreInfoButtonOff", Point(x, y));
         moreInfoButton->bActive = true;

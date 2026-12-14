@@ -25,7 +25,7 @@ __thiscall void BoarderPodDrone::RenderDrone(BoarderPodDrone *this); // 0041f3e0
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec2c8079":  // unique sig
 __thiscall void BoarderPodDrone::SetDeployed(BoarderPodDrone *this, bool _deployed);
 ".558d912c":  // non-unique sig
-noHook void BoarderPodDrone::__DO_NOT_HOOK_420420(); // 00420420
+__thiscall void BoarderPodDrone::destructor2(BoarderPodDrone *this); // 00420420 DWARF original prototype, D0 destructor
 ".55":  // non-unique sig
 __thiscall void BoarderPodDrone::destructor(BoarderPodDrone *this); // 00420800 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec4c8b378b470c":  // unique sig

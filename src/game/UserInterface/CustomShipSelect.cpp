@@ -8,6 +8,7 @@
 #include "Resources.h"
 #include "CustomColors.h"
 #include "CustomEquipment.h"
+#include "helpers/DestroyObject.h"
 #include <algorithm>
 #include <boost/lexical_cast.hpp>
 #include <boost/algorithm/string.hpp>
@@ -302,6 +303,7 @@ void CustomShipSelect::ParseShipsNode(rapidxml::xml_node<char> *node)
                             if (image.empty()) image = "arrow_v_" + imageDirection + ".png";
                             if (lockedImage.empty()) lockedImage = "arrow_lock_" + imageDirection + ".png";
 
+                            // allocated once per game lifecycle
                             arrow.image[0] = new CachedImage("customizeUI/" + lockedImage, pos.x, pos.y);
                             arrow.image[0]->CreatePrimitive();
                             if (direction == "right")
@@ -324,6 +326,7 @@ void CustomShipSelect::ParseShipsNode(rapidxml::xml_node<char> *node)
                             arrow.image[0]->SetRotation(rotation);
                             arrow.image[0]->SetMirrored(mirror);
 
+                            // allocated once per game lifecycle
                             arrow.image[1] = new CachedImage("customizeUI/" + image, pos.x, pos.y);
                             arrow.image[1]->CreatePrimitive();
                             if (direction == "right")
@@ -348,6 +351,7 @@ void CustomShipSelect::ParseShipsNode(rapidxml::xml_node<char> *node)
 
                             if (!unlockedImage.empty())
                             {
+                                // allocated once per game lifecycle
                                 arrow.image[2] = new CachedImage("customizeUI/" + unlockedImage, pos.x, pos.y);
                                 arrow.image[2]->CreatePrimitive();
                                 if (direction == "right")
@@ -807,6 +811,7 @@ void CustomShipSelect::OnInit(ShipSelect* shipSelect_)
 {
     if (!dummyAchievement)
     {
+        // allocated once per game lifecycle
         dummyAchievement = new CAchievement();
         dummyAchievement->gap_ex_custom = -127;
     }
@@ -830,6 +835,7 @@ void CustomShipSelect::OnInit(ShipSelect* shipSelect_)
 
         for (auto i : customAnimDefs)
         {
+            // allocated once per game lifecycle
             Animation* newAnim = new Animation(G_->GetAnimationControl()->GetAnimation(i.second));
             newAnim->SetCurrentFrame(0);
             newAnim->tracker.SetLoop(true, 0);
@@ -870,6 +876,7 @@ void CustomShipSelect::OnInit(ShipSelect* shipSelect_)
 
             for (int variant = 0; variant < 3; ++variant)
             {
+                // allocated once per game lifecycle
                 buttons[variant] = new ShipButton(100 + shipId, variant);
 
                 if (!x.VariantExists(variant))
@@ -1026,9 +1033,13 @@ void CustomShipSelect::OnInit(ShipSelect* shipSelect_)
 
 
     std::string buttonImg("customizeUI/button_ship_arrow");
+    destroy_object(leftButton);
+    // freed by destroy_object
     leftButton = new Button();
     leftButton->OnInit(buttonImg, Point(1100, 119));
 
+    destroy_object(rightButton);
+    // freed by destroy_object
     rightButton = new Button();
     rightButton->OnInit(buttonImg, Point(1135, 119));
 
@@ -1807,8 +1818,6 @@ void CustomShipSelect::SwitchShip(ShipBuilder *builder, int type, int variant, b
     if (type == builder->currentShipId && variant == builder->currentType && !(force))
         return;
 
-    ShipManager *oldShip = builder->currentShip;
-
     ShipButtonDefinition &def = shipButtonDefs[type - 100];
     std::string name( def.name );
 
@@ -1825,6 +1834,7 @@ void CustomShipSelect::SwitchShip(ShipBuilder *builder, int type, int variant, b
 
     if (bp)
     {
+        // freed by owner
         ShipManager *ship = new ShipManager(0);
 
         builder->currentShip = ship;
@@ -2346,7 +2356,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, MouseClick, 9999, (int mX, int mY) -> void)
             this->currentShipId = this->shipSelect.GetSelection();
             if (this->currentShip)
             {
-                this->currentShip->destructor2();
+                destroy_object(this->currentShip);
             }
             this->SwitchShip(this->currentShipId, this->shipSelect.currentType);
             this->shipSelect.Close();
@@ -2489,7 +2499,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, MouseClick, 9999, (int mX, int mY) -> void)
 
         if (this->currentShip)
         {
-            this->currentShip->destructor2();
+            destroy_object(this->currentShip);
         }
 
         this->SwitchShip(shipId, shipType);
@@ -2506,7 +2516,7 @@ HOOK_METHOD(ShipBuilder, MouseClick, (int x, int y) -> void)
 
     if (customSel->Initialized() && customSel->GetSelection() != -1)
     {
-        currentShip->destructor2();
+        destroy_object(currentShip);
 
         customSel->SwitchShip(this, customSel->GetSelectedId(), shipSelect.currentType, true);
         customSel->ClearSelection();
@@ -2539,13 +2549,14 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CycleShipNext, 9999, () -> void)
     int nextShipId = customSel->CycleShipNext(currentShipId, currentType);
     if (nextShipId >= 100)
     {
-        currentShip->destructor2();
-        customSel->SwitchShip(this, nextShipId, currentType);
+        destroy_object(currentShip);
+        customSel->SwitchShip(this, nextShipId, currentType, true);
     }
     else
     {
         if (currentShipId >= 100) customSel->SwitchPage(0);
         currentShipId = nextShipId;
+        destroy_object(currentShip);
         SwitchShip(nextShipId, currentType);
     }
 }
@@ -2558,13 +2569,14 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CycleShipPrevious, 9999, () -> void)
     int prevShipId = customSel->CycleShipPrevious(currentShipId, currentType);
     if (prevShipId >= 100)
     {
-        currentShip->destructor2();
-        customSel->SwitchShip(this, prevShipId, currentType);
+        destroy_object(currentShip);
+        customSel->SwitchShip(this, prevShipId, currentType, true);
     }
     else
     {
         if (currentShipId >= 100) customSel->SwitchPage(0);
         currentShipId = prevShipId;
+        destroy_object(currentShip);
         SwitchShip(prevShipId, currentType);
     }
 
@@ -2620,7 +2632,7 @@ HOOK_METHOD(ShipBuilder, MouseClick, (int x, int y) -> void)
             {
                 auto randomShip = unlocked[random32() % unlocked.size()];
 
-                currentShip->destructor2();
+                destroy_object(currentShip);
 
                 customSel->SwitchShip(this, randomShip.first, randomShip.second, true);
             }
@@ -2705,8 +2717,10 @@ HOOK_METHOD(MenuScreen, constructor, () -> void)
         crewSlotsBoxPrimitive = CSurface::GL_CreateImagePrimitive(crewSlotsBoxTexture, 314, 484, crewSlotsBoxTexture->width_, crewSlotsBoxTexture->height_, 0.f, COLOR_WHITE);
     }
 
+    // allocated once per game lifecycle
     shipBuilder_augLeftButton = new Button();
     shipBuilder_augLeftButton->OnInit("statusUI/button_crew_up", Point(1238, 575));
+    // allocated once per game lifecycle
     shipBuilder_augRightButton = new Button();
     shipBuilder_augRightButton->OnInit("statusUI/button_crew_down", Point(1238, 629));
 }
@@ -2725,7 +2739,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CreateEquipmentBoxes, 9999, () -> void)
     {
         if (box)
         {
-            delete box;
+            destroy_object(box);
         }
     }
     vEquipmentBoxes.clear();
@@ -3322,6 +3336,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, OnRender, 1000, () -> void)
 
 	if (!reactorInfoButton)
     {
+        // allocated once per game lifecycle
         reactorInfoButton = new Button();
         reactorInfoButton->OnInit("customizeUI/box_system", Point(reactorInfoPos.x, reactorInfoPos.y));
         reactorInfoButton->bActive = true;
@@ -3594,6 +3609,7 @@ HOOK_METHOD(MenuScreen, Open, () -> void)
             {
                 if (!customSel->dummyAchievement)
                 {
+                    // allocated once per game lifecycle
                     customSel->dummyAchievement = new CAchievement();
                     customSel->dummyAchievement->gap_ex_custom = -127;
                 }
@@ -3819,7 +3835,7 @@ HOOK_METHOD(MenuScreen, OnLanguageChange, () -> void)
 
     if (G_->GetResources()->ImageExists("customizeUI/unlocks_disabled.png"))
     {
-        delete unlocksDisabledPrimitive;
+        CSurface::GL_DestroyPrimitive(unlocksDisabledPrimitive);
         unlocksDisabledTexture = G_->GetResources()->GetImageId("customizeUI/unlocks_disabled.png");
         unlocksDisabledPrimitive = CSurface::GL_CreateImagePrimitive(unlocksDisabledTexture, 1106.f - unlocksDisabledTexture->width_ / 2, 104, unlocksDisabledTexture->width_, unlocksDisabledTexture->height_, 0.f, COLOR_WHITE);
     }
@@ -3840,9 +3856,9 @@ HOOK_METHOD(ShipBuilder, Open, () -> void)
 
     if (customSel->hideFirstPage)
     {
-        currentShip->destructor2();
+        destroy_object(currentShip);
 
-        customSel->SwitchShip(this, customSel->GetShipButtonIdFromName(customSel->customShipOrder[0]) + 100, 0);
+        customSel->SwitchShip(this, customSel->GetShipButtonIdFromName(customSel->customShipOrder[0]) + 100, 0, true);
     }
 }
 
@@ -3855,8 +3871,10 @@ HOOK_METHOD(ShipBuilder, CycleTypeNext, () -> void)
         auto customSel = CustomShipSelect::GetInstance();
         int type = customSel->CycleType(currentShipId, currentType, true);
 
-        // TODO: Maybe add delete check here like the vanilla implementation?
-        customSel->SwitchShip(this, currentShipId, type);
+        if (type == currentType) return;
+
+        destroy_object(currentShip);
+        customSel->SwitchShip(this, currentShipId, type, true);
     }
 }
 HOOK_METHOD(ShipBuilder, CycleTypePrev, () -> void)
@@ -3868,8 +3886,10 @@ HOOK_METHOD(ShipBuilder, CycleTypePrev, () -> void)
         auto customSel = CustomShipSelect::GetInstance();
         int type = customSel->CycleType(currentShipId, currentType, false);
 
-        // TODO: Maybe add delete check here like the vanilla implementation?
-        customSel->SwitchShip(this, currentShipId, type);
+        if (type == currentType) return;
+
+        destroy_object(currentShip);
+        customSel->SwitchShip(this, currentShipId, type, true);
     }
 }
 
@@ -3907,7 +3927,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, OnKeyDown, 9999, (SDLKey key) -> void)
                     CycleTypeNext();
                     break;
                 case SDLK_ESCAPE:
-                    currentShip->destructor2();
+                    destroy_object(currentShip);
                     Close();
                     break;
                 default:

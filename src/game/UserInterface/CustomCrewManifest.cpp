@@ -4,6 +4,7 @@
 #include "CustomCrew.h"
 #include <algorithm>
 #include <boost/lexical_cast.hpp>
+#include "helpers/DestroyObject.h"
 
 CustomCrewManifest CustomCrewManifest::instance = CustomCrewManifest();
 
@@ -180,12 +181,14 @@ void CustomCrewManifest::OnInit(CrewManifest *manifest, ShipManager *ship)
     std::string buttonImg("upgradeUI/Equipment/button_crew_arrow");
     if (!leftButton)
     {
+        // allocated once per game lifecycle
         leftButton = new Button();
         leftButton->OnInit(buttonImg, Point(crewManifest->position.x + 515, crewManifest->position.y + 54));
     }
 
     if (!rightButton)
     {
+        // allocated once per game lifecycle
         rightButton = new Button();
         rightButton->OnInit(buttonImg, Point(crewManifest->position.x + 550, crewManifest->position.y + 54));
 
@@ -200,7 +203,7 @@ void CustomCrewManifest::OnInit(CrewManifest *manifest, ShipManager *ship)
     {
         for (auto& i : page)
         {
-            delete i;
+            destroy_object(i);
         }
     }
 
@@ -245,6 +248,7 @@ void CustomCrewManifest::OnInit(CrewManifest *manifest, ShipManager *ship)
 
 
 
+        // freed by owner
         CrewEquipBox* box = new CrewEquipBox(Point(boxX, boxY), ship, i);
 
         crewEquipBoxes[std::floor(i / 8)].push_back(box);
@@ -252,7 +256,7 @@ void CustomCrewManifest::OnInit(CrewManifest *manifest, ShipManager *ship)
         boxX += 170;
     }
 
-    delete overCrewBox;
+    destroy_object(overCrewBox);
     overCrewBox = new CrewEquipBox(Point(146, crewManifest->position.y + crewManifest->overBox.GetHeight() + crewManifest->overBox.position.y), ship, crewLimit);
 }
 

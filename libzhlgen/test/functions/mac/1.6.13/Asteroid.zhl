@@ -14,6 +14,8 @@ noHook __amd64 void Asteroid::DO_NOT_HOOK3();
 noHook __amd64 void Asteroid::DO_NOT_HOOK4();
 "!.554889e553504889fb488d05??????0066":
 cleanup __amd64 void Asteroid::destructor(Asteroid *this); // 100024120 Itanium source destructor prototype, Itanium D1 destructor
+"!.55":  //
+cleanup __amd64 void Asteroid::destructor2(Asteroid *this); // 1000241c0 Itanium source destructor prototype, Itanium D0 destructor
 ".554889e5b8":  //
 cleanup __amd64 int Asteroid::GetType(Asteroid *this); // 100024270 Linux DWARF prototype catalog by linkage
 

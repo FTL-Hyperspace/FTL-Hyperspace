@@ -23,6 +23,7 @@ void CustomTabbedWindow::ParseWindowNode(rapidxml::xml_node<char>* node)
         if (tabNode->first_attribute("hasUndo")) {
             newTab.hasUndo = EventsParser::ParseBoolean(tabNode->first_attribute("hasUndo")->value());
         }
+        // allocated once per game lifecycle
         newTab.window = new FocusWindow();
         tabs.push_back(newTab);
     }
@@ -49,11 +50,13 @@ void CustomTabbedWindow::PopulateWindow(TabbedWindow* window)
         }
         if (skip)
             continue;
+        // allocated once per game lifecycle
         Button *newButton = new Button();
         InitialiseButton(tab, newButton);
         window->AddWindow(tab.name, newButton, tab.window);
     }
 
+    // allocated once per game lifecycle
     if (undoButton == nullptr) undoButton = new TextButton();
 
     TextString undoText = TextString();

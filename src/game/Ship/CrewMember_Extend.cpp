@@ -139,13 +139,6 @@ HOOK_METHOD_PRIORITY(CrewAnimation, OnInit, 900, (const std::string& _race, Poin
     }
 }
 
-HOOK_METHOD(CrewAnimation, destructor, () -> void)
-{
-    LOG_HOOK("HOOK_METHOD -> CrewAnimation::destructor -> Begin (CrewMember_Extend.cpp)\n")
-    delete CMA_EX(this);
-    super();
-}
-
 CrewAnimation_Extend* Get_CrewAnimation_Extend(CrewAnimation* c)
 {
     uintptr_t dEx = 0;

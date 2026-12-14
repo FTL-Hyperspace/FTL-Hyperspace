@@ -1,5 +1,6 @@
 #include "Global.h"
 #include "Room_Extend.h"
+#include "helpers/DestroyObject.h"
 
 HOOK_METHOD_PRIORITY(Room, constructor, 900, (int shipId, int x, int y, int w, int h, int roomId) -> void)
 {
@@ -70,8 +71,8 @@ Room_Extend* Get_Room_Extend(Room* c)
 
 Room_Extend::~Room_Extend()
 {
-    if (speedUpAnim) delete speedUpAnim;
-    if (slowDownAnim) delete slowDownAnim;
+    if (speedUpAnim) destroy_object(speedUpAnim);
+    if (slowDownAnim) destroy_object(slowDownAnim);
 
     delete erosion.anim;
 }

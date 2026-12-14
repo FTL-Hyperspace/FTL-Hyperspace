@@ -69,6 +69,7 @@ HOOK_METHOD(ShipBuilder, constructor, () -> void)
 {
     LOG_HOOK("HOOK_METHOD -> ShipBuilder::constructor -> Begin (Seeds.cpp)\n")
 	super();
+	// allocated once per game lifecycle
 	SeedInputBox::seedInput = new TextInput(10, TextInput::AllowedCharType::ALLOW_ANY, "");
 	SeedInputBox::drawLocation = Pointf(1079.f, 71.f);
 	SeedInputBox::seedInput->bActive = false;

@@ -19,6 +19,10 @@ cleanup __amd64 bool BoarderPodDrone::Destroyed(BoarderPodDrone *this); // 10003
 cleanup __amd64 CollisionResponse BoarderPodDrone::CollisionMoving(BoarderPodDrone *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
 "!.554889e54156534889":  //
 cleanup __amd64 void BoarderPodDrone::destructor(BoarderPodDrone *this); // 10003a3f0 Itanium source destructor prototype, Itanium D2 destructor
+"!.55":  //
+noHook __amd64 void BoarderPodDrone::__DO_NOT_HOOK_10003a4b0(); // 10003a4b0 Itanium D1 destructor
+"!.554889e54156534889":  //
+cleanup __amd64 void BoarderPodDrone::destructor2(BoarderPodDrone *this); // 10003a6f0 Itanium source destructor prototype, Itanium D0 destructor
 ".554889e553":  //
 cleanup __amd64 bool BoarderPodDrone::CanBeDeployed(BoarderPodDrone *this);
 ".55":  //

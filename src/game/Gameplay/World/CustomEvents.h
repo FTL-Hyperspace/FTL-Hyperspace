@@ -9,6 +9,7 @@
 #include <bitset>
 #include <boost/format.hpp>
 #include <rapidxml_print.hpp>
+#include "helpers/DestroyObject.h"
 
 extern std::bitset<8> advancedCheckEquipment;
 // bit 0: WorldManager::CreateChoiceBox
@@ -390,8 +391,8 @@ public:
 
     ~TriggeredEvent()
     {
-        delete triggerTimer;
-        delete warning;
+        destroy_object(triggerTimer);
+        destroy_object(warning);
     }
 
     float GetTimeLeft()

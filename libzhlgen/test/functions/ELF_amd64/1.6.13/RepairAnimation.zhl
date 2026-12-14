@@ -5,7 +5,7 @@ cleanup __amd64 int RepairAnimation::GetFiringFrame(RepairAnimation *this); // 0
 ".41574889":  // non-unique sig
 noHook __amd64 void RepairAnimation::__DO_NOT_HOOK_43d8e0(); // 0043d8e0
 ".41574889":  // non-unique sig
-noHook __amd64 void RepairAnimation::__DO_NOT_HOOK_43f5a0(); // 0043f5a0
+cleanup __amd64 void RepairAnimation::destructor2(RepairAnimation *this); // 0043f5a0 Itanium D0 destructor
 ".41574889":  // non-unique sig
 noHook __amd64 void RepairAnimation::__DO_NOT_HOOK_43fbb0(); // 0043fbb0
 ".41574889":  // non-unique sig

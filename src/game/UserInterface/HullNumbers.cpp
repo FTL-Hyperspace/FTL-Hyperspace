@@ -327,6 +327,7 @@ HOOK_METHOD(CombatControl, constructor, () -> void)
     super();
     if (HullBars::GetInstance() && HullBars::GetInstance()->enabledType == 1)
     {
+        // allocated once per game lifecycle
         HullBars::GetInstance()->hullBarImage = new CachedImage("combatUI/box_hostiles_hull2.png", 889, 90);
     }
 }

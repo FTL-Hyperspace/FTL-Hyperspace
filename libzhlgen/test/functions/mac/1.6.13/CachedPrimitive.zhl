@@ -5,12 +5,3 @@ cleanup __amd64 void CachedPrimitive::destructor(CachedPrimitive *this); // 1001
 cleanup __amd64 void CachedPrimitive::OnRender(CachedPrimitive *this, const GL_Color& color);
 ".55":  //
 cleanup __amd64 void CachedPrimitive::CreatePrimitive(CachedPrimitive *this); // 10014cfd0 Linux DWARF prototype catalog by linkage
-
-
-struct CachedPrimitive
-{{
-	~CachedPrimitive()
-	{
-		this->destructor();
-	}
-}};

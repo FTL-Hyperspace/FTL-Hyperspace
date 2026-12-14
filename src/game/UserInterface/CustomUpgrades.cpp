@@ -1,6 +1,7 @@
 #include "CustomSystems.h"
 #include "CustomUpgrades.h"
 #include "CustomShipSelect.h"
+#include "helpers/DestroyObject.h"
 #include <boost/lexical_cast.hpp>
 
 CustomUpgrades CustomUpgrades::instance = CustomUpgrades();
@@ -18,6 +19,14 @@ void UpgradeBoxSet<PageSize>::OnInit(Upgrades* upgrades, int leftOffset, int rig
     rightButton->OnInit(buttonImg, Point(upgrades->position.x + rightOffset, upgrades->position.y + verticalOffset));
 
     rightButton->bMirror = true;
+
+    for (auto& page : boxes)
+    {
+        for (UpgradeBox* box : page)
+        {
+            destroy_object(box);
+        }
+    }
 
     boxes.clear();
     boxes.push_back(std::vector<UpgradeBox*>());
@@ -173,7 +182,7 @@ void CustomUpgrades::OnInit(Upgrades *upgrades, ShipManager *ship)
     {
         if (allowButton)
         {
-            delete renameButton;
+            destroy_object(renameButton);
 
             renameButton = new Button();
             renameButton->OnInit("upgradeUI/buttons_system_rename", Point(upgrades->position.x + 477, upgrades->position.y + 46));
@@ -186,7 +195,7 @@ void CustomUpgrades::OnInit(Upgrades *upgrades, ShipManager *ship)
             shipName->isLiteral = true;
         }
 
-        delete renameInput;
+        destroy_object(renameInput);
 
         renameInput = new TextInput(16, TextInput::AllowedCharType::ALLOW_ANY, "");
         renameInput->bActive = false;
@@ -338,6 +347,7 @@ void AddUpgradeBox(Upgrades *upgrades, ShipSystem *sys, int& systemXPos, int& su
         numSystems++;
     }
 
+    // freed by destroy_object
     auto box = new UpgradeBox(upgrades->shipManager, sys, Point(isSubsystem ? subsystemXPos : systemXPos, yPos), isSubsystem);
 
     if (!isSubsystem)
@@ -378,6 +388,7 @@ void AddEmptyUpgradeBox(Upgrades *upgrades, bool isSubsystem, int& systemXPos, i
         numSystems++;
     }
 
+    // freed by destroy_object
     auto box = new UpgradeBox(Point(isSubsystem ? subsystemXPos : systemXPos, yPos), isSubsystem);
 
     if (!isSubsystem)

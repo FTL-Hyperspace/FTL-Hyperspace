@@ -4,12 +4,3 @@ __thiscall void CachedPrimitive::destructor(CachedPrimitive *this);
 __thiscall void CachedPrimitive::OnRender(CachedPrimitive *this, const GL_Color& color);
 ".f3c39090909090909090909090909090b801000000c39090909090909090909057":  // unique sig
 __thiscall void CachedPrimitive::CreatePrimitive(CachedPrimitive *this); // 0072ce20 DWARF original prototype
-
-
-struct CachedPrimitive
-{{
-	~CachedPrimitive()
-	{
-		this->destructor();
-	}
-}};

@@ -17,7 +17,7 @@ noHook __amd64 void ShipSelect::GetSelection();
 // mac reached the same conclusion and anchored its copy, so no platform binds it:
 // cleanup __amd64 int ShipSelect::GetSelectedShip(ShipSelect *this);
 ".415789f241":  // unique sig
-noHook __amd64 void ShipSelect::PreSelectShip(ShipSelect *this, int ship); // 00558e00 DWARF original prototype
+noHook __amd64 void ShipSelect::__DO_NOT_HOOK_558e00(); // 00558e00 ShipSelect::SelectShip(int) (.part.142)
 "!.85f6534889fb78":  // unique sig
 cleanup __amd64 void ShipSelect::SelectShip(ShipSelect *this, int ship); // 0055ae80 DWARF original prototype
 ".4157415641554154554889fd5389f34883ec38":  // unique sig
