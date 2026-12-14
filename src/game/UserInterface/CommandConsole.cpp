@@ -8,6 +8,7 @@
 #include "CustomAchievements.h"
 #include "CustomShips.h"
 #include "CustomSystems.h"
+#include "LazyResourceLoading.h"
 #include <boost/algorithm/string.hpp>
 #include <boost/lexical_cast.hpp>
 #include <cmath>
@@ -204,6 +205,14 @@ bool CommandConsole::RunCommand(CommandGui *commandGui, const std::string& cmd)
     }
     if (cmdName == "DEBUG")
     {
+        return true;
+    }
+    if (cmdName == "PRELOAD_ALL")
+    {
+        ResourceControl* resources = G_->GetResources();
+
+        force_preload_all_resources(resources);
+
         return true;
     }
     if (command == "SHIP ALL")
