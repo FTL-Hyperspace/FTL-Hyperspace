@@ -1,5 +1,6 @@
 #pragma once
 #include "FTLGame.h"
+#include "helpers/DestroyObject.h"
 
 class CustomEquipment
 {
@@ -22,12 +23,12 @@ public:
 
     ~CustomEquipment()
     {
-        delete augLeftButton;
-        delete augRightButton;
-        delete cargoLeftButton;
-        delete cargoRightButton;
-        delete overCapacityLeftButton;
-        delete overCapacityRightButton;
+        destroy_object(augLeftButton);
+        destroy_object(augRightButton);
+        destroy_object(cargoLeftButton);
+        destroy_object(cargoRightButton);
+        destroy_object(overCapacityLeftButton);
+        destroy_object(overCapacityRightButton);
     }
 
     std::vector<EquipmentBoxItem> overCapacityItems;

@@ -22,9 +22,11 @@ void CustomCommandGui::OnScrollWheel(float direction)
 
 void CustomCommandGui::OnInit()
 {
+    // allocated once per game lifecycle
     crewDownButton = new Button();
     crewDownButton->OnInit("statusUI/button_crew_down", Point(39, 140));
 
+    // allocated once per game lifecycle
     crewUpButton = new Button();
     crewUpButton->OnInit("statusUI/button_crew_up", Point(55, 140));
 }

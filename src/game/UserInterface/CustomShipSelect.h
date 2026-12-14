@@ -440,8 +440,8 @@ public:
     }
 
 private:
-    Button* leftButton;
-    Button* rightButton;
+    Button* leftButton = nullptr;
+    Button* rightButton = nullptr;
 
     std::vector<ShipButton*> oldShipButtons;
     std::vector<ShipButtonList*> shipButtons = std::vector<ShipButtonList*>();

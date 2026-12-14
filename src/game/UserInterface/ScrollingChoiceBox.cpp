@@ -43,9 +43,11 @@ void ScrollingChoiceBox::OnInit()
 //        scrollBarY2 = 498;
 //    }
 
+    // allocated once per game lifecycle
     scrollUpButton = new Button();
     scrollUpButton->OnInit("statusUI/button_crew_up", Point(scrollButtonX, scrollButtonY1));
 
+    // allocated once per game lifecycle
     scrollDownButton = new Button();
     scrollDownButton->OnInit("statusUI/button_crew_down", Point(scrollButtonX, scrollButtonY2));
 
@@ -53,6 +55,7 @@ void ScrollingChoiceBox::OnInit()
     ChoiceBox &choiceBox = G_->GetWorld()->commandGui->choiceBox;
     if (!choiceBox.box)
     {
+        // allocated once per game lifecycle
         choiceBox.box = new WindowFrame(7, 22, 602, 377);
     }
 }

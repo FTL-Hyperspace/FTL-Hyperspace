@@ -1,5 +1,6 @@
 #include "CustomAugments.h"
 #include "CustomEvents.h"
+#include "helpers/DestroyObject.h"
 #include "Resources.h"
 #include "Seeds.h"
 #include "ShipUnlocks.h"
@@ -4074,6 +4075,7 @@ void EventDamageEnemy(EventDamage eventDamage)
             if (sys)
             {
                 sys->AddDamage(eventDamage.amount);
+                // freed by owner
                 DamageMessage *msg = new DamageMessage(1.f, eventDamage.amount, enemyShip->ship.GetRoomCenter(room), false);
                 msg->color = GL_Color(1.f, 0.3921569f, 0.3921569f, 1.f);
                 enemyShip->damMessages.push_back(msg);
@@ -4889,7 +4891,7 @@ HOOK_METHOD(WorldManager, ClearLocation, () -> void)
     LOG_HOOK("HOOK_METHOD -> WorldManager::ClearLocation -> Begin (CustomEvents.cpp)\n")
     for (CompleteShip* replacedShip : replacedShips)
     {
-        delete replacedShip;
+        destroy_object(replacedShip);
     }
     replacedShips.clear();
     super();
@@ -5397,6 +5399,9 @@ HOOK_METHOD_PRIORITY(StarMap, GenerateNebulas, 9998, (const std::vector<std::str
     }
 }
 
+// Last secret sector created by Hyperspace, freed when a new one replaces it
+static Sector* customSecretSector = nullptr;
+
 HOOK_METHOD(StarMap, StartSecretSector, () -> void)
 {
     LOG_HOOK("HOOK_METHOD -> StarMap::StartSecretSector -> Begin (CustomEvents.cpp)\n")
@@ -5413,10 +5418,13 @@ HOOK_METHOD(StarMap, StartSecretSector, () -> void)
     if (customEvent && !customEvent->secretSectorWarp.empty())
     {
         bSecretSector = true;
+        destroy_object(customSecretSector);
+        // freed by destroy_object
         Sector *newSector = new Sector();
 
         newSector->description = G_->GetEventGenerator()->GetSpecificSector(customEvent->secretSectorWarp);
 
+        customSecretSector = newSector;
         currentSector = newSector;
     }
     else
@@ -5515,10 +5523,13 @@ HOOK_METHOD(StarMap, GenerateMap, (bool tutorial, bool seed) -> Location*)
     LOG_HOOK("HOOK_METHOD -> StarMap::GenerateMap -> Begin (CustomEvents.cpp)\n")
     if (!sectorChange.empty() && bSecretSector)
     {
+        destroy_object(customSecretSector);
+        // freed by destroy_object
         Sector *newSector = new Sector();
 
         newSector->description = G_->GetEventGenerator()->GetSpecificSector(sectorChange);
 
+        customSecretSector = newSector;
         currentSector = newSector;
     }
 
@@ -6045,7 +6056,7 @@ HOOK_METHOD(StarMap, NewGame, (bool unk) -> Location*)
 {
     LOG_HOOK("HOOK_METHOD -> StarMap::NewGame -> Begin (CustomEvents.cpp)\n")
     bossDefeated = false;
-    delete restartMusicTimer;
+    destroy_object(restartMusicTimer);
     restartMusicTimer = nullptr;
 
     // jumpEvent
@@ -6097,7 +6108,7 @@ HOOK_METHOD(StarMap, LoadGame, (int fh) -> Location*)
 {
     LOG_HOOK("HOOK_METHOD -> StarMap::LoadGame -> Begin (CustomEvents.cpp)\n")
     bossDefeated = false;
-    delete restartMusicTimer;
+    destroy_object(restartMusicTimer);
     restartMusicTimer = nullptr;
 
     // jumpEvent
@@ -6937,7 +6948,7 @@ HOOK_METHOD(CompleteShip, DeadCrew, () -> bool)
                         G_->GetSoundControl()->StopPlaylist(100);
                         G_->GetSoundControl()->PlaySoundMix(customEvent->finalBoss.sound, -1.f, false);
 
-                        delete restartMusicTimer;
+                        destroy_object(restartMusicTimer);
                         if (customEvent->bossMusicDelay != -1)
                         {
                             restartMusicTimer = new TimerHelper(false);
@@ -7005,7 +7016,7 @@ HOOK_METHOD(WorldManager, OnLoop, () -> void)
                     G_->GetSoundControl()->StopPlaylist(100);
                     G_->GetSoundControl()->PlaySoundMix(customEvent->finalBoss.sound, -1.f, false);
 
-                    delete restartMusicTimer;
+                    destroy_object(restartMusicTimer);
                     if (customEvent->bossMusicDelay != -1)
                     {
                         restartMusicTimer = new TimerHelper(false);
@@ -7038,7 +7049,7 @@ HOOK_METHOD(CApp, OnLoop, () -> void)
         restartMusicTimer->Update();
         if (restartMusicTimer->Done())
         {
-            delete restartMusicTimer;
+            destroy_object(restartMusicTimer);
             restartMusicTimer = nullptr;
 
             if (!menu.bOpen)

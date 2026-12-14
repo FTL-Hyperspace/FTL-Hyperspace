@@ -7,6 +7,7 @@
 #include <boost/algorithm/string.hpp>
 #include <iomanip>
 #include <float.h>
+#include "helpers/DestroyObject.h"
 
 static std::vector<std::string> TrueMissileBeams()
 {
@@ -512,6 +513,7 @@ HOOK_METHOD(WeaponControl, constructor, () -> void)
     LOG_HOOK("HOOK_METHOD -> WeaponControl::constructor -> Begin (CustomWeapons.cpp)\n")
     super();
 
+    // allocated once per game lifecycle
     smallAutoFireButton = new Button();
     smallAutoFireButton->OnInit("button_small_autofireOn", Point(0, 0));
     smallAutoFireButton->hitbox.w = 28;
@@ -1067,21 +1069,26 @@ HOOK_METHOD_PRIORITY(ProjectileFactory, Update, 9999, () -> void)
                 switch (blueprint->type)
                 {
                     case LASER:
+                        // freed by owner
                         proj = new LaserBlast(pos, iShipId, targetId, currTargets[idx]);
                         static_cast<LaserBlast*>(proj)->OnInit();
                         break;
                     case MISSILES:
+                        // freed by owner
                         proj = new Missile(pos, iShipId, targetId, currTargets[idx], currentFiringAngle);
                         break;
                     case BEAM:
+                        // freed by owner
                         proj = new BeamWeapon(pos, iShipId, targetId, currTargets[0], currTargets[1], blueprint->length, currentShipTarget, currentFiringAngle);
                         proj->SetWeaponAnimation(weaponVisual);
                         break;
                     case BOMB:
+                        // freed by owner
                         proj = new BombProjectile(pos, iShipId, targetId, currTargets[idx]);
                         static_cast<BombProjectile*>(proj)->superShieldBypass = HasAugmentation("ZOLTAN_BYPASS");
                         break;
                     case BURST:
+                        // freed by owner
                         proj = new LaserBlast(pos, iShipId, targetId, currTargets[idx]);
                         static_cast<LaserBlast*>(proj)->OnInit();
                         break;
@@ -1195,7 +1202,7 @@ HOOK_METHOD_PRIORITY(ProjectileFactory, Update, 9999, () -> void)
         lastTargets.clear();
         for (Projectile* queuedProjectile : queuedProjectiles)
         {
-            delete queuedProjectile;
+            destroy_object(queuedProjectile);
         }
         queuedProjectiles.clear();
         ClearAiming();
@@ -1257,6 +1264,7 @@ HOOK_METHOD(WeaponControl, constructor, () -> void)
     LOG_HOOK("HOOK_METHOD -> WeaponControl::constructor -> Begin (CustomWeapons.cpp)\n")
     super();
 
+    // allocated once per game lifecycle
     shotLimitMessage = new WarningMessage();
     GL_Color warningColor = COLOR_BUTTON_ON;
     //Not sure why this adjustment is necessary

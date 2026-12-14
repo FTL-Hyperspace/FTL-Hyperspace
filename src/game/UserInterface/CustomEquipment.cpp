@@ -3,6 +3,7 @@
 #include "Equipment_Extend.h"
 #include "CustomShipSelect.h"
 #include <boost/algorithm/string.hpp>
+#include "helpers/DestroyObject.h"
 
 bool g_multipleOverCapacity = false;
 bool g_showDummyEquipmentSlots = false;
@@ -31,7 +32,7 @@ HOOK_METHOD(InfoBox, SetBlueprint, (const WeaponBlueprint* bp, int status, bool 
     Pointf boxSize = titleSize + descSize + Pointf(0, 28.f);
     boxSize.y = std::max(boxSize.y, 252.f);
 
-    delete primaryBox;
+    destroy_object(primaryBox);
     primaryBox = new WindowFrame(7, 7, 323, boxSize.y);
 
 
@@ -319,7 +320,7 @@ void CustomEquipment::OnInit(ShipManager *ship)
     {
         if (trash)
         {
-            delete trash;
+            destroy_object(trash);
         }
     }
     orig->weaponsTrashList.clear();
@@ -328,7 +329,7 @@ void CustomEquipment::OnInit(ShipManager *ship)
     {
         if (box)
         {
-            delete box;
+            destroy_object(box);
         }
     }
     orig->vEquipmentBoxes.clear();
@@ -379,11 +380,13 @@ void CustomEquipment::OnInit(ShipManager *ship)
 
     if (!augLeftButton)
     {
+        // allocated once per game lifecycle
         augLeftButton = new Button();
         augLeftButton->OnInit("statusUI/button_crew_up", Point(orig->position.x + 571, orig->position.y + 339));
     }
     if (!augRightButton)
     {
+        // allocated once per game lifecycle
         augRightButton = new Button();
         augRightButton->OnInit("statusUI/button_crew_down", Point(orig->position.x + 571, orig->position.y + 394));
     }
@@ -402,9 +405,11 @@ void CustomEquipment::OnInit(ShipManager *ship)
         orig->vEquipmentBoxes.push_back(box);
     }
 
+    // freed by owner
     orig->overcapacityBox = new EquipmentBox(Point(0, 0), -2); // in vanilla, slot is 4
     orig->vEquipmentBoxes.push_back(orig->overcapacityBox);
 
+    // freed by owner
     orig->overAugBox = new AugmentEquipBox(Point(0, 0), nullptr, -2); // in vanilla, slot is 4
     orig->vEquipmentBoxes.push_back(orig->overAugBox);
 
@@ -420,11 +425,13 @@ void CustomEquipment::OnInit(ShipManager *ship)
 
     if (!cargoLeftButton)
     {
+        // allocated once per game lifecycle
         cargoLeftButton = new Button();
         cargoLeftButton->OnInit("upgradeUI/buttons_system_arrow", Point(orig->position.x + 16, orig->position.y + 369));
     }
     if (!cargoRightButton)
     {
+        // allocated once per game lifecycle
         cargoRightButton = new Button();
         cargoRightButton->OnInit("upgradeUI/buttons_system_arrow", Point(orig->position.x + 278, orig->position.y + 369));
         cargoRightButton->bMirror = true;
@@ -432,11 +439,13 @@ void CustomEquipment::OnInit(ShipManager *ship)
 
     if (!overCapacityLeftButton)
     {
+        // allocated once per game lifecycle
         overCapacityLeftButton = new Button();
         overCapacityLeftButton->OnInit("upgradeUI/Equipment/button_crew_arrow", Point(orig->position.x - 95, orig->position.y + 70));
     }
     if (!overCapacityRightButton)
     {
+        // allocated once per game lifecycle
         overCapacityRightButton = new Button();
         overCapacityRightButton->OnInit("upgradeUI/Equipment/button_crew_arrow", Point(orig->position.x - 60, orig->position.y + 70));
         overCapacityRightButton->bMirror = true;

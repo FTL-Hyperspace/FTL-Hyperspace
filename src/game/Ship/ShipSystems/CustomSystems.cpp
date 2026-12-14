@@ -8,6 +8,7 @@
 #include <boost/lexical_cast.hpp>
 
 #include <cmath>
+#include "helpers/DestroyObject.h"
 
 static bool UpgradeRevisitFix()
 {
@@ -492,6 +493,7 @@ HOOK_METHOD_PRIORITY(ShipManager, CreateSystems, 9999, () -> int)
         auto shieldInfo = myBlueprint.systemInfo[0];
 
 
+        // freed by owner
         auto sys = new Shields(shieldInfo.location[0], iShipId, 0, myBlueprint.shieldFile);
         shieldSystem = sys;
         sys->SetBaseEllipse(ship.GetBaseEllipse());
@@ -500,6 +502,7 @@ HOOK_METHOD_PRIORITY(ShipManager, CreateSystems, 9999, () -> int)
     {
         if (CustomOptionsManager::GetInstance()->shieldWithoutSystem.currentValue)
         {
+            // freed by owner
             auto sys = new Shields(-1, iShipId, 0, myBlueprint.shieldFile);
             shieldSystem = sys;
             sys->SetBaseEllipse(ship.GetBaseEllipse());
@@ -587,7 +590,7 @@ HOOK_METHOD_PRIORITY(SystemControl, CreateSystemBoxes, 9999, () -> void)
 
     for (auto i : sysBoxes)
     {
-        delete i;
+        destroy_object(i);
     }
 
     sysBoxes.clear();
@@ -651,37 +654,44 @@ HOOK_METHOD_PRIORITY(SystemControl, CreateSystemBoxes, 9999, () -> void)
         {
             case SYS_MIND:
             {
+                // freed by owner
                 box = new MindBox(boxPosition, shipManager->mindSystem);
                 break;
             }
             case SYS_CLONEBAY:
             {
+                // freed by owner
                 box = new CloneBox(boxPosition, shipManager->cloneSystem);
                 break;
             }
             case SYS_HACKING:
             {
+                // freed by owner
                 box = new HackBox(boxPosition, shipManager->hackingSystem, shipManager);
                 break;
             }
             case SYS_TELEPORTER:
             {
+                // freed by owner
                 box = new TeleportBox(boxPosition, shipManager->teleportSystem);
                 break;
             }
             case SYS_CLOAKING:
             {
+                // freed by owner
                 box = new CloakingBox(boxPosition, shipManager->cloakSystem);
                 break;
             }
             case SYS_ARTILLERY:
             {
+                // freed by owner
                 box = new ArtilleryBox(boxPosition, static_cast<ArtillerySystem*>(sys));
                 break;
             }
             case SYS_WEAPONS:
             {
                 *Global::weaponPosition = position + boxPosition;
+                // freed by owner
                 box = new WeaponSystemBox(boxPosition, sys, &combatControl->weapControl);
                 xPos += 97 * shipManager->myBlueprint.weaponSlots;
                 break;
@@ -689,6 +699,7 @@ HOOK_METHOD_PRIORITY(SystemControl, CreateSystemBoxes, 9999, () -> void)
             case SYS_DRONES:
             {
                 *Global::dronePosition = position + boxPosition;
+                // freed by owner
                 box = new SystemBox(Point(xPos + 36, 269), sys, true);
                 xPos += 97 * shipManager->myBlueprint.droneSlots;
                 break;
@@ -700,6 +711,7 @@ HOOK_METHOD_PRIORITY(SystemControl, CreateSystemBoxes, 9999, () -> void)
             }
             default:
             {
+                // freed by owner
                 box = new SystemBox(boxPosition, sys, true);
                 break;
             }
@@ -746,16 +758,19 @@ HOOK_METHOD_PRIORITY(SystemControl, CreateSystemBoxes, 9999, () -> void)
             {
                 case SYS_DOORS:
                 {
+                    // freed by owner
                     box = new DoorBox(boxPosition, sys, shipManager);
                     break;
                 }
                 case SYS_BATTERY:
                 {
+                    // freed by owner
                     box = new BatteryBox(boxPosition, shipManager->batterySystem);
                     break;
                 }
                 default:
                 {
+                    // freed by owner
                     box = new SystemBox(boxPosition, sys, true);
                     break;
                 }
@@ -796,16 +811,19 @@ HOOK_METHOD_PRIORITY(SystemControl, CreateSystemBoxes, 9999, () -> void)
             {
                 case SYS_DOORS:
                 {
+                    // freed by owner
                     box = new DoorBox(boxPosition, sys, shipManager);
                     break;
                 }
                 case SYS_BATTERY:
                 {
+                    // freed by owner
                     box = new BatteryBox(boxPosition, shipManager->batterySystem);
                     break;
                 }
                 default:
                 {
+                    // freed by owner
                     box = new SystemBox(boxPosition, sys, true);
                     break;
                 }
@@ -899,7 +917,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CreateSystemBoxes, 9999, () -> void)
     LOG_HOOK("HOOK_METHOD_PRIORITY -> ShipBuilder::CreateSystemBoxes -> Begin (CustomSystems.cpp)\n")
     for (auto i : sysBoxes)
     {
-        delete i;
+        destroy_object(i);
     }
 
     sysBoxes.clear();
@@ -914,6 +932,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CreateSystemBoxes, 9999, () -> void)
         {
             for (auto sys : currentShip->artillerySystems)
             {
+                // freed by owner
                 auto box = new SystemCustomBox(Point(xPos, 425), sys, currentShip);
 
                 sysBoxes.push_back(box);
@@ -929,6 +948,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CreateSystemBoxes, 9999, () -> void)
             if (currentShip->HasSystem(i))
             {
                 auto sys = currentShip->GetSystem(i);
+                // freed by owner
                 auto box = new SystemCustomBox(Point(xPos, 425), sys, currentShip);
 
                 sysBoxes.push_back(box);
@@ -946,6 +966,7 @@ HOOK_METHOD_PRIORITY(ShipBuilder, CreateSystemBoxes, 9999, () -> void)
         if (currentShip->HasSystem(systemId))
         {
             auto sys = currentShip->GetSystem(systemId);
+            // freed by owner
             auto box = new SystemCustomBox(Point(xPos, 425), sys, currentShip);
 
             sysBoxes.push_back(box);
@@ -2314,14 +2335,14 @@ void ShipManager::RemoveSystem(int iSystemId)
             };
             case SYS_ENGINES:
             {
-                delete engineSystem;
+                destroy_object(engineSystem);
                 engineSystem = nullptr;
                 break;
             };
             case SYS_OXYGEN:
             {
                 std::vector<float> oxygenLevels = std::move(oxygenSystem->oxygenLevels);
-                delete oxygenSystem;
+                destroy_object(oxygenSystem);
                 oxygenSystem = nullptr;
                 if (CustomOptionsManager::GetInstance()->oxygenWithoutSystem.currentValue)
                 {
@@ -2351,7 +2372,7 @@ void ShipManager::RemoveSystem(int iSystemId)
                     weaponSystem->RemoveWeapon(slot);
                 }
                 tempMissileCount = weaponSystem->missile_count;
-                delete weaponSystem;
+                destroy_object(weaponSystem);
                 weaponSystem = nullptr;
                 gui->equipScreen.OnLoop();
                 break;
@@ -2380,39 +2401,39 @@ void ShipManager::RemoveSystem(int iSystemId)
                 }
 
                 tempDroneCount = droneSystem->drone_count;
-                delete droneSystem;
+                destroy_object(droneSystem);
                 droneSystem = nullptr;
                 gui->equipScreen.OnLoop();
                 break;
             };
             case SYS_MEDBAY:
             {
-                delete medbaySystem;
+                destroy_object(medbaySystem);
                 medbaySystem = nullptr;
                 break;
             };
             case SYS_PILOT:
             {
-                delete removeSys;
+                destroy_object(removeSys);
                 removeSys = nullptr;
                 break;
             };
             case SYS_SENSORS:
             {
-                delete removeSys;
+                destroy_object(removeSys);
                 removeSys = nullptr;
                 break;
             };
             case SYS_DOORS:
             {
-                delete removeSys;
+                destroy_object(removeSys);
                 removeSys = nullptr;
                 break;
             };
             case SYS_TELEPORTER:
             {
                 if (!shipBuilder.bOpen) gui->combatControl.DisarmAll();
-                delete teleportSystem;
+                destroy_object(teleportSystem);
                 teleportSystem = nullptr;
                 break;
             };
@@ -2422,7 +2443,7 @@ void ShipManager::RemoveSystem(int iSystemId)
                 {
                     weaponSystem->cloakingSystem = nullptr;
                 }
-                delete cloakSystem;
+                destroy_object(cloakSystem);
                 cloakSystem = nullptr;
                 break;
             };
@@ -2431,7 +2452,7 @@ void ShipManager::RemoveSystem(int iSystemId)
                 if (!shipBuilder.bOpen) gui->combatControl.DisarmAll();
                 for (ArtillerySystem* artillery : artillerySystems)
                 {
-                    delete artillery;
+                    destroy_object(artillery);
                 }
                 artillerySystems.clear();
 
@@ -2442,14 +2463,14 @@ void ShipManager::RemoveSystem(int iSystemId)
                 //TOOD: Hook and use PowerManager::SetBatteryPower
                 PowerManager::GetPowerManager(iShipId)->batteryPower.first = 0;
                 PowerManager::GetPowerManager(iShipId)->batteryPower.second = 0;
-                delete batterySystem;
+                destroy_object(batterySystem);
                 batterySystem = nullptr;
                 break;
             };
             case SYS_CLONEBAY:
             {
                 //Check edge cases with cloned crew
-                delete cloneSystem;
+                destroy_object(cloneSystem);
                 cloneSystem = nullptr;
                 break;
             };
@@ -2457,7 +2478,7 @@ void ShipManager::RemoveSystem(int iSystemId)
             {
                 if (!shipBuilder.bOpen) gui->combatControl.DisarmAll();
                 mindSystem->ReleaseCrew();
-                delete mindSystem;
+                destroy_object(mindSystem);
                 mindSystem = nullptr;
                 break;
             };
@@ -2470,7 +2491,7 @@ void ShipManager::RemoveSystem(int iSystemId)
                 drones.erase(std::remove_if(drones.begin(), drones.end(), RemoveIfHackingDrone), drones.end());
                 spaceDrones.erase(std::remove_if(spaceDrones.begin(), spaceDrones.end(), RemoveIfHackingDrone), spaceDrones.end());
 
-                delete hackingSystem;
+                destroy_object(hackingSystem);
                 hackingSystem = nullptr;
                 break;
             };
@@ -2478,13 +2499,13 @@ void ShipManager::RemoveSystem(int iSystemId)
             {
                 if (!shipBuilder.bOpen) gui->combatControl.DisarmAll();
                 SYS_EX(removeSys)->temporalSystem->StopTimeDilation();
-                delete removeSys;
+                destroy_object(removeSys);
                 removeSys = nullptr;
                 break;
             };
             default:
             {
-                delete removeSys;
+                destroy_object(removeSys);
                 removeSys = nullptr;
                 break;
             };

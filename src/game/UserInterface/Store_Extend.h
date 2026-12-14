@@ -1,6 +1,7 @@
 #pragma once
 #include "FTLGame.h"
 #include "Systems.h"
+#include "helpers/DestroyObject.h"
 
 enum class Currency
 {
@@ -120,7 +121,7 @@ public:
 
     ~CustomStoreBox()
     {
-        delete orig;
+        destroy_object(orig);
     }
 };
 
@@ -197,11 +198,11 @@ public:
     {
         for (auto i : resourceBoxes)
         {
-            delete i;
+            destroy_object(i);
         }
         for (auto i : repairBoxes)
         {
-            delete i;
+            destroy_object(i);
         }
         for (auto page : pages)
         {
@@ -211,14 +212,14 @@ public:
                 {
                     for (auto j : i)
                     {
-                        delete j;
+                        destroy_object(j);
                     }
                 }
             }
         }
 
-        delete leftButton;
-        delete rightButton;
+        destroy_object(leftButton);
+        destroy_object(rightButton);
     }
 };
 

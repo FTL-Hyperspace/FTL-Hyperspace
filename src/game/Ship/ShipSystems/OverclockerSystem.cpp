@@ -1,8 +1,11 @@
 /* Scarpped for now
 #include "OverclockerSystem.h"
+#include "helpers/DestroyObject.h"
 
 const int g_overclockerVTableSize = 22;
 static void* g_overclockerVTable[g_overclockerVTableSize];
+
+static void** g_gameCooldownSystemBoxVTable = nullptr;
 
 static int g_iOverclocking = 0;
 
@@ -33,9 +36,25 @@ static bool __attribute__((fastcall)) OverclockerBox_HasButton(OverclockerBox *_
 {
     return true;
 }
+// Replaces the deleting destructor in the custom vtable. Frees the button,
+// restores the game vtable, then lets the game destroy the box
+void OverclockerBox::_HS_DeletingDestructor()
+{
+    destroy_object(overclockButton);
+
+    overclockButton = nullptr;
+
+    *(void***)this = g_gameCooldownSystemBoxVTable;
+
+    CooldownSystemBox* gameBox = this;
+    destroy_object(gameBox);
+}
+
 void SetupVTable(OverclockerBox* box)
 {
     void** vtable = *(void***)box;
+
+    g_gameCooldownSystemBoxVTable = vtable;
 
     DWORD dwOldProtect, dwBkup;
     VirtualProtect(&vtable[0], sizeof(void*) * g_overclockerVTableSize, PAGE_EXECUTE_READWRITE, &dwOldProtect);
@@ -51,6 +70,11 @@ void SetupVTable(OverclockerBox* box)
     g_overclockerVTable[19] = (void*)&OverclockerBox_GetCooldownLevel;
     g_overclockerVTable[20] = (void*)&OverclockerBox_GetCooldownFraction;
 
+    {
+        auto fptr = &OverclockerBox::_HS_DeletingDestructor;
+        g_overclockerVTable[2] = reinterpret_cast<void *&>(fptr);
+    }
+
     *((void**)box)= &g_overclockerVTable;
 }
 
@@ -61,6 +85,7 @@ OverclockerBox::OverclockerBox(Point pos, ShipSystem *sys, ShipManager *ship)
     CooldownSystemBox::constructor(pos, sys, false);
     shipManager = ship;
 
+    // freed by destroy_object
     overclockButton = new Button();
     overclockButton->OnInit("systemUI/button_overclocker_start", Point(9, 35));
 

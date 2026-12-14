@@ -132,6 +132,7 @@ std::vector<CrewMember*> CrewSpawn::SpawnCrew(CrewSpawn *crewSpawn, ShipManager 
 
             if (crewSpawn->lifetime != -1.f)
             {
+                // freed by owner
                 ex->deathTimer = new TimerHelper(false);
                 ex->deathTimer->Start(crewSpawn->lifetime);
             }

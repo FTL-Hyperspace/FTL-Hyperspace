@@ -17,5 +17,6 @@ public:
     void RenderBox(bool ignoreStatus);
     void NewMouseMove(int x, int y);
     void LeftMouseClick(bool unk);
+    void _HS_DeletingDestructor();
 };
 */

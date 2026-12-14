@@ -1,5 +1,6 @@
 #include "Global.h"
 #include "CustomOptions.h"
+#include "helpers/DestroyObject.h"
 
 /*
     This file contains the code to allow ships to have oxygen without an oxygen system installed.
@@ -145,7 +146,7 @@ void ShipManager::InstallDummyOxygen()
 */
 void ShipManager::RemoveDummyOxygen()
 {
-    delete oxygenSystem;
+    destroy_object(oxygenSystem);
     oxygenSystem = nullptr;
 }
 /**

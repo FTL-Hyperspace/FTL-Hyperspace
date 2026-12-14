@@ -22,6 +22,7 @@ bool speedEnabled = true;
 static bool squishyTextEnabled = false;
 static std::string squishyText = "";
 static bool printCenterToLeft = false;
+// allocated once per game lifecycle
 static Point *consolePos = new Point(381, 235);
 
 HOOK_METHOD(MouseControl, OnRender, () -> void)

@@ -8,6 +8,7 @@
 #include <boost/lexical_cast.hpp>
 #include <boost/algorithm/string/replace.hpp>
 #include <array>
+#include "helpers/DestroyObject.h"
 
 static bool QuestRevisitFix()
 {
@@ -356,7 +357,7 @@ std::vector<StoreBox*> StoreComplete::CreateCustomStoreBoxes(const StoreCategory
 
     for (auto i : orig->vStoreBoxes)
     {
-        delete i;
+        destroy_object(i);
     }
 
     orig->vStoreBoxes.clear();
@@ -726,7 +727,9 @@ void StoreComplete::OnInit(const StoreDefinition& def, ShipManager *ship, Equipm
 
         price = GetItemPricing(def.hullRepair.price, price, level);
 
+        // freed by owner
         RepairStoreBox* repairOne = new RepairStoreBox(ship, false, price);
+        // freed by owner
         RepairStoreBox* repairAll = new RepairStoreBox(ship, true, price);
 
         repairBoxes.push_back(repairOne);
@@ -865,9 +868,11 @@ void StoreComplete::OnInit(const StoreDefinition& def, ShipManager *ship, Equipm
     }
 
     std::string buttonImg("storeUI/button_store_arrow");
+    // freed by owner
     leftButton = new Button();
     leftButton->OnInit(buttonImg, Point(orig->position.x + 451, orig->position.y + 12));
 
+    // freed by owner
     rightButton = new Button();
     rightButton->OnInit(buttonImg, Point(orig->position.x + 547, orig->position.y + 12));
 
@@ -916,12 +921,14 @@ void StoreComplete::SetPositions()
     if (!leftButton)
     {
         std::string buttonImg("storeUI/button_store_arrow");
+        // freed by owner
         leftButton = new Button();
         leftButton->OnInit(buttonImg, Point(orig->position.x + 451, orig->position.y + 12));
     }
     if (!rightButton)
     {
         std::string buttonImg("storeUI/button_store_arrow");
+        // freed by owner
         rightButton = new Button();
         rightButton->OnInit(buttonImg, Point(orig->position.x + 547, orig->position.y + 12));
         rightButton->bMirror = true;
@@ -1683,7 +1690,9 @@ void StoreComplete::LoadStore(int file, int worldLevel)
     if (hasRepairBoxes)
     {
         int price = FileHelper::readInteger(file);
+        // freed by owner
         RepairStoreBox* repairOne = new RepairStoreBox(nullptr, false, price);
+        // freed by owner
         RepairStoreBox* repairAll = new RepairStoreBox(nullptr, true, price);
 
         repairBoxes.push_back(repairOne);

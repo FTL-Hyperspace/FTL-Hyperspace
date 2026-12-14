@@ -300,6 +300,7 @@ HOOK_METHOD(ShipManager, PrepareSuperDrones, () -> void)
             auto bp = G_->GetBlueprints()->GetDroneBlueprint(i.drone);
             for (int j = 0; j < i.number; j++)
             {
+                // freed by owner
                 auto drone = new CombatDrone(iShipId, Globals::GetNextSpaceId(), bp);
                 superDrones.push_back(drone);
 
@@ -405,6 +406,7 @@ HOOK_METHOD(ShipManager, PrepareSuperBarrage, () -> void)
                     Pointf targetPos = current_target->GetRandomRoomCenter();
                     float heading = random32()%360;
 
+                    // freed by owner
                     LaserBlast *projectile = new LaserBlast(pos,iShipId,targetId,targetPos);
                     projectile->heading = heading;
                     projectile->OnInit();
@@ -418,6 +420,7 @@ HOOK_METHOD(ShipManager, PrepareSuperBarrage, () -> void)
                     Pointf targetPos = current_target->GetRandomRoomCenter();
                     float heading = random32()%360;
 
+                    // freed by owner
                     Missile *projectile = new Missile(pos,iShipId,targetId,targetPos,heading);
                     projectile->Initialize(*bp);
 
@@ -464,6 +467,7 @@ HOOK_METHOD(ShipManager, PrepareSuperBarrage, () -> void)
                     }
                     float heading = random32()%360;
 
+                    // freed by owner
                     BeamWeapon *projectile = new BeamWeapon(pos,iShipId,targetId,targetPos,finalPos,bp->length,&current_target->_targetable);
                     projectile->heading = heading;
                     projectile->entryAngle = random32()%360;
@@ -490,6 +494,7 @@ HOOK_METHOD(ShipManager, PrepareSuperBarrage, () -> void)
                         bombTargetIdx = 0;
                     }
 
+                    // freed by owner
                     BombProjectile *projectile = new BombProjectile(pos,iShipId,targetId,bombTargets[bombTargetIdx++]);
                     projectile->superShieldBypass = HasEquipment("ZOLTAN_BYPASS");
                     projectile->Initialize(*bp);
@@ -509,6 +514,7 @@ HOOK_METHOD(ShipManager, PrepareSuperBarrage, () -> void)
                         float r = sqrt(random32()/2147483648.f) * bp->radius;
                         float theta = random32()%360 * 0.01745329f;
                         Pointf ppos = {static_cast<float>(targetPos.x + r*cos(theta)), static_cast<float>(targetPos.y + r*sin(theta))};
+                        // freed by owner
                         LaserBlast *projectile = new LaserBlast(pos,iShipId,targetId,ppos);
                         projectile->heading = heading;
                         projectile->OnInit();

@@ -6,6 +6,7 @@
 #include <boost/lexical_cast.hpp>
 #include <cmath>
 #include <cfloat>
+#include "helpers/DestroyObject.h"
 
 bool DefenseDroneFix::active = false;
 float DefenseDroneFix::boxRange[2] = {150.f, 150.f};
@@ -619,13 +620,14 @@ HOOK_METHOD(SpaceDrone, GetNextProjectile, () -> Projectile*)
                     radius = radius * sqrt(lastTargetLocation.RelativeDistance(ret->position)) * 0.01745329f;
                 }
 
-                delete ret;
+                destroy_object(ret);
 
                 for (auto &k : weaponBlueprint->miniProjectiles)
                 {
                     float r = sqrt(random32()/2147483648.f) * radius;
                     float theta = random32()%360 * 0.01745329f;
                     Pointf ppos = {static_cast<float>(lastTargetLocation.x + r*cos(theta)), static_cast<float>(lastTargetLocation.y + r*sin(theta))};
+                    // freed by owner
                     LaserBlast *projectile = new LaserBlast(currentLocation,currentSpace,currentSpace,ppos);
                     projectile->heading = -1.0;
                     projectile->OnInit();

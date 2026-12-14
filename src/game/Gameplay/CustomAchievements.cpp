@@ -11,12 +11,14 @@ void CustomAchievementTracker::OnInitStats()
 {
     if (!achievementButtonLeft)
     {
+        // allocated once per game lifecycle
         achievementButtonLeft = new Button();
         achievementButtonLeft->OnInit("customizeUI/button_arrow", Point(1152, 95));
     }
 
     if (!achievementButtonRight)
     {
+        // allocated once per game lifecycle
         achievementButtonRight = new Button();
         achievementButtonRight->OnInit("customizeUI/button_arrow", Point(1192, 95));
         achievementButtonRight->bMirror = true;
