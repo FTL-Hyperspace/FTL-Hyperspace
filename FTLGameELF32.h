@@ -78,17 +78,13 @@ struct CachedPrimitive;
 struct GL_Color;
 struct GL_Primitive;
 
-struct CachedPrimitive
+struct LIBZHL_INTERFACE CachedPrimitive
 {
-	~CachedPrimitive()
-	{
-		this->destructor();
-	}
-
+	virtual void CreatePrimitive() LIBZHL_PLACEHOLDER
+	virtual ~CachedPrimitive() {}
 	LIBZHL_API void OnRender(const GL_Color &color);
 	LIBZHL_API void destructor();
 	
-	void *vptr;
 	GL_Primitive *primitive;
 };
 
@@ -1118,7 +1114,7 @@ struct TapBoxFrame
 
 struct WarningMessage;
 
-struct WarningMessage
+struct LIBZHL_INTERFACE WarningMessage
 {
 	WarningMessage()
 	{
@@ -1130,6 +1126,7 @@ struct WarningMessage
 		tracker.Stop(false);
 	}
 
+	virtual ~WarningMessage() {}
 	LIBZHL_API void InitImage(const std::string &imageName, Point position, float time, bool flash);
 	LIBZHL_API void InitText(const TextString &text, Point position, float time, GL_Color textColor, bool centerText, bool flash);
 	LIBZHL_API void OnLoop();
@@ -1144,7 +1141,6 @@ struct WarningMessage
 	LIBZHL_API void Start();
 	LIBZHL_API void constructor();
 	
-	void *vptr;
 	AnimationTracker tracker;
 	Point position;
 	bool isImage;
@@ -1293,12 +1289,13 @@ struct CachedRectOutline : CachedPrimitive
 
 struct ShipObject;
 
-struct ShipObject
+struct LIBZHL_INTERFACE ShipObject
 {
 	int HasItem(const std::string& equip);
 	int HasCargo(const std::string& equip);
 	void CheckCargo(const std::string& equip, int& ret);
 
+	virtual ~ShipObject() {}
 	LIBZHL_API bool AddAugmentation(const std::string &augment);
 	LIBZHL_API void ClearShipInfo();
 	LIBZHL_API int GetAugmentationCount();
@@ -1309,7 +1306,6 @@ struct ShipObject
 	LIBZHL_API void RemoveAugmentation(const std::string &augment);
 	LIBZHL_API void RemoveEquipment(const std::string &blueName, bool completely);
 	
-	void *vptr;
 	int iShipId;
 };
 
@@ -3274,7 +3270,7 @@ struct CApp;
 struct CEvent;
 struct InputEvent;
 
-struct CEvent
+struct LIBZHL_INTERFACE CEvent
 {
 	enum TextEvent
 	{
@@ -3289,22 +3285,23 @@ struct CEvent
 	  TEXT_END = 0x8,
 	};
 
+	virtual ~CEvent() {}
 	LIBZHL_API void OnEvent(const InputEvent *event);
 	
-	void *vptr;
 };
 
 struct GL_FrameBuffer;
 
 struct FocusWindow;
 
-struct FocusWindow
+struct LIBZHL_INTERFACE FocusWindow
 {
 	FocusWindow() 
 	{
 		this->constructor();
 	}
 
+	virtual ~FocusWindow() {}
 	LIBZHL_API void Close();
 	LIBZHL_API void MouseClick(int x, int y);
 	LIBZHL_API void MouseMove(int x, int y);
@@ -3312,7 +3309,6 @@ struct FocusWindow
 	LIBZHL_API void SetPosition(Point p);
 	LIBZHL_API void constructor();
 	
-	void *vptr;
 	bool bOpen;
 	bool bFullFocus;
 	uint8_t gap_ex_fw[2];
@@ -6411,6 +6407,10 @@ struct LaserBlast;
 
 struct LaserBlast : Projectile
 {
+	LaserBlast()
+	{
+	}
+
 	LaserBlast(Pointf _position, int _ownerId, int _targetId, Pointf _target);
 
 	LIBZHL_API void OnInit();
@@ -6678,7 +6678,7 @@ struct PDSFire;
 
 struct PDSFire : LaserBlast
 {
-	PDSFire(Point pos, int destinationSpace, Pointf destination) : LaserBlast(Pointf(pos.x, pos.y), 0, destinationSpace, destination)
+	PDSFire(Point pos, int destinationSpace, Pointf destination)
 	{
 		this->constructor(pos, destinationSpace, destination);
 	}
@@ -6957,7 +6957,7 @@ struct RockAnimation;
 
 struct RockAnimation : CrewAnimation
 {
-    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy) : CrewAnimation(shipId, subRace, position, enemy)
+    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy)
 	{
 		this->constructor(subRace, shipId, position, enemy);
 	}

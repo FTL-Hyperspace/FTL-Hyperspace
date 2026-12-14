@@ -78,18 +78,13 @@ struct CachedPrimitive;
 struct GL_Color;
 struct GL_Primitive;
 
-struct CachedPrimitive
+struct LIBZHL_INTERFACE CachedPrimitive
 {
-	~CachedPrimitive()
-	{
-		this->destructor();
-	}
-
-	LIBZHL_API void CreatePrimitive();
+	LIBZHL_API virtual void CreatePrimitive();
+	virtual ~CachedPrimitive() {}
 	LIBZHL_API void OnRender(const GL_Color &color);
 	LIBZHL_API void destructor();
 	
-	void *vptr;
 	GL_Primitive *primitive;
 };
 
@@ -1364,7 +1359,7 @@ struct TapBoxFrame
 
 struct WarningMessage;
 
-struct WarningMessage
+struct LIBZHL_INTERFACE WarningMessage
 {
 	WarningMessage()
 	{
@@ -1376,6 +1371,7 @@ struct WarningMessage
 		this->tracker.Stop(false);
 	}
 
+	virtual ~WarningMessage() {}
 	LIBZHL_API void InitImage(const std::string &imageName, Point position, float time, bool flash);
 	LIBZHL_API void InitText(const TextString &text, Point position, float time, GL_Color textColor, bool centerText, bool flash);
 	LIBZHL_API void OnLoop();
@@ -1392,7 +1388,6 @@ struct WarningMessage
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
 	
-	void *vptr;
 	AnimationTracker tracker;
 	Point position;
 	bool isImage;
@@ -1586,12 +1581,13 @@ struct ComputerGlowInfo;
 
 struct ShipObject;
 
-struct ShipObject
+struct LIBZHL_INTERFACE ShipObject
 {
 	int HasItem(const std::string& equip);
 	int HasCargo(const std::string& equip);
 	void CheckCargo(const std::string& equip, int& ret);
 
+	virtual ~ShipObject() {}
 	LIBZHL_API void AddAugmentation(const std::string &augId, int slot);
 	LIBZHL_API bool AddAugmentation(const std::string &augment);
 	LIBZHL_API void AddEquipment(const std::string &blueName);
@@ -1605,7 +1601,6 @@ struct ShipObject
 	LIBZHL_API void RemoveEquipment(const std::string &blueName, bool completely);
 	LIBZHL_API void SetEquipmentLevel(const std::string &blueName, int level);
 	
-	void *vptr;
 	int iShipId;
 } __attribute__((packed));
 
@@ -2023,6 +2018,7 @@ struct Asteroid : Projectile
 	LIBZHL_API void OnUpdate();
 	LIBZHL_API void constructor(Pointf _pos, int _destinationSpace);
 	LIBZHL_API void destructor();
+	LIBZHL_API void destructor2();
 	
 	GL_Texture *imageId;
 	float angle;
@@ -3702,6 +3698,7 @@ struct BoarderPodDrone : SpaceDrone
 	LIBZHL_API void SetPowered(bool powered);
 	LIBZHL_API void constructor(int _iShipId, int _selfId, const DroneBlueprint &_blueprint);
 	LIBZHL_API void destructor();
+	LIBZHL_API void destructor2();
 	
 	GL_Texture *baseSheet;
 	GL_Texture *colorSheet;
@@ -3969,7 +3966,7 @@ struct CApp;
 struct CEvent;
 struct InputEvent;
 
-struct CEvent
+struct LIBZHL_INTERFACE CEvent
 {
 	enum TextEvent
 	{
@@ -3984,6 +3981,7 @@ struct CEvent
 	  TEXT_END = 0x8,
 	};
 
+	virtual ~CEvent() {}
 	LIBZHL_API static bool __stdcall GetCtrlState();
 	LIBZHL_API static bool __stdcall GetShiftState();
 	LIBZHL_API static bool __stdcall IsKeyboardPresent();
@@ -4014,18 +4012,18 @@ struct CEvent
 	LIBZHL_API void constructor();
 	LIBZHL_API void destructor();
 	
-	void *vptr;
 };
 
 struct FocusWindow;
 
-struct FocusWindow
+struct LIBZHL_INTERFACE FocusWindow
 {
 	FocusWindow()
 	{
 		this->constructor();
 	}
 
+	virtual ~FocusWindow() {}
 	LIBZHL_API void Close();
 	LIBZHL_API bool KeyDown(SDLKey sym);
 	LIBZHL_API bool KeyUp(SDLKey sym);
@@ -4043,7 +4041,6 @@ struct FocusWindow
 	LIBZHL_API void SetPosition(Point position);
 	LIBZHL_API void constructor();
 	
-	void *vptr;
 	bool bOpen;
 	bool bFullFocus;
 	uint8_t gap_ex_fw[2];
@@ -7913,6 +7910,10 @@ struct LaserBlast;
 
 struct LaserBlast : Projectile
 {
+	LaserBlast()
+	{
+	}
+
 	LaserBlast(Pointf position, int ownerId, int targetId, Pointf target);
 
 	LIBZHL_API void ComputeHeading();
@@ -7924,6 +7925,7 @@ struct LaserBlast : Projectile
 	LIBZHL_API void SaveProjectile(int fd);
 	LIBZHL_API void SetSpin(float spin);
 	LIBZHL_API void destructor();
+	LIBZHL_API void destructor2();
 	
 	Targetable *movingTarget;
 	float spinAngle;
@@ -8108,6 +8110,7 @@ struct Missile : Projectile
 	LIBZHL_API void constructor(Pointf _position, int _ownerId, int _destinationSpace, Pointf _destination, float _heading);
 	LIBZHL_API void constructor(Missile *_missile);
 	LIBZHL_API void destructor();
+	LIBZHL_API void destructor2();
 	
 };
 
@@ -8244,7 +8247,7 @@ struct PDSFire;
 
 struct PDSFire : LaserBlast
 {
-	PDSFire(Point position, int destinationSpace, Pointf destination) : LaserBlast(Pointf(position.x, position.y), 0, destinationSpace, destination)
+	PDSFire(Point position, int destinationSpace, Pointf destination)
 	{
 		this->constructor(position, destinationSpace, destination);
 	}
@@ -8259,6 +8262,7 @@ struct PDSFire : LaserBlast
 	LIBZHL_API void SaveProjectile(int fd);
 	LIBZHL_API void constructor(Point _position, int _destinationSpace, Pointf _destination);
 	LIBZHL_API void destructor();
+	LIBZHL_API void destructor2();
 	
 	Pointf startPoint;
 	bool passedTarget;
@@ -8609,7 +8613,7 @@ struct RockAnimation;
 
 struct RockAnimation : CrewAnimation
 {
-    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy) : CrewAnimation(shipId, subRace, position, enemy)
+    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy)
 	{
 		this->constructor(subRace, shipId, position, enemy);
 	}
