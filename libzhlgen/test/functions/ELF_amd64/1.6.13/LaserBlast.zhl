@@ -18,6 +18,14 @@ cleanup __amd64 int LaserBlast::GetType(LaserBlast *this); // 0044c160 DWARF ori
 noHook __amd64 void LaserBlast::__DO_NOT_HOOK_44c6df(); // 0044c6df
 ".41":  // non-unique sig
 cleanup __amd64 void LaserBlast::destructor(LaserBlast *this); // 0044c6e0 DWARF original prototype, Itanium D2 destructor
+"!.0fe8????????ebcc0f1f8400000000004883ef08e9????????0f1f8000000000":  // non-unique sig
+noHook __amd64 void LaserBlast::__DO_NOT_HOOK_44d110(); // 0044d110
+"!.0fe8????????ebcc0f1f8400000000004883ef08e9????????0f1f8000000000":  // non-unique sig
+noHook __amd64 void LaserBlast::__DO_NOT_HOOK_44e080(); // 0044e080
+"!.0fe8????????ebcc0f1f8400000000004883ef08e9????????0f1f8000000000":  // non-unique sig
+noHook __amd64 void LaserBlast::__DO_NOT_HOOK_44e5b0(); // 0044e5b0
+".4156":  // non-unique sig
+cleanup __amd64 void LaserBlast::destructor2(LaserBlast *this); // 0044e5d0 Itanium D0 destructor
 
 "!b8b7600bb64589e84c89e741f7ed4489e849c70424(???????\?)c1f81f49c7442408(???????\?)":
 void** VTable_LaserBlast;
@@ -26,5 +34,9 @@ void** VTable_Targetable_LaserBlast;
 
 struct LaserBlast
 {{
+	LaserBlast()
+	{
+	}
+
 	LaserBlast(Pointf _position, int _ownerId, int _targetId, Pointf _target);
 }};

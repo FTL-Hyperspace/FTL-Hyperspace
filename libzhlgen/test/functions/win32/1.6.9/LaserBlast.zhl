@@ -15,7 +15,7 @@ __thiscall void LaserBlast::OnInit(LaserBlast *this);
 ".b801000000c390909090909090909090558d915c":  // unique sig
 __thiscall int LaserBlast::GetType(LaserBlast *this); // 00721180 DWARF original prototype
 ".55":  // non-unique sig
-noHook void LaserBlast::__DO_NOT_HOOK_721190(); // 00721190
+__thiscall void LaserBlast::destructor2(LaserBlast *this); // 00721190 DWARF original prototype, D0 destructor
 ".55":  // non-unique sig
 __thiscall void LaserBlast::destructor(LaserBlast *this); // 007213b0 DWARF original prototype
 
@@ -26,5 +26,9 @@ void** VTable_Targetable_LaserBlast;
 
 struct LaserBlast
 {{
+	LaserBlast()
+	{
+	}
+
 	LaserBlast(Pointf _position, int _ownerId, int _targetId, Pointf _target);
 }};

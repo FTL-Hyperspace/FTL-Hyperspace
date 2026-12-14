@@ -5,12 +5,3 @@ cleanup __amd64 void CachedPrimitive::OnRender(CachedPrimitive *this, const GL_C
 ".f3c3662e0f1f8400000000000f1f40008b4718":  // unique sig
 cleanup __amd64 void CachedPrimitive::CreatePrimitive(CachedPrimitive *this); // 005a2f80 DWARF original prototype
 
-
-struct CachedPrimitive
-{{
-	~CachedPrimitive()
-	{
-		this->destructor();
-	}
-}};
-

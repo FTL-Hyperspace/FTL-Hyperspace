@@ -29,7 +29,7 @@ noHook void RockAnimation::__DO_NOT_HOOK4();
 
 struct RockAnimation depends (Pointf)
 {{
-    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy) : CrewAnimation(shipId, subRace, position, enemy)
+    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy)
 	{
 		this->constructor(subRace, shipId, position, enemy);
 	}

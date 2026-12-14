@@ -17,14 +17,14 @@ cleanup __amd64 int PDSFire::GetType(PDSFire *this); // 0044c170 DWARF original 
 ".f3":  // non-unique sig
 cleanup __amd64 CollisionResponse PDSFire::CollisionMoving(PDSFire *this, Pointf start, Pointf finish, Damage damage, bool raytrace); // 0044c180 DWARF original prototype
 ".415641554154554889fd534883ec10488b872803":  // non-unique sig
-noHook __amd64 void PDSFire::__DO_NOT_HOOK_44eb00(PDSFire *this); // 0044eb00
+cleanup __amd64 void PDSFire::destructor2(PDSFire *this); // 0044eb00 DWARF original prototype, Itanium D0 destructor
 ".4156":  // non-unique sig
 cleanup __amd64 void PDSFire::destructor(PDSFire *this); // 0044f240 DWARF original prototype, Itanium D1 destructor
 
 
 struct PDSFire
 {{
-	PDSFire(Point pos, int destinationSpace, Pointf destination) : LaserBlast(Pointf(pos.x, pos.y), 0, destinationSpace, destination)
+	PDSFire(Point pos, int destinationSpace, Pointf destination)
 	{
 		this->constructor(pos, destinationSpace, destination);
 	}
