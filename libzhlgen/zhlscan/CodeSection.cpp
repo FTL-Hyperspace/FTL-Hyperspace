@@ -17,7 +17,37 @@ void CopyMapped(LIEF::span<const uint8_t> content, uint64_t mappedSize, std::vec
     code.resize(mappedSize, 0);
 }
 
-bool ReadMachO(const std::string& path, std::vector<unsigned char>& code, std::string& error)
+struct Piece
+{
+    uint64_t va;
+    uint64_t size;
+    LIEF::span<const uint8_t> content;
+};
+
+void BuildImage(const std::vector<Piece>& pieces, std::vector<unsigned char>& image, uint64_t& imageVa)
+{
+    uint64_t begin = UINT64_MAX, end = 0;
+    for (const Piece& piece : pieces)
+    {
+        begin = std::min(begin, piece.va);
+        end = std::max(end, piece.va + piece.size);
+    }
+    image.clear();
+    imageVa = 0;
+    if (begin >= end)
+    {
+        return;
+    }
+    imageVa = begin;
+    image.assign(end - begin, 0);
+    for (const Piece& piece : pieces)
+    {
+        std::copy(piece.content.begin(), piece.content.begin() + std::min<uint64_t>(piece.content.size(), piece.size), image.begin() + (piece.va - begin));
+    }
+}
+
+bool ReadMachO(const std::string& path, std::vector<unsigned char>& code, uint64_t& codeVa,
+               std::vector<unsigned char>& image, uint64_t& imageVa, std::string& error)
 {
     std::unique_ptr<LIEF::MachO::FatBinary> fat = LIEF::MachO::Parser::parse(path);
     const LIEF::MachO::Binary* binary = fat ? fat->at(0) : nullptr;
@@ -28,10 +58,21 @@ bool ReadMachO(const std::string& path, std::vector<unsigned char>& code, std::s
         return false;
     }
     CopyMapped(text->content(), text->size(), code);
+    codeVa = text->address();
+    std::vector<Piece> pieces;
+    for (const LIEF::MachO::SegmentCommand& segment : binary->segments())
+    {
+        if (segment.file_size() && segment.name() != "__LINKEDIT")
+        {
+            pieces.push_back({segment.virtual_address(), segment.virtual_size(), segment.content()});
+        }
+    }
+    BuildImage(pieces, image, imageVa);
     return true;
 }
 
-bool ReadPE(const std::string& path, std::vector<unsigned char>& code, std::string& error)
+bool ReadPE(const std::string& path, std::vector<unsigned char>& code, uint64_t& codeVa,
+            std::vector<unsigned char>& image, uint64_t& imageVa, std::string& error)
 {
     std::unique_ptr<LIEF::PE::Binary> binary = LIEF::PE::Parser::parse(path);
     const LIEF::PE::Section* text = binary ? binary->get_section(".text") : nullptr;
@@ -41,10 +82,19 @@ bool ReadPE(const std::string& path, std::vector<unsigned char>& code, std::stri
         return false;
     }
     CopyMapped(text->content(), text->virtual_size(), code);
+    const uint64_t imageBase = binary->optional_header().imagebase();
+    codeVa = imageBase + text->virtual_address();
+    std::vector<Piece> pieces;
+    for (const LIEF::PE::Section& section : binary->sections())
+    {
+        pieces.push_back({imageBase + section.virtual_address(), section.virtual_size(), section.content()});
+    }
+    BuildImage(pieces, image, imageVa);
     return true;
 }
 
-bool ReadElf(const std::string& path, std::vector<unsigned char>& code, std::string& error)
+bool ReadElf(const std::string& path, std::vector<unsigned char>& code, uint64_t& codeVa,
+             std::vector<unsigned char>& image, uint64_t& imageVa, std::string& error)
 {
     std::unique_ptr<LIEF::ELF::Binary> binary = LIEF::ELF::Parser::parse(path);
     if (binary)
@@ -54,6 +104,16 @@ bool ReadElf(const std::string& path, std::vector<unsigned char>& code, std::str
             if (segment.type() == LIEF::ELF::Segment::TYPE::LOAD && segment.has(LIEF::ELF::Segment::FLAGS::X))
             {
                 CopyMapped(segment.content(), segment.virtual_size(), code);
+                codeVa = segment.virtual_address();
+                std::vector<Piece> pieces;
+                for (const LIEF::ELF::Segment& load : binary->segments())
+                {
+                    if (load.type() == LIEF::ELF::Segment::TYPE::LOAD)
+                    {
+                        pieces.push_back({load.virtual_address(), load.virtual_size(), load.content()});
+                    }
+                }
+                BuildImage(pieces, image, imageVa);
                 return true;
             }
         }
@@ -64,19 +124,20 @@ bool ReadElf(const std::string& path, std::vector<unsigned char>& code, std::str
 
 } // namespace
 
-bool ReadCodeSection(const std::string& path, std::vector<unsigned char>& code, std::string& error)
+bool ReadCodeSection(const std::string& path, std::vector<unsigned char>& code, uint64_t& codeVa,
+                     std::vector<unsigned char>& image, uint64_t& imageVa, std::string& error)
 {
     if (LIEF::MachO::is_macho(path))
     {
-        return ReadMachO(path, code, error);
+        return ReadMachO(path, code, codeVa, image, imageVa, error);
     }
     if (LIEF::PE::is_pe(path))
     {
-        return ReadPE(path, code, error);
+        return ReadPE(path, code, codeVa, image, imageVa, error);
     }
     if (LIEF::ELF::is_elf(path))
     {
-        return ReadElf(path, code, error);
+        return ReadElf(path, code, codeVa, image, imageVa, error);
     }
     error = "not a Mach-O, PE or ELF binary";
     return false;

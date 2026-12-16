@@ -75,15 +75,16 @@ int main(int argc, char** argv)
         return EXIT_FAILURE;
     }
 
-    std::vector<unsigned char> code;
-    if (!ReadCodeSection(binaryPath, code, error))
+    std::vector<unsigned char> code, image;
+    uint64_t codeVa = 0, imageVa = 0;
+    if (!ReadCodeSection(binaryPath, code, codeVa, image, imageVa, error))
     {
         fprintf(stderr, "%s: %s\n", binaryPath, error.c_str());
         return EXIT_FAILURE;
     }
 
     char runError[ERROR_SIZE];
-    if (!run(code.data(), code.size(), logPath, runError, sizeof(runError)))
+    if (!run(code.data(), code.size(), codeVa, image.data(), image.size(), imageVa, logPath, runError, sizeof(runError)))
     {
         fprintf(stderr, "%s\n", runError);
         return EXIT_FAILURE;

@@ -9,7 +9,7 @@ cleanup __cdecl char* ResourceControl::LoadFile(ResourceControl *this, const std
 ".5531ed57565383ec2c8b442444":
 cleanup __cdecl char* ResourceControl::LoadFromResourceFile(ResourceControl *this, const std::string &fileName, std::size_t &fileSize, const std::string *unused_resourceFile);
 "!.f3c3":
-forceDetour cleanup __cdecl void ResourceControl::OnLanguageChange(ResourceControl *this);
+cleanup __cdecl void ResourceControl::OnLanguageChange(ResourceControl *this);
 ".5557":
 cleanup __cdecl void ResourceControl::ParseAtlas(ResourceControl* this, char* buffer, int size, const std::string& physName);
 "5589e557565383ec5c8d45d4890424":

@@ -19,7 +19,7 @@ cleanup __amd64 char* ResourceControl::LoadFile(ResourceControl *this, const std
 ".4156b910":  // unique sig
 cleanup __amd64 char* ResourceControl::LoadFromResourceFile(ResourceControl *this, const std::string &fileName, std::size_t &fileSize, const std::string *unused_resourceFile);
 ".f3c366666666662e0f1f8400000000004154be":  // unique sig
-forceDetour cleanup __amd64 void ResourceControl::OnLanguageChange(ResourceControl *this);
+cleanup __amd64 void ResourceControl::OnLanguageChange(ResourceControl *this);
 ".4154be????????554889fd534883":  // unique sig
 cleanup __amd64 void ResourceControl::destructor1(ResourceControl *this); // 005bbbe0 DWARF original prototype, Itanium D1 destructor
 ".41544989fc55534883ec10e8":  // unique sig
