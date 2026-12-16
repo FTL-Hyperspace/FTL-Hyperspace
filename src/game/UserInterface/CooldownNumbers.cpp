@@ -109,6 +109,95 @@ HOOK_METHOD(WeaponBox, RenderBox, (bool dragging, bool flashPowerBox) -> void)
     }
 }
 
+HOOK_METHOD(WeaponBox, UpdateCooldownBox, (bool forIcon, Point p) -> void)
+{
+    LOG_HOOK("HOOK_METHOD -> WeaponBox::UpdateCooldownBox -> Begin (CooldownNumbers.cpp)\n")
+
+    float maxHeight;
+    int innerInset;
+    int outlineExtraHeight;
+    int barXOffset;
+    float thickness;
+    int barWidth;
+    int boxWidth;
+
+    if (forIcon)
+    {
+        barWidth = 2;
+        thickness = 1.f;
+        outlineExtraHeight = 4;
+        barXOffset = 2;
+        maxHeight = 22.f;
+        innerInset = 1;
+        boxWidth = 6;
+    }
+    else
+    {
+        barWidth = 4;
+        thickness = 2.f;
+        outlineExtraHeight = 6;
+        barXOffset = 3;
+        maxHeight = 33.f;
+        innerInset = 2;
+        boxWidth = 10;
+    }
+
+    // Fix lies the fix; The modifier needs to be clamped if it goes beyond 1
+    int newHeight = this->pWeapon->cooldown.second / this->cooldownMax * maxHeight * std::min(this->pWeapon->cooldownModifier, 1.f);
+    if (newHeight < 1)
+    {
+        newHeight = 1;
+    }
+
+    if (this->cooldownPoint != p || this->cooldownWidth != boxWidth || this->cooldownHeight != newHeight)
+    {
+        this->cooldownPoint = p;
+
+        this->cooldownHeight = newHeight;
+        this->cooldownWidth = boxWidth;
+
+        int yPos = maxHeight - newHeight;
+
+        for (GL_Primitive* primitive : this->cooldownBox)
+        {
+            CSurface::GL_DestroyPrimitive(primitive);
+        }
+        this->cooldownBox.clear();
+
+        this->cooldownBox.emplace_back(CSurface::GL_CreateRectOutlinePrimitive(p.x, p.y + yPos, boxWidth, this->cooldownHeight + outlineExtraHeight, COLOR_WHITE, thickness));
+
+        if (yPos != 0)
+        {
+            int innerWidth = boxWidth - innerInset;
+
+            if (innerWidth < yPos)
+            {
+                newHeight = innerWidth;
+            }
+            else
+            {
+                newHeight = yPos;
+            }
+
+            int x = newHeight + 1;
+
+            Point p1 = Point(1, yPos);
+            Point p2 = Point(x, yPos - newHeight);
+            Point p3 = Point(x, yPos);
+
+            this->cooldownBox.emplace_back(CSurface::GL_CreateTrianglePrimitive(p1 + p, p2 + p, p3 + p, COLOR_WHITE));
+
+            if (yPos < innerWidth)
+            {
+                this->cooldownBox.emplace_back(CSurface::GL_CreateRectPrimitive(x + p.x, yPos - newHeight + p.y, innerWidth - newHeight, newHeight, COLOR_WHITE));
+            }
+        }
+
+        CSurface::GL_DestroyPrimitive(this->cooldownBar);
+        this->cooldownBar = CSurface::GL_CreateRectPrimitive(barXOffset + p.x, -this->cooldownHeight, barWidth, this->cooldownHeight, COLOR_WHITE);
+    }
+}
+
 //HOOK_METHOD(ArtillerySystem, OnLoop, () -> void)
 //{
 //    super();

@@ -495,7 +495,9 @@ HOOK_METHOD(CombatControl, constructor, () -> void)
     LOG_HOOK("HOOK_METHOD -> CombatControl::constructor -> Begin (TemporalSystem.cpp)\n")
     super();
 
+    // allocated once per game lifecycle
     temporalTarget_speed = new CachedImage("misc/temporal_placed_speed.png", 0, 0);
+    // allocated once per game lifecycle
     temporalTarget_slow = new CachedImage("misc/temporal_placed_slow.png", 0, 0);
 }
 
@@ -1013,6 +1015,7 @@ HOOK_METHOD(Ship, OnRenderWalls, (bool forceView, bool doorControlMode) -> void)
             {
                 if (!ex->speedUpAnim)
                 {
+                    // freed by owner
                     ex->speedUpAnim = new Animation(G_->GetAnimationControl()->GetAnimation("room_temporal_speed"));
                     ex->speedUpAnim->SetCurrentFrame(0);
                     ex->speedUpAnim->tracker.SetLoop(true, 0);
@@ -1025,6 +1028,7 @@ HOOK_METHOD(Ship, OnRenderWalls, (bool forceView, bool doorControlMode) -> void)
             {
                 if (!ex->slowDownAnim)
                 {
+                    // freed by owner
                     ex->slowDownAnim = new Animation(G_->GetAnimationControl()->GetAnimation("room_temporal_slow"));
                     ex->slowDownAnim->SetCurrentFrame(0);
                     ex->slowDownAnim->tracker.SetLoop(true, 0);

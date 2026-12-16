@@ -32,6 +32,7 @@ void ShipManager_CheckCustomCrystalAugment(ShipManager* _this, std::string weapo
                     Pointf targetPos = _this->current_target->GetRandomRoomCenter();
                     float heading = random32()%360;
 
+                    // freed by owner
                     LaserBlast *projectile = new LaserBlast(pos,_this->iShipId,targetId,targetPos);
                     projectile->heading = heading;
                     projectile->OnInit();
@@ -48,6 +49,7 @@ void ShipManager_CheckCustomCrystalAugment(ShipManager* _this, std::string weapo
                     Pointf targetPos = _this->current_target->GetRandomRoomCenter();
                     float heading = random32()%360;
 
+                    // freed by owner
                     Missile *projectile = new Missile(pos,_this->iShipId,targetId,targetPos,heading);
                     projectile->Initialize(*bp);
 
@@ -68,6 +70,7 @@ void ShipManager_CheckCustomCrystalAugment(ShipManager* _this, std::string weapo
                     while (finalPos.x == targetPos.x && finalPos.y == targetPos.y);
                     float heading = random32()%360;
 
+                    // freed by owner
                     BeamWeapon *projectile = new BeamWeapon(pos,_this->iShipId,targetId,targetPos,finalPos,bp->length,&_this->current_target->_targetable);
                     projectile->heading = heading;
                     projectile->entryAngle = random32()%360;
@@ -97,6 +100,7 @@ void ShipManager_CheckCustomCrystalAugment(ShipManager* _this, std::string weapo
                         bombTargetIdx = 0;
                     }
 
+                    // freed by owner
                     BombProjectile *projectile = new BombProjectile(pos,_this->iShipId,targetId,bombTargets[bombTargetIdx++]);
                     projectile->superShieldBypass = _this->HasEquipment("ZOLTAN_BYPASS");
                     projectile->Initialize(*bp);
@@ -119,6 +123,7 @@ void ShipManager_CheckCustomCrystalAugment(ShipManager* _this, std::string weapo
                         float r = sqrt(random32()/2147483648.f) * bp->radius;
                         float theta = random32()%360 * 0.01745329f;
                         Pointf ppos = {static_cast<float>(targetPos.x + r*cos(theta)), static_cast<float>(targetPos.y + r*sin(theta))};
+                        // freed by owner
                         LaserBlast *projectile = new LaserBlast(pos,_this->iShipId,targetId,ppos);
                         projectile->heading = heading;
                         projectile->OnInit();

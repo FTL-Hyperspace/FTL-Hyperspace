@@ -461,13 +461,17 @@ HOOK_METHOD(EventsParser, ProcessChoice, (EventTemplate *event, rapidxml::xml_no
     {
         std::string t = std::string(node->first_node("text")->first_attribute("id")->value());
         t = t + EncodeChoicecColorName(node->first_node("text")->first_attribute("color")->value());
-        node->first_node("text")->first_attribute("id")->value(t.c_str());
+        // local std::string is freed after executing the function, therefore we must allocate it
+        char* stored = node->document()->allocate_string(t.c_str());
+        node->first_node("text")->first_attribute("id")->value(stored);
     }
     else
     {
         std::string t = std::string(node->first_node("text")->value());
         t = t + EncodeChoicecColorName(node->first_node("text")->first_attribute("color")->value());
-        node->first_node("text")->value(t.c_str());
+        // local std::string is freed after executing the function, therefore we must allocate it
+        char* stored = node->document()->allocate_string(t.c_str());
+        node->first_node("text")->value(stored);
     }
     super(event, node, eventName);
 }

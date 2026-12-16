@@ -6,6 +6,7 @@
 #include "Room_Extend.h"
 #include "CustomOptions.h"
 #include <boost/lexical_cast.hpp>
+#include "helpers/DestroyObject.h"
 
 static bool DroneIonDodgeFix()
 {
@@ -761,7 +762,7 @@ HOOK_METHOD_PRIORITY(SpaceDrone, CollisionMoving, 9999, (Pointf start, Pointf fi
 
         if (random32()%100 < dodgeFactor) // miss
         {
-            delete this->message;
+            destroy_object(this->message);
             this->message = new DamageMessage(1.0,this->currentLocation,DamageMessage::MISS);
             if (ex) ex->missedDrones.push_back(selfId);
             return ret;
@@ -938,6 +939,7 @@ HOOK_METHOD_PRIORITY(ShipManager, CollisionShield, 9999, (Pointf start, Pointf f
 
 LaserBlast* SpaceManager::CreateLaserBlast(WeaponBlueprint *weapon, Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading)
 {
+    // freed by owner
     LaserBlast *projectile = new LaserBlast(position, space, targetSpace, target);
     projectile->ownerId = ownerId;
 
@@ -960,6 +962,7 @@ LaserBlast* SpaceManager::CreateLaserBlast(WeaponBlueprint *weapon, Pointf posit
 
 Asteroid* SpaceManager::CreateAsteroid(Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading)
 {
+    // freed by owner
     Asteroid *projectile = new Asteroid(position, space);
     projectile->ownerId = ownerId;
     projectile->destinationSpace = targetSpace;
@@ -989,6 +992,7 @@ Asteroid* SpaceManager::CreateAsteroid(Pointf position, int space, int ownerId, 
 
 Missile* SpaceManager::CreateMissile(WeaponBlueprint *weapon, Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading)
 {
+    // freed by owner
     Missile *projectile = new Missile(position, space, targetSpace, target, heading);
     projectile->ownerId = ownerId;
 
@@ -1001,6 +1005,7 @@ Missile* SpaceManager::CreateMissile(WeaponBlueprint *weapon, Pointf position, i
 
 BombProjectile* SpaceManager::CreateBomb(WeaponBlueprint *weapon, int ownerId, Pointf target, int targetSpace)
 {
+    // freed by owner
     BombProjectile *projectile = new BombProjectile({-2147483648.f, -2147483648.f}, 1-targetSpace, targetSpace, target);
     projectile->ownerId = ownerId;
 
@@ -1018,6 +1023,7 @@ BeamWeapon* SpaceManager::CreateBeam(WeaponBlueprint *weapon, Pointf position, i
     ShipManager *targetShip = G_->GetShipManager(targetSpace);
     if (targetShip) movingTarget = &targetShip->_targetable;
 
+    // freed by owner
     BeamWeapon *projectile = new BeamWeapon(position, space, targetSpace, target1, target2, length, movingTarget, heading);
     projectile->ownerId = ownerId;
 
@@ -1049,6 +1055,7 @@ BeamWeapon* SpaceManager::CreateBeam(WeaponBlueprint *weapon, Pointf position, i
 
 LaserBlast* SpaceManager::CreateBurstProjectile(WeaponBlueprint *weapon, const std::string &image, bool fake, Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading)
 {
+    // freed by owner
     LaserBlast *projectile = new LaserBlast(position, space, targetSpace, target);
     projectile->ownerId = ownerId;
 
@@ -1098,6 +1105,7 @@ LaserBlast* SpaceManager::CreateBurstProjectile(WeaponBlueprint *weapon, const s
 static std::vector<Animation> fakePdsSmokeAnims = {};
 PDSFire* SpaceManager::CreatePDSFire(WeaponBlueprint *weapon, Point position, Pointf target, int targetSpace, bool smoke)
 {
+    // freed by owner
     PDSFire *projectile = new PDSFire(position, targetSpace, target);
 
     projectile->Initialize(*weapon);

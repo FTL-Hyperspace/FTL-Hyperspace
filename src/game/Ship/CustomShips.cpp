@@ -1151,6 +1151,7 @@ HOOK_METHOD(ShipManager, DamageSystem, (int roomId, Damage dmg) -> void)
     if (random32() % 100 < ex->sysDamageResistChance && (dmg.iSystemDamage > -dmg.iDamage))
     {
         dmg.iSystemDamage = -dmg.iDamage;
+        // freed by owner
         auto msg = new DamageMessage(1.f, ship.GetRoomCenter(roomId), DamageMessage::MessageType::RESIST);
         msg->color.a = 1.f;
         damMessages.push_back(msg);
@@ -1158,6 +1159,7 @@ HOOK_METHOD(ShipManager, DamageSystem, (int roomId, Damage dmg) -> void)
     if (random32() % 100 < ex->ionDamageResistChance && dmg.iIonDamage > 0)
     {
         dmg.iIonDamage = 0;
+        // freed by owner
         auto msg = new DamageMessage(1.f, ship.GetRoomCenter(roomId), DamageMessage::MessageType::RESIST);
         msg->color.r = 40.f / 255.f;
         msg->color.g = 210.f / 255.f;
@@ -1188,6 +1190,7 @@ HOOK_METHOD(ShipManager, DamageArea, (Pointf location, Damage dmg, bool forceHit
 
     if (resist && ret)
     {
+        // freed by owner
         auto msg = new DamageMessage(1.f, ship.GetRoomCenter(roomId), DamageMessage::MessageType::RESIST);
         msg->color.a = 1.f;
         damMessages.push_back(msg);
@@ -1213,6 +1216,7 @@ HOOK_METHOD(ShipManager, DamageBeam, (Pointf location1, Pointf location2, Damage
 
             if (room1 > -1)
             {
+                // freed by owner
                 auto msg1 = new DamageMessage(1.f, ship.GetRoomCenter(room1), DamageMessage::MessageType::RESIST);
                 msg1->color.a = 1.f;
                 damMessages.push_back(msg1);

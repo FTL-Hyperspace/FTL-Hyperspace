@@ -67,4 +67,5 @@ public:
     void _HS_MouseMove(int x, int y);
     bool _HS_MouseClick(bool shift);
     void _HS_KeyDown(SDLKey key, bool shift);
+    void _HS_DeletingDestructor();
 };

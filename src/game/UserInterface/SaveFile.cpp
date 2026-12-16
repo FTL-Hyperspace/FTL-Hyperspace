@@ -1,4 +1,5 @@
 #include "SaveFile.h"
+#include "helpers/DestroyObject.h"
 #include <boost/lexical_cast.hpp>
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/replace.hpp>
@@ -325,6 +326,7 @@ HOOK_METHOD(MainMenu, constructor, () -> void)
 {
     LOG_HOOK("HOOK_METHOD -> MainMenu::constructor -> Begin (SaveFile.cpp)\n")
     super();
+    // allocated once per game lifecycle
     confirmWipeSave = new ConfirmWindow();
 }
 
@@ -338,7 +340,11 @@ HOOK_METHOD(MainMenu, Open, () -> bool)
 
     welcomeDialogHeight = printLines.y + 10.f;
 
+    destroy_object(welcomeDialog);
+    // freed by destroy_object
     welcomeDialog = new WindowFrame(0, 0, 410, printLines.y + 10.f);
+    destroy_object(welcomeDialogButton);
+    // freed by destroy_object
     welcomeDialogButton = new TextButton();
     TextString welcomeDialogButtonText = TextString();
     //welcomeDialogButtonText.isLiteral = false;

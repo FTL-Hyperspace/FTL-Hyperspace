@@ -2,6 +2,7 @@
 #include "CustomSectors.h"
 #include "CustomOptions.h"
 #include <boost/algorithm/string.hpp>
+#include "helpers/DestroyObject.h"
 
 HOOK_METHOD_PRIORITY(StarMap, LoadGame, 9999, (int fd) -> Location*)
 {
@@ -205,6 +206,7 @@ HOOK_METHOD_PRIORITY(StarMap, LoadGame, 9999, (int fd) -> Location*)
         }
         if (isStore)
         {
+            // freed by owner
             loc->event->pStore = new Store();
             storeTrash.push_back(loc->event->pStore);
             loc->event->pStore->LoadStore(fd, worldLevel);
@@ -212,8 +214,8 @@ HOOK_METHOD_PRIORITY(StarMap, LoadGame, 9999, (int fd) -> Location*)
         if (i >= locations.size())
         {
             // Fixes a potential memory leak by destroying the dummy objects
-            delete dummyEvent;
-            delete loc;
+            destroy_object(dummyEvent);
+            destroy_object(loc);
         }
     }
 
@@ -507,6 +509,7 @@ HOOK_METHOD(StarMap, constructor, () -> void)
 
     super();
 
+    // allocated once per game lifecycle
     superGrid = new Button();
     superGrid->OnInit("map/button_supergridOff", Point(100, 100));
     superGrid->bActive = true;

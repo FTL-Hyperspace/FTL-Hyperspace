@@ -8,7 +8,7 @@ cleanup __cdecl void PDSFire::constructor(PDSFire *this, Point pos, int destinat
 
 struct PDSFire
 {{
-	PDSFire(Point pos, int destinationSpace, Pointf destination) : LaserBlast(Pointf(pos.x, pos.y), 0, destinationSpace, destination)
+	PDSFire(Point pos, int destinationSpace, Pointf destination)
 	{
 		this->constructor(pos, destinationSpace, destination);
 	}

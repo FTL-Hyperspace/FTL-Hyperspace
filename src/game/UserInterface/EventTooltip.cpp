@@ -10,6 +10,7 @@ HOOK_METHOD(CommandGui, constructor, () -> void)
 {
     LOG_HOOK("HOOK_METHOD -> CommandGui::constructor -> Begin (EventTooltip.cpp)\n")
     super();
+    // allocated once per game lifecycle
     infoBox = new InfoBox();
 }
 

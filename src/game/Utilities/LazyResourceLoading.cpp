@@ -297,3 +297,155 @@ HOOK_METHOD_PRIORITY(ResourceControl, PreloadResources, 9999, (bool preloadPlaye
     BindAtlases();
     return true;
 }
+
+// True for atlas/*.txt, the file listing where each image sits in an atlas
+static bool is_atlas_data_file(const char* filename)
+{
+    bool inAtlasFolder = StartsWithCaseInsensitive(filename, "atlas/", 6);
+
+    bool isText = HasExtensionCaseInsensitive(filename, ".txt");
+
+    return inAtlasFolder && isText;
+}
+
+// True for .png and .tex files in img/ or atlas/, both are bound as images
+static bool is_image_file(const char* filename)
+{
+    bool inImageFolder = StartsWithCaseInsensitive(filename, "img/", 4);
+
+    bool inAtlasFolder = StartsWithCaseInsensitive(filename, "atlas/", 6);
+
+    bool isPng = HasExtensionCaseInsensitive(filename, ".png");
+
+    bool isTex = HasExtensionCaseInsensitive(filename, ".tex");
+
+    bool hasImageExtension = isPng || isTex;
+
+    return (inImageFolder || inAtlasFolder) && hasImageExtension;
+}
+
+// Atlas data path without .txt, the name ParseAtlas stores as physName
+static std::string atlas_physical_name(const std::string& atlasDataPath)
+{
+    return atlasDataPath.substr(0, atlasDataPath.size() - 4);
+}
+
+// True if any atlasData entry came from this atlas
+static bool is_atlas_parsed(ResourceControl* resources, const std::string& physicalName)
+{
+    for (const auto& entry : resources->atlasData)
+    {
+        if (entry.second.physName == physicalName) return true;
+    }
+
+    return false;
+}
+
+// True if the image is bound or the atlas data is parsed
+static bool is_resource_loaded(ResourceControl* resources, const char* filename)
+{
+    if (is_atlas_data_file(filename))
+    {
+        const std::string physicalName = atlas_physical_name(filename);
+
+        return is_atlas_parsed(resources, physicalName);
+    }
+
+    const std::string pngPath = LogicalPngPath(filename);
+
+    return resources->images.count(pngPath) > 0;
+}
+
+// Queues one file on the resource loader and returns its id
+static int start_loading_resource(ResourceControl* resources, const char* filename)
+{
+    if (is_atlas_data_file(filename))
+    {
+        return resource_load_data(resources->resmgr, filename, 0, 0x10);
+    }
+
+    return LoadTexture(resources->resmgr, filename);
+}
+
+// Queues every image and atlas file that is not loaded yet
+static std::vector<LoadInfo> start_loading_missing_resources(ResourceControl* resources)
+{
+    std::vector<LoadInfo> loads;
+
+    PackageModuleInfo* package = resources->package;
+
+    package->list_files_start(package);
+
+    for (const char* filename = package->list_files_next(package);
+         filename != nullptr;
+         filename = package->list_files_next(package))
+    {
+        bool supported = is_image_file(filename) || is_atlas_data_file(filename);
+
+        if (!supported) continue;
+
+        if (is_resource_loaded(resources, filename)) continue;
+
+        int resourceId = start_loading_resource(resources, filename);
+
+        int mark = resource_mark(resources->resmgr);
+
+        loads.push_back({filename, resourceId, mark});
+    }
+
+    return loads;
+}
+
+// Parses loaded atlas data, then frees it
+static void parse_atlas_data(ResourceControl* resources, const LoadInfo& load)
+{
+    const std::string physicalName = atlas_physical_name(load.path);
+
+    int size = 0;
+
+    char* data = static_cast<char*>(resource_get_data(resources->resmgr, load.resId, &size));
+
+    if (data != nullptr)
+    {
+        resources->ParseAtlas(data, size, physicalName);
+    }
+
+    resource_free(resources->resmgr, load.resId);
+}
+
+// Waits for each queued file, then binds images and parses atlases. Returns true if any atlas was parsed
+static bool finish_loading_resources(ResourceControl* resources, const std::vector<LoadInfo>& loads)
+{
+    bool parsedAtlas = false;
+
+    for (const LoadInfo& load : loads)
+    {
+        resource_wait(resources->resmgr, load.mark);
+
+        if (is_atlas_data_file(load.path.c_str()))
+        {
+            parse_atlas_data(resources, load);
+
+            parsedAtlas = true;
+
+            continue;
+        }
+
+        const std::string pngPath = LogicalPngPath(load.path);
+
+        resources->BindImage(pngPath, load.resId);
+    }
+
+    return parsedAtlas;
+}
+
+// Loads every image and atlas that is not loaded yet, ignoring lazy loading settings.
+// Does not load fonts, sounds or music as the startup preload always loads them
+void force_preload_all_resources(ResourceControl* resources)
+{
+    std::vector<LoadInfo> loads = start_loading_missing_resources(resources);
+
+    bool parsedAtlas = finish_loading_resources(resources, loads);
+
+    if (parsedAtlas) resources->BindAtlases();
+}

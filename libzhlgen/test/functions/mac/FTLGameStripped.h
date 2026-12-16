@@ -99,6 +99,11 @@ struct std__vector_21std__vector_8TopScore;
 struct std__pair_22CAchievementZ1___Point;
 struct VTable_GenericButton;
 struct VTable_SystemBox;
+struct VTable_ShipObject;
+struct VTable_CachedPrimitive;
+struct VTable_CEvent;
+struct VTable_FocusWindow;
+struct VTable_WarningMessage;
 struct VTable_CrewMember;
 struct VTable_ShipSystem;
 struct VTable_Blueprint;
@@ -256,7 +261,7 @@ struct PowerProfile
 /* 178 */
 struct ShipObject
 {
-  void *vptr;
+  VTable_ShipObject *_vtable;
   int iShipId;
 } __attribute__((packed));
 
@@ -749,7 +754,7 @@ struct std__pair_13float___float
 /* 325 */
 struct CachedPrimitive
 {
-  void *vptr;
+  VTable_CachedPrimitive *_vtable;
   GL_Primitive *primitive;
 };
 
@@ -1016,7 +1021,7 @@ struct std__pair_25std__string___std__string
 /* 252 */
 struct CEvent
 {
-  void *vptr;
+  VTable_CEvent *_vtable;
 };
 
 /* 250 */
@@ -1178,7 +1183,7 @@ struct std__vector_11UnlockArrow
 /* 241 */
 struct FocusWindow
 {
-  void *vptr;
+  VTable_FocusWindow *_vtable;
   bool bOpen;
   bool bFullFocus;
   uint8_t gap_ex_fw[2];
@@ -1851,7 +1856,7 @@ struct ArmamentControl
 /* 272 */
 struct WarningMessage
 {
-  void *vptr;
+  VTable_WarningMessage *_vtable;
   AnimationTracker tracker;
   Point position;
   bool isImage;
@@ -4156,6 +4161,8 @@ struct CachedRectOutline
   int thickness;
 };
 
+struct ComputerGlowInfo;
+
 /* 293 */
 struct ShipSystem
 {
@@ -4573,6 +4580,32 @@ struct VTable_SystemBox
   bool (__thiscall *IsTouchTooltipActive)(SystemBox *this);
   void (__thiscall *CloseTouchTooltip)(SystemBox *this, bool immediate);
   void (__thiscall *KeyDown)(SystemBox *this, SDLKey sym, bool shift);
+};
+
+struct VTable_ShipObject
+{
+  void (__thiscall *Free)(ShipObject *this);
+};
+
+struct VTable_CachedPrimitive
+{
+  void (__thiscall *CreatePrimitive)(CachedPrimitive *this);
+  void (__thiscall *Free)(CachedPrimitive *this);
+};
+
+struct VTable_CEvent
+{
+  void (__thiscall *Free)(CEvent *this);
+};
+
+struct VTable_FocusWindow
+{
+  void (__thiscall *Free)(FocusWindow *this);
+};
+
+struct VTable_WarningMessage
+{
+  void (__thiscall *Free)(WarningMessage *this);
 };
 
 /* 418 */
@@ -6037,6 +6070,8 @@ struct WeaponStoreBox
 struct ToggleButton;
 
 /* 406 */
+struct TextCacheItem;
+
 struct freetype__font_data
 {
   float h;
@@ -6404,4 +6439,12 @@ struct Sound
   uint8_t have_audio_params;
   uint8_t stereo;
   int native_freq;
+};
+
+struct ComputerGlowInfo
+{
+  std::string name;
+  int x;
+  int y;
+  int direction;
 };

@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <boost/lexical_cast.hpp>
 #include <math.h>
+#include "helpers/DestroyObject.h"
 //#include <chrono>
 //#include <iostream>
 
@@ -2899,6 +2900,7 @@ void StatBoostManager::CreateDummyCrew()
     {
         // create a dummy crew outside of CrewMemberFactory
         CrewBlueprint crewBlue = G_->GetBlueprints()->GetCrewBlueprint("human");
+        // allocated once per game lifecycle
         dummyCrew = new CrewMember(crewBlue, 0, false, nullptr);
     }
 }
@@ -3039,6 +3041,7 @@ HOOK_METHOD_PRIORITY(CrewMember, OnLoop, 1000, () -> void)
                 auto it = animKeep.find(statBoost.def->realBoostId);
                 if (it == animKeep.end())
                 {
+                    // freed by owner
                     Animation *anim = new Animation(G_->GetAnimationControl()->GetAnimation(statBoost.def->boostAnim));
                     aex->boostAnim[statBoost.def->realBoostId] = anim;
                     anim->SetCurrentFrame(0);
@@ -3063,6 +3066,7 @@ HOOK_METHOD_PRIORITY(CrewMember, OnLoop, 1000, () -> void)
                         auto it = animKeep.find(statBoost.def->realBoostId);
                         if (it == animKeep.end())
                         {
+                            // freed by owner
                             Animation *anim = new Animation(G_->GetAnimationControl()->GetAnimation(statBoost.def->boostAnim));
                             aex->boostAnim[statBoost.def->realBoostId] = anim;
                             anim->SetCurrentFrame(0);
@@ -3081,7 +3085,7 @@ HOOK_METHOD_PRIORITY(CrewMember, OnLoop, 1000, () -> void)
         {
             if (!i.second)
             {
-                delete aex->boostAnim[i.first];
+                destroy_object(aex->boostAnim[i.first]);
                 aex->boostAnim.erase(i.first);
             }
         }

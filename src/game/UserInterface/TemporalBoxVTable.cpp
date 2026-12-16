@@ -1,5 +1,6 @@
 #include "Global.h"
 #include "helpers/PALMemoryProtection.h"
+#include "helpers/DestroyObject.h"
 
 #pragma GCC push_options
 #pragma GCC optimize ("O1")
@@ -7,6 +8,8 @@
 
 const int g_temporalBoxVTableSize = 22;
 static void* g_temporalBoxVTable[g_temporalBoxVTableSize];
+// Game vtable of CooldownSystemBox, restored before the game destructor runs
+static void** g_gameCooldownSystemBoxVTable = nullptr;
 
 int TemporalBox::_HS_GetCooldownLevel()
 {
@@ -60,9 +63,27 @@ void TemporalBox::_HS_KeyDown(SDLKey key, bool shift)
     this->OnKeyDown(key, shift);
 }
 
+// Replaces the deleting destructor in the custom vtable. Frees the buttons,
+// restores the game vtable, then lets the game destroy the box itself.
+void TemporalBox::_HS_DeletingDestructor()
+{
+    destroy_object(slowDownButton);
+    destroy_object(speedUpButton);
+
+    slowDownButton = nullptr;
+    speedUpButton = nullptr;
+
+    *(void***)this = g_gameCooldownSystemBoxVTable;
+
+    CooldownSystemBox* gameBox = this;
+    destroy_object(gameBox);
+}
+
 void SetupVTable(TemporalBox* box)
 {
     void** vtable = *(void***)box;
+
+    g_gameCooldownSystemBoxVTable = vtable;
 
     MEMPROT_SAVE_PROT(dwOldProtect);
     MEMPROT_PAGESIZE();
@@ -103,6 +124,10 @@ void SetupVTable(TemporalBox* box)
         auto fptr = &TemporalBox::_HS_GetCooldownFraction;
         g_temporalBoxVTable[20] = reinterpret_cast<void *&>(fptr);
     }
+    {
+        auto fptr = &TemporalBox::_HS_DeletingDestructor;
+        g_temporalBoxVTable[2] = reinterpret_cast<void *&>(fptr);
+    }
 
     *((void**)box)= &g_temporalBoxVTable;
 }
@@ -114,8 +139,10 @@ TemporalBox::TemporalBox(Point pos, ShipSystem *sys, ShipManager *ship)
     SetupVTable(this);
     shipManager = ship;
 
+    // freed by destroy_object
     slowDownButton = new Button();
     slowDownButton->OnInit("systemUI/button_temporal_slow", Point(9, 35));
+    // freed by destroy_object
     speedUpButton = new Button();
     speedUpButton->OnInit("systemUI/button_temporal_speed", Point(9, 9));
 
@@ -126,8 +153,6 @@ TemporalBox::TemporalBox(Point pos, ShipSystem *sys, ShipManager *ship)
 
 TemporalBox::~TemporalBox()
 {
-    delete slowDownButton;
-    delete speedUpButton;
 }
 
 #pragma GCC pop_options

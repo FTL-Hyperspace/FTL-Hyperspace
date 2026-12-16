@@ -412,10 +412,12 @@ HOOK_METHOD(ProjectileFactory, SetCooldownModifier, (float mod) -> void)
     if (lua_isnumber(context->GetLua(), -1))
     {
         mod = std::max(0.f, static_cast<float>(lua_tonumber(context->GetLua(), -1)));
+        /* 
         if (!inArtilleryLoop)
         {
             mod = std::min(mod, 1.f);
         }
+        */
     }
     lua_pop(context->GetLua(), 3);
 

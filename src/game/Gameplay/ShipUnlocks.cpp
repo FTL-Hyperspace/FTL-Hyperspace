@@ -7,6 +7,7 @@
 #include "Seeds.h"
 #include <boost/lexical_cast.hpp>
 #include <boost/algorithm/string.hpp>
+#include "helpers/DestroyObject.h"
 
 CustomShipUnlocks* CustomShipUnlocks::instance = new CustomShipUnlocks();
 
@@ -447,6 +448,7 @@ void CustomShipUnlocks::CreateUnlockAchievements()
 {
     for (auto i : customShipUnlocks)
     {
+        // freed by destroy_object
         CAchievement* ach = new CAchievement();
         std::string name = i.first;
 
@@ -490,7 +492,7 @@ void CustomShipUnlocks::CreateUnlockAchievements()
 
 void CustomShipUnlocks::OnLanguageChange()
 {
-    for (auto i : customShipUnlockAchievements) delete i.second;
+    for (auto i : customShipUnlockAchievements) destroy_object(i.second);
     customShipUnlockAchievements.clear();
     CreateUnlockAchievements();
 
@@ -1048,6 +1050,7 @@ CAchievement* CustomShipUnlocks::SetupQuestAchievement(std::string name)
     if (smallOutline == nullptr) smallOutline = CSurface::GL_CreateRectOutlinePrimitive(0, 0, 32, 32, GL_Color(1.f, 1.f, 1.f, 1.f), 2.f);
     if (smallOverlay == nullptr) smallOverlay = CSurface::GL_CreateRectPrimitive(0, 0, 32, 32, GL_Color(0.f, 0.f, 0.f, 0.75f));
 
+    // allocated once per game lifecycle
     CAchievement *ach = new CAchievement();
     ach->gap_ex_custom = 2;
     ach->name_id = name + "_QUEST";
@@ -1133,6 +1136,7 @@ CAchievement* CustomShipUnlocks::SetupVictoryAchievement(std::string name)
     if (smallOutline == nullptr) smallOutline = CSurface::GL_CreateRectOutlinePrimitive(0, 0, 32, 32, GL_Color(1.f, 1.f, 1.f, 1.f), 2.f);
     if (smallOverlay == nullptr) smallOverlay = CSurface::GL_CreateRectPrimitive(0, 0, 32, 32, GL_Color(0.f, 0.f, 0.f, 0.75f));
 
+    // allocated once per game lifecycle
     CAchievement *ach = new CAchievement();
     ach->gap_ex_custom = 4;
     ach->name_id = name + "_VICTORY";
@@ -1358,6 +1362,7 @@ CAchievement* CustomVictoryAchievement::SetupVictoryAchievement(std::string ship
     if (CustomShipUnlocks::instance->smallOutline == nullptr) CustomShipUnlocks::instance->smallOutline = CSurface::GL_CreateRectOutlinePrimitive(0, 0, 32, 32, GL_Color(1.f, 1.f, 1.f, 1.f), 2.f);
     if (CustomShipUnlocks::instance->smallOverlay == nullptr) CustomShipUnlocks::instance->smallOverlay = CSurface::GL_CreateRectPrimitive(0, 0, 32, 32, GL_Color(0.f, 0.f, 0.f, 0.75f));
 
+    // allocated once per game lifecycle
     CAchievement *ach = new CAchievement();
     ach->gap_ex_custom = 6;
     ach->name_id = shipName + "_VICTORY " + victoryName;

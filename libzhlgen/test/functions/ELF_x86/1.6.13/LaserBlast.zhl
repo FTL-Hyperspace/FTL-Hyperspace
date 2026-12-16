@@ -11,5 +11,9 @@ void** VTable_Targetable_LaserBlast;
 
 struct LaserBlast
 {{
+	LaserBlast()
+	{
+	}
+
 	LaserBlast(Pointf _position, int _ownerId, int _targetId, Pointf _target);
 }};

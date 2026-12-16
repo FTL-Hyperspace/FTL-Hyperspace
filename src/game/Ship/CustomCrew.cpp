@@ -11,6 +11,7 @@
 #include "CustomLockdowns.h"
 #include "CustomSystems.h"
 #include "Tasks.h"
+#include "helpers/DestroyObject.h"
 
 #include <boost/lexical_cast.hpp>
 #include <boost/algorithm/string.hpp>
@@ -1781,11 +1782,13 @@ CrewMember* CustomCrewManager::CreateCrewMember(CrewBlueprint* bp, int shipId, b
         return 0;
 
     Pointf unk = Pointf(0.f, 0.f);
+    // freed by owner
     CrewAnimation* animation = new CrewAnimation(shipId, race, unk, intruder);
 
     CrewDefinition* def = GetDefinition(race);
 
     CrewMember *crew;
+    // freed by owner
     crew = new CrewMember(*bp, shipId, intruder, animation);
 
 
@@ -2022,6 +2025,8 @@ void CrewMember_Extend::Initialize(CrewBlueprint& bp, int shipId, bool enemy, Cr
 
             bool replaceLayers = false;
 
+            CrewAnimation* replacedAnimation = orig->crewAnim;
+
             if (animation)
             {
                 layerColors = animation->layerColors;
@@ -2051,6 +2056,7 @@ void CrewMember_Extend::Initialize(CrewBlueprint& bp, int shipId, bool enemy, Cr
             if (def->animBase == "rock")
             {
                 blockAddSoundQueue = true;
+                // freed by owner
                 orig->crewAnim = new RockAnimation(animSheet, shipId, lastPosition, enemy);
                 aex = CMA_EX(orig->crewAnim);
                 aex->crewAnimationType = "rock";
@@ -2058,6 +2064,7 @@ void CrewMember_Extend::Initialize(CrewBlueprint& bp, int shipId, bool enemy, Cr
             }
             else if (def->animBase == "mantis")
             {
+                // freed by owner
                 orig->crewAnim = new MantisAnimation;
                 orig->crewAnim->constructor(shipId, animSheet, lastPosition, enemy);
                 aex = CMA_EX(orig->crewAnim);
@@ -2066,12 +2073,14 @@ void CrewMember_Extend::Initialize(CrewBlueprint& bp, int shipId, bool enemy, Cr
             }
             else if (def->animBase == "repair")
             {
+                // freed by owner
                 orig->crewAnim = new RepairAnimation(shipId, animSheet, lastPosition, enemy);
                 aex = CMA_EX(orig->crewAnim);
                 aex->crewAnimationType = "repair";
             }
             else
             {
+                // freed by owner
                 orig->crewAnim = new CrewAnimation(shipId, animSheet, lastPosition, enemy);
                 aex = CMA_EX(orig->crewAnim);
             }
@@ -2202,7 +2211,7 @@ void CrewMember_Extend::Initialize(CrewBlueprint& bp, int shipId, bool enemy, Cr
                 }
             }
 
-            delete animation;
+            destroy_object(replacedAnimation);
             animation = orig->crewAnim;
         }
 
@@ -2736,7 +2745,7 @@ HOOK_METHOD_PRIORITY(CrewMember, OnLoop, 1000, () -> void)
         }
         else if (ex->passiveHealTimer && delay == 0)
         {
-            delete ex->passiveHealTimer;
+            destroy_object(ex->passiveHealTimer);
             ex->passiveHealTimer = nullptr;
             ex->isHealing = true;
         }
@@ -3046,6 +3055,7 @@ HOOK_METHOD(CrewMember, LoadState, (int file) -> void)
     {
         if (ex->deathTimer == nullptr)
         {
+            // freed by owner
             ex->deathTimer = new TimerHelper(false);
         }
         ex->deathTimer->Start(timerGoal);
@@ -6076,7 +6086,7 @@ CrewAnimation_Extend::~CrewAnimation_Extend()
 {
     for (auto &it : boostAnim)
     {
-        delete it.second;
+        destroy_object(it.second);
     }
 }
 

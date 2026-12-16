@@ -18,6 +18,7 @@ struct GlobalPre
 	#include <queue>
 	#include "SigScan.h"
 	#include <unistd.h>
+	#include <signal.h> // siginfo_t, DebugHelper::crit_err_hdlr
 	#undef LoadImage
 
 	#ifndef M_PI

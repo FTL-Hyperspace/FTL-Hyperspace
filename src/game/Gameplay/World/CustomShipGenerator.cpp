@@ -248,6 +248,7 @@ ShipManager *CustomShipGenerator::CreateShip(const ShipBlueprint *shipBlueprint,
     RemoveAugments(bp, level);
     SetMaximumHull(bp, level, customShip);
 
+    // freed by owner
     ShipManager *ship = new ShipManager(1);
 
     std::vector<CrewDesc> crewOverride = event.crewOverride;
@@ -774,6 +775,7 @@ HOOK_STATIC_PRIORITY(ShipGenerator, CreateShip, 9999, (const std::string& name, 
 	bp.health += level;
 	if (bp.health > 20) bp.health = 20;
 
+	// freed by owner
 	ShipManager *ship = new ShipManager(1);
 
 	int crewCount = 0;

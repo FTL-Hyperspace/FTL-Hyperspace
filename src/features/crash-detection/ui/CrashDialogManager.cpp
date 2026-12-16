@@ -2,6 +2,7 @@
 #include "Global.h"
 
 #include <boost/algorithm/string.hpp>
+#include "helpers/DestroyObject.h"
 
 CrashDialogManager* CrashDialogManager::instance = nullptr;
 
@@ -11,11 +12,11 @@ CrashDialogManager::CrashDialogManager()
 
 CrashDialogManager::~CrashDialogManager()
 {
-    delete askReportDialog;
-    delete chooseDestinationDialog;
-    delete instructionsDialog;
-    delete errorDialog;
-    delete bugReportButton;
+    destroy_object(askReportDialog);
+    destroy_object(chooseDestinationDialog);
+    destroy_object(instructionsDialog);
+    destroy_object(errorDialog);
+    destroy_object(bugReportButton);
 }
 
 CrashDialogManager* CrashDialogManager::GetInstance()
@@ -35,6 +36,7 @@ void CrashDialogManager::InitButton()
     if (G_->GetResources()->ImageExists("BugReport/bug_on.png"))
     {
         useImageButton = true;
+        // allocated once per game lifecycle
         Button* imageButton = new Button();
         imageButton->OnInit("BugReport/bug", buttonPos);
         imageButton->bActive = true;
@@ -46,6 +48,7 @@ void CrashDialogManager::InitButton()
         useImageButton = false;
         bugReportLabel.data = "B";
         bugReportLabel.isLiteral = true;
+        // allocated once per game lifecycle
         TextButton* textButton = new TextButton();
         int borderSize = 8;
         Point buttonPosWithBorder = buttonPos + Point(borderSize/2, borderSize/2);

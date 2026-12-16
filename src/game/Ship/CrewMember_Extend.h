@@ -8,6 +8,7 @@
 #include "ToggleValue.h"
 #include <array>
 #include <memory>
+#include "helpers/DestroyObject.h"
 
 struct CrewDefinition;
 struct ActivatedPowerDefinition;
@@ -292,8 +293,8 @@ public:
 
     ~CrewMember_Extend()
     {
-        delete passiveHealTimer;
-        delete deathTimer;
+        destroy_object(passiveHealTimer);
+        destroy_object(deathTimer);
 
         for (ActivatedPower *power : crewPowers)
         {
