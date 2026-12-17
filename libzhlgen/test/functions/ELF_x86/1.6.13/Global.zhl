@@ -462,6 +462,36 @@ Shader *g_ShaderOldTV;
 reference int g_viewportW;
 reference int g_viewportH;
 
+// Adding '~' will prevent the scanner from saving the match position, helps to chain functions between binaries with slightly different function orders.
+"~8b4d08e8????????c3":
+noHook void DO_NOT_HOOK();
+
+// The scanner can also run in reverse with the use of '^' and will start at the very end of the scan region.
+// Can also scan in reverse from the last match position with the use of '.' and allows reversed chains that way (practical if targets sit within the lower half).
+// Again useful to chain functions between binaries with slightly different function orders.
+"^8b44240488415c":
+void ArmamentControl::SetOpen(ArmamentControl *this, bool open);
+
+// Following jumps or calls with the scanner is possible via '*' and a bracket capture. Only works for rel32 though!
+// The capture bytes theoretically don't need to be fully wildcarded but most of the time it's necessary between binaries.
+// The scanner position will then become the jumped address, this theoretically allows creating noHooks that jump through memory and form a path.
+// The jumped address becomes the start of the last match, so a following '.^' searches backwards from the target, while '.' continues after the call site.
+// Might require pairing with '~' to prevent storing the jumped position.
+"*558b410889e583e4f08b55088b0c90e8(????????)c9":
+void Room::ClearPrimarySlot(Room *this);
+
+// A '>' can be used inside a signature to mark the function begin.
+// Allowing matching with the NOP padding or parts of the previous function partially if the following bytes aren't unique (e.g. getters and thunks).
+"c36690>578d7c2408":
+void CApp::OnInputFocus(CApp *this);
+
+// Use '@' to directly target an address, the ASLR slide will automatically be added. To express an unknown function use '@0'.
+// This also works for variables, NOP's, redirects, etc. Rather than a (), '+N' sets the capture length here.
+"@10000b978":
+void CApp::OnLoop();
+"@100190f7c+4": // No () captures, rely on +N
+noop void* Global__NOP__Ship_OnInit_1;
+
 // There is also a special functionality if you want to use variable matching to grab the actual memory address of the match in the signature rather than the using the value of the data at the address as the variable.
 // This is useful for the special cases where you have to directly match where a variable is defined (but honestly references to a pointer above are probably easier for that)
 // Or specifically when you need the actual address of the instructions because you need to do some hacky fun stuff like writing CPU instructions directly in the middle of a function.
@@ -490,6 +520,50 @@ offsetVariable GL_Color *Global_COLOR_GREEN;
 "!39d07d0b(c6840d74fefeff01)":
 noop void* Global__Ship_OnInit;
 // The void* can be anything, just has to be something there for the parser to match, name also doesn't really matter except for logging purposes as it does not create any variable.
+
+// You can also redirect an existing function into another one in the scan region or one added in zhl with the 'declare' keyword.
+// This works by directly writing a JMP instruction at the beginning of the matched signature.
+// As an example, this allows de-inlining calls inside thunk functions, often destructors, but also a lot more hacky things if you are willing to experiment.
+// The target is placed after the '->' and can be one of the following modes:
+// funcMode: Supply a function Class::Name which is declared in zhl
+".554889e54156534889fb488d05??????00488903488d7b":
+redirect funcMode void* Button::constructorAbiCopy()->{Button::constructor};
+// sigMode: Supply a signature which will be used to locate the target (supports ALL signature features & moves the scanner position)
+".554889e54156534889fb488d05??????00488903488d7b":
+redirect sigMode void* Button::constructorAbiCopy()->{".!55"};
+// relMode: supply a relative offset (computes to rel8 or rel32, e.g. 5 byte JMP ``e9 db 00 00 00 here``)
+".554889e54156534889fb488d05??????00488903488d7b":
+redirect relMode void* Button::constructorAbiCopy()->{0xdb};
+
+// With 'declare' you'll be able to declare a function inside the generated header, the code can then be written anywhere.
+// These redeclared functions are different to the ones manually written in the struct foo{{}}; segment, they can even be hooked.
+// Like normal zhl declarations they will be written and automatically ordered in the struct file and be put in order of a provided vtable.
+// When using 'virtual', make sure that it has an entry in the VTable_ struct inside the stripped header.
+declare void Foo::OnLoop_cust(Foo *this);
+declare virtual void Foo::OnExit_cust(Foo *this);
+
+// It is possible to locate functions from a vtable and pick each one by order or index.
+// This will automatically declare a void** for the vtable, this was already doable with a reference but this combines both.
+// Requires a signature like any other to capture the imm32 value for the vtable address, 'offsetVariable vtable' takes a RIP relative one instead.
+// Can also combine multiple vtables with a single signature by using multiple captures, a vtable without a signature takes the next capture of the previous signature.
+// Functions can then be fetched by order or by supplying an index. A noHook allows to skip individually in order.
+"!c70424(????????)":
+vtable VTable_Foo;
+void Foo::destructor(Foo *this);			// slot 0
+noHook void Foo::DO_NOT_HOOK(Foo *this);	// slot 1
+void Foo::OnInit(Foo *this);				// slot 2
+[8]:	// [i]: jumps to the index i and handles the function at that position. After the index it will continue in order (i + 1)
+void Foo::OnLoop(Foo *this);				// slot 8
+void Foo::OnRender(Foo *this);				// slot 9
+// Outside a vtable block the signature "#" takes the next slot of the last vtable and "#[N]" slot N.
+
+// For vtables there is also the 'override' keyword, which will replace a function pointer inside the current vtable. 
+// The replacement can be any ZHL function, matched or declared. May be used if multiple functions have been bound to the same address.
+// Make sure that you also check derived functions whenever you replace something.
+"!c70424(????????)":
+vtable VTable_Bar;
+[8]:
+override void Foo::OnLoop_cust(Foo *this);	// slot 8 (Now calls Foo::OnLoop_cust)
 
 // The Lua code has been tweaked to pass the following values through as a "Calling convention", doing so
 // skips any assembly generation and will ignore any registers specified for arguments.
@@ -522,6 +596,21 @@ __amd64 // Will be considered a thiscall automatically if this is the first para
 // for signature hooking but which will not have a callable function defined in the output source or headers,
 // technically it'll still be hookable right now but don't do it.
 noHook void DO_NOT_HOOK();
+// Note on x86_64 calling style is required so
+noHook __amd64 void DO_NOT_HOOK();
+
+// If you want to declare a function only for a certain build you can freely add preprocessor code such as
+// #if, #ifdef, #ifndef, #elif, #else and #endif. Essentially like you'd do it in C/C++.
+// Allows declaring functions like the online achievement stuff for builds that offer it.
+// You must not wrap structs!
+// Conditions follow the C rules: defined(X) or defined X, numbers (also hex), comparisons, arithmetic, !, && and || work,
+// e.g. #if defined(STEAM_1_6_13_BUILD) || FTL_VERSION_NUM >= 10613. #elifdef, #elifndef and comments behind a directive work too, #define and #undef don't.
+// Inside a vtable block every branch takes slots in order, so start each branch with [N]: or wrap the whole block.
+// The offline scanner (verify_sigs.py) scans every branch, a branch only has to match on the builds its condition holds for.
+#ifdef STEAM_1_6_13_BUILD
+"5589e583e4f0e8":
+bool AchievementTracker::OnlineAchievementsInitialized(AchievementTracker *this);
+#endif
 */
 
 "5557565383ec4c8b4c24608b6c246485c9":

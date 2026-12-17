@@ -300,15 +300,9 @@ int FunctionHook_private::Install()
 	try
 	{
 #ifdef __i386__
-        if(def->forceDetourSize()) // This flag should be used with caution as it'll allow it to skip past RET when writing the detour, if used on a function that was larger it'll create garbage code.
-            _detour = new MologieDetours::Detour<void*>(def->GetAddress(), _internalHook, MOLOGIE_DETOURS_DETOUR_SIZE);
-        else
-            _detour = new MologieDetours::Detour<void*>(def->GetAddress(), _internalHook);
+        _detour = new MologieDetours::Detour<void*>(def->GetAddress(), _internalHook);
 #else
-        if(def->forceDetourSize()) // This flag should be used with caution as it'll allow it to skip past RET when writing the detour, if used on a function that was larger it'll create garbage code.
-            _detour = new MologieDetours::Detour<void*>(def->GetAddress(), _hook, MOLOGIE_DETOURS_DETOUR_SIZE);
-        else
-            _detour = new MologieDetours::Detour<void*>(def->GetAddress(), _hook);
+        _detour = new MologieDetours::Detour<void*>(def->GetAddress(), _hook);
 #endif // __amd64__
 	}
 	catch(MologieDetours::DetourException &e)

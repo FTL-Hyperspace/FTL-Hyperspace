@@ -114,14 +114,52 @@ void FunctionDefinition::SetName(const char *name, const char *type)
 	ConvertToUniqueName(_name, sizeof(_name), name, type);
 }
 
+#ifdef ZHL_OFFLINE_SCAN
+static const char *s_offlineCond = NULL;
+
+OfflineCondition::OfflineCondition(const char *cond)
+{
+	s_offlineCond = cond;
+}
+
+// Conditional definitions are logged between "If" and "Endif" and don't stop the scan
+static int RunConditional(Definition *def, int (Definition::*step)())
+{
+	if(!def->_cond) return (def->*step)();
+	Log("If %s\n", def->_cond);
+	int ok = (def->*step)();
+	if(!ok) Log("Not found: %s\n", Definition::GetLastError());
+	Log("Endif\n");
+	return ok ? 1 : -1;
+}
+#endif
+
 int Definition::Init()
 {
 	SigScan::Init();
 
+#ifdef ZHL_OFFLINE_SCAN
+	std::vector<bool> loaded;
+	for(auto it = Defs().begin() ; it != Defs().end() ; ++it)
+	{
+		int ok = RunConditional(*it, &Definition::Load);
+		if(!ok) return 0;
+		loaded.push_back(ok > 0);
+	}
+	for(size_t i = 0 ; i < Defs().size() ; ++i)
+	{
+		if(loaded[i] && !RunConditional(Defs()[i], &Definition::Apply)) return 0;
+	}
+#else
 	for(auto it = Defs().begin() ; it != Defs().end() ; ++it)
 	{
 		if(!(*it)->Load()) return 0;
 	}
+	for(auto it = Defs().begin() ; it != Defs().end() ; ++it)
+	{
+		if(!(*it)->Apply()) return 0;
+	}
+#endif
 	return 1;
 }
 
@@ -136,6 +174,9 @@ Definition *Definition::Find(const char *name)
 
 void Definition::Add(const char *name, Definition *def)
 {
+#ifdef ZHL_OFFLINE_SCAN
+	def->_cond = s_offlineCond;
+#endif
 	Defs().push_back(def);
 	AddAlias(name, def);
 }
@@ -234,6 +275,150 @@ int NoOpDefinition::Load()
 }
 
 //================================================================================
+// RedirectDefinition
+
+int RedirectDefinition::Load()
+{
+	SigScan sig(_sig);
+	if(!sig.Scan())
+	{
+		snprintf(g_defLastError, 1024, "Failed to find address for redirect %s", _name);
+		return 0;
+	}
+	_address = sig.GetAddress<uintptr_t>();
+
+	if(_mode == SIG_MODE)
+	{
+		SigScan targetSig(_target);
+		if(!targetSig.Scan())
+		{
+			snprintf(g_defLastError, 1024, "Failed to find target %s for redirect %s", _target, _name);
+			return 0;
+		}
+		_targetAddress = targetSig.GetAddress<uintptr_t>();
+	}
+	else if(_mode == REL_MODE)
+	{
+		// rel32 of a 5 byte JMP
+		_targetAddress = _address + 5 + (intptr_t)strtoll(_target, NULL, 0);
+	}
+
+	return 1;
+}
+
+int RedirectDefinition::Apply()
+{
+	if(_mode == FUNC_MODE)
+	{
+		FunctionDefinition *def = dynamic_cast<FunctionDefinition*>(Find(_target));
+#ifdef ZHL_OFFLINE_SCAN
+		// Declared targets have no address offline
+		if(def && def->IsDeclared())
+		{
+			Log("Redirect %s -> %s (declared)\n", _name, _target);
+			return 1;
+		}
+#endif
+		if(!def || !def->GetAddress())
+		{
+			snprintf(g_defLastError, 1024, "Failed to find target function %s for redirect %s", _target, _name);
+			return 0;
+		}
+		_targetAddress = (uintptr_t)def->GetAddress();
+	}
+
+	intptr_t rel8 = (intptr_t)(_targetAddress - (_address + 2));
+	intptr_t rel32 = (intptr_t)(_targetAddress - (_address + 5));
+	uint8_t *code = (uint8_t*)_address;
+	size_t size;
+	if(rel8 >= INT8_MIN && rel8 <= INT8_MAX)
+		size = 2;
+	else if(rel32 >= INT32_MIN && rel32 <= INT32_MAX)
+		size = 5;
+	else
+	{
+		snprintf(g_defLastError, 1024, "Target of redirect %s is out of rel32 range", _name);
+		return 0;
+	}
+
+	MEMPROT_SAVE_PROT(dwOldProtect);
+	MEMPROT_PAGESIZE();
+	MEMPROT_UNPROTECT(code, size, dwOldProtect);
+	if(size == 2)
+	{
+		code[0] = 0xEB;
+		code[1] = (uint8_t)rel8;
+	}
+	else
+	{
+		code[0] = 0xE9;
+		*reinterpret_cast<int32_t*>(code + 1) = (int32_t)rel32;
+	}
+	MEMPROT_REPROTECT(code, size, dwOldProtect);
+
+	Log("Redirected %s: " PTR_PRINT_F " -> " PTR_PRINT_F "\n", _name, _address, _targetAddress);
+
+	return 1;
+}
+
+//================================================================================
+// OverrideDefinition
+
+OverrideDefinition::OverrideDefinition(const char *name, const std::type_info &type, const char *sig) :
+	_sig(sig),
+	_slot(NULL),
+	_index(-1)
+{
+	ConvertToUniqueName(_name, sizeof(_name), name, type.name());
+	snprintf(_plainName, sizeof(_plainName), "%s", name);
+	// Own key, so it doesn't shadow the function
+	snprintf(_key, sizeof(_key), "override %s", _name);
+	Add(_key, this);
+}
+
+int OverrideDefinition::Load()
+{
+	SigScan sig(_sig);
+	if(!sig.Scan() || !sig.GetSlot())
+	{
+		snprintf(g_defLastError, 1024, "Failed to find the vtable slot to override with %s", _plainName);
+		return 0;
+	}
+	_slot = (void**)sig.GetSlot();
+	_index = sig.GetDistance();
+	return 1;
+}
+
+int OverrideDefinition::Apply()
+{
+	FunctionDefinition *def = dynamic_cast<FunctionDefinition*>(Find(_name));
+	if(!def)
+	{
+		snprintf(g_defLastError, 1024, "Failed to override vtable slot %d: no function %s matches the type it declares", _index, _plainName);
+		return 0;
+	}
+
+#ifdef ZHL_OFFLINE_SCAN
+	Log("Override slot %d: %s (was %08x)\n", _index, _plainName, *(uint32_t*)_slot);
+#else
+	void *address = def->GetAddress();
+	if(!address)
+	{
+		snprintf(g_defLastError, 1024, "Failed to override vtable slot %d: %s has no address", _index, _plainName);
+		return 0;
+	}
+	void *old = *_slot;
+	MEMPROT_SAVE_PROT(dwOldProtect);
+	MEMPROT_PAGESIZE();
+	MEMPROT_UNPROTECT(_slot, sizeof(void*), dwOldProtect);
+	*_slot = address;
+	MEMPROT_REPROTECT(_slot, sizeof(void*), dwOldProtect);
+	Log("Override slot %d: %s " PTR_PRINT_F " -> " PTR_PRINT_F "\n", _index, _plainName, (uintptr_t)old, (uintptr_t)address);
+#endif
+	return 1;
+}
+
+//================================================================================
 // FunctionDefinition
 
 FunctionDefinition::FunctionDefinition(const char *name, const std::type_info &type, const char* sig, const short *argdata, int nArgs, unsigned int flags, void **outfunc)
@@ -259,6 +444,14 @@ FunctionDefinition::FunctionDefinition(const char *name, const std::type_info &t
 
 int FunctionDefinition::Load()
 {
+	if(IsDeclared())
+	{
+		// Declared: no scan
+		_address = *_outFunc;
+		Log("Declared %s: " PTR_PRINT_F "\n", _plainName, (uintptr_t)_address);
+		return 1;
+	}
+
 	SigScan sig = SigScan(_sig);
 
 	if(!sig.Scan())

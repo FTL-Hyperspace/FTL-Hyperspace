@@ -64,6 +64,11 @@ GENERATED_SOURCES = {
 
 HEADER_RULE = '#' * 70
 
+# Defines of the game builds for the .zhl #if conditions
+OS_DEFINES = {'darwin': ['__APPLE__'], 'linux': ['__linux__'], 'windows': ['_WIN32']}
+ARCH_DEFINES = {'amd64': ['__x86_64__', '__amd64__'], 'x86': ['__i386__']}
+VERSION_DEFINES = {'1.6.13': ['STEAM_1_6_13_BUILD']}
+
 
 @dataclass
 class Outcome:
@@ -95,6 +100,12 @@ class GameBinary:
     @property
     def tokens(self):
         return {self.os_name, self.version, self.store, self.arch}
+
+    @property
+    def defines(self):
+        major, minor, patch = (int(part) for part in self.version.split('.'))
+        names = OS_DEFINES.get(self.os_name, []) + ARCH_DEFINES.get(self.arch, []) + VERSION_DEFINES.get(self.version, [])
+        return [f'FTL_VERSION_NUM={major * 10000 + minor * 100 + patch}'] + [f'{name}=1' for name in names]
 
     @property
     def module_target(self):
@@ -180,7 +191,7 @@ def scan(binary, log_path, module_target=None, output_name='zhlscan.txt'):
 
 def compare(binary, log_path, output_name='compare.txt'):
     """Check the log against the binary's symbols; returns True if nothing is mis-bound."""
-    result = run_and_record([sys.executable, str(COMPARE_SCRIPT), str(log_path), str(binary.path)],
+    result = run_and_record([sys.executable, str(COMPARE_SCRIPT), str(log_path), str(binary.path), *binary.defines],
                             binary.results_dir / output_name)
     return result.returncode == 0
 

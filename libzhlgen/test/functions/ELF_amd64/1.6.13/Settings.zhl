@@ -15,7 +15,7 @@ static cleanup __amd64 void Settings::SetHotkey(const std::string &val, SDLKey k
 ".415741564155415455534881ecc8":  // unique sig
 static cleanup __amd64 void Settings::SaveSettings();
 ".0fb605????????c30f1f8400000000000fb635":  // unique sig
-forceDetour static __amd64 char Settings::GetCommandConsole();
+static __amd64 char Settings::GetCommandConsole();
 "!.0fb635????????bf????????31c083":  // unique sig
 static cleanup __amd64 void Settings::ToggleVSync(); // 005c8300
 ".31c0833d????????01":  // unique sig

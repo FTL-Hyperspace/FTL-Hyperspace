@@ -19,7 +19,7 @@ cleanup __amd64 void Projectile::SetDamage(Projectile *this, Damage damage); // 
 ".8b4738c36666662e0f1f84000000000048":  // unique sig
 cleanup __amd64 int Projectile::GetOwnerId(Projectile *this); // 00430500 DWARF original prototype
 ".b8ffffffffc3662e0f1f840000000000f3c3662e0f1f8400000000000f1f40004889b7":  // unique sig
-forceDetour cleanup __amd64 int Projectile::ForceRenderLayer(Projectile *this);
+cleanup __amd64 int Projectile::ForceRenderLayer(Projectile *this);
 ".f3c3662e0f1f8400000000000f1f40004889b7":  // unique sig
 cleanup __amd64 void Projectile::SetSpin(Projectile *this, float spin); // 00430530 DWARF original prototype
 ".f3c3662e0f1f8400000000000f1f4000f3c3662e0f1f8400000000000f1f4000b8ff":  // unique sig

@@ -19,7 +19,7 @@ __thiscall char* ResourceControl::LoadFile(ResourceControl *this, const std::str
 ".5589e557565389ce31db83e4f083":  // unique sig
 __thiscall char* ResourceControl::LoadFromResourceFile(ResourceControl *this, const std::string &fileName, std::size_t &fileSize, const std::string *unused_resourceFile);
 ".f3c38db426000000008dbc2700000000578d7c240883e4f0ff77fc5589e557568d":  // unique sig
-forceDetour __thiscall void ResourceControl::OnLanguageChange(ResourceControl *this);
+__thiscall void ResourceControl::OnLanguageChange(ResourceControl *this);
 ".578d7c240883e4f0ff77fc5589e557568d45d4":  // unique sig
 __thiscall void ResourceControl::destructor(ResourceControl *this); // 0059f510 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389ce83ec3c8b07890424e8":  // unique sig

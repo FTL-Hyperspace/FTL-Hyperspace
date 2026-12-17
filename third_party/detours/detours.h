@@ -51,13 +51,8 @@
 #  include <sys/mman.h>
 #  include <unistd.h>
 #  define MOLOGIE_DETOURS_MEMORY_POSIX_PAGEPROTECT(ADDRESS, SIZE, NEWPROT) \
-	( \
-		mprotect((void*)((((uintptr_t)(ADDRESS) + pageSize_ - 1) & ~(pageSize_ - 1)) - pageSize_), pageSize_, NEWPROT) == 0 \
-	&&	( \
-			((((uintptr_t)(ADDRESS) + pageSize_ - 1) & ~(pageSize_ - 1)) - pageSize_) == ((((uintptr_t)(ADDRESS) + (SIZE) + pageSize_ - 1) & ~(pageSize_ - 1)) - pageSize_) \
-		||	mprotect((void*)((((uintptr_t)(ADDRESS) + (SIZE) + pageSize_ - 1) & ~(pageSize_ - 1)) - pageSize_), pageSize_, NEWPROT) == 0 \
-		) \
-	)
+	(mprotect((void*)((uintptr_t)(ADDRESS) & ~((uintptr_t)pageSize_ - 1)), \
+		(uintptr_t)(ADDRESS) + (SIZE) - ((uintptr_t)(ADDRESS) & ~((uintptr_t)pageSize_ - 1)), NEWPROT) == 0)
 #  define MOLOGIE_DETOURS_MEMORY_UNPROTECT(ADDRESS, SIZE, OLDPROT) MOLOGIE_DETOURS_MEMORY_POSIX_PAGEPROTECT((ADDRESS), (SIZE), PROT_READ | PROT_WRITE | PROT_EXEC)
 #  define MOLOGIE_DETOURS_MEMORY_REPROTECT(ADDRESS, SIZE, OLDPROT) MOLOGIE_DETOURS_MEMORY_POSIX_PAGEPROTECT((ADDRESS), (SIZE), PROT_READ | PROT_WRITE | PROT_EXEC)
 #  define MOLOGIE_DETOURS_MEMORY_WINDOWS_INIT(NAME)
@@ -70,8 +65,10 @@
 
 #ifdef __i386__
 #define MOLOGIE_DETOURS_DETOUR_SIZE (1 + sizeof(void*))
+#define MOLOGIE_DETOURS_JMP_SIZE 5
 #elif defined(__amd64__)
 #define MOLOGIE_DETOURS_DETOUR_SIZE 5
+#define MOLOGIE_DETOURS_JMP_SIZE 16
 #endif // __arch__
 
 /**
@@ -101,6 +98,23 @@ namespace MologieDetours
 	typedef uint32_t* address_pointer_type;
 #elif defined(MOLOGIE_DETOURS_HDE_64)
 	typedef uint64_t* address_pointer_type;
+#endif
+
+#ifdef __amd64__
+	// 48 ff 25 01 00 00 00: jmp [rip+1], 90: nop, then the 8 byte target
+	const uint64_t AbsoluteJmp = 0x900000000125FF48;
+
+	inline void WriteAbsoluteJmp(uint8_t* at, const void* target)
+	{
+		*reinterpret_cast<uint64_t*>(at) = AbsoluteJmp;
+		*reinterpret_cast<uint64_t*>(at + 8) = reinterpret_cast<uint64_t>(target);
+	}
+
+	// Checks if another detour has been written at that address yet
+	inline bool IsAbsoluteJmp(const void* at)
+	{
+		return *reinterpret_cast<const uint64_t*>(at) == AbsoluteJmp;
+	}
 #endif
 
 	/**
@@ -277,7 +291,11 @@ namespace MologieDetours
 			catch(DetourException &)
 			{
 				// Reverting failed, redirect trampoline to original code instead
+#ifdef __amd64__
+				WriteAbsoluteJmp(trampoline_, backupOriginalCode_);
+#else
 				*reinterpret_cast<address_pointer_type>(trampoline_ + 1) = backupOriginalCode_ - trampoline_ - MOLOGIE_DETOURS_DETOUR_SIZE;
+#endif
 			}
 
 			// Free the detour code backup used by Revert()
@@ -380,13 +398,57 @@ namespace MologieDetours
 				targetFunction = reinterpret_cast<uint8_t*>(pSource_);
 			}
 #endif
+			// Create a new trampoline which points at the detour
+			#ifdef __APPLE__
+			trampoline_ = static_cast<uint8_t*>(mmap(nullptr, MOLOGIE_DETOURS_JMP_SIZE, PROT_READ | PROT_WRITE, MAP_ANON | MAP_PRIVATE, -1, 0));
+			if (trampoline_ == MAP_FAILED)
+			{
+				throw DetourPageProtectionException("Failed to allocate memory for trampoline", nullptr);
+			}
+			#else
+			trampoline_ = new uint8_t[MOLOGIE_DETOURS_JMP_SIZE];
+			#endif
+			#ifdef __i386__
+			trampoline_[0] = 0xE9;
+			*reinterpret_cast<address_pointer_type>(trampoline_ + 1) = reinterpret_cast<address_type>(pDetour_) - reinterpret_cast<address_type>(trampoline_) - MOLOGIE_DETOURS_DETOUR_SIZE;
+			#elif defined(__amd64__)
+			WriteAbsoluteJmp(trampoline_, reinterpret_cast<const void*>(pDetour_));
+			#endif // __arch__
+
+			// Make trampoline_ executable (W^X: change from RW to RX)
+			#if defined(__APPLE__) && defined(__amd64__)
+			if(!MOLOGIE_DETOURS_MEMORY_SIMPLE_PROTECT(trampoline_, MOLOGIE_DETOURS_JMP_SIZE, PROT_READ | PROT_EXEC))
+			{
+				throw DetourPageProtectionException("Failed to make trampoline executable", trampoline_);
+			}
+			#else
+			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(trampoline_, MOLOGIE_DETOURS_JMP_SIZE, dwProt))
+			{
+				throw DetourPageProtectionException("Failed to make trampoline executable", trampoline_);
+			}
+			#endif
+
+			// A rel32 jmp to the trampoline when it is in reach, otherwise an absolute one
+			detourSize_ = MOLOGIE_DETOURS_DETOUR_SIZE;
+			#ifdef __amd64__
+			int64_t trampolineOffset = (int64_t)(reinterpret_cast<address_type>(trampoline_) - reinterpret_cast<address_type>(targetFunction) - MOLOGIE_DETOURS_DETOUR_SIZE);
+			if(trampolineOffset < INT32_MIN || trampolineOffset > INT32_MAX)
+				detourSize_ = MOLOGIE_DETOURS_JMP_SIZE;
+			#endif
+			if(instructionCount_ && instructionCount_ < detourSize_)
+			{
+				throw DetourDisassemblerException("The trampoline is out of rel32 reach and the forced detour size is too short for an absolute jmp.");
+			}
+
 			// Used for finding the instruction count
 			uint8_t* pbCurOp = targetFunction;
 
 			// Find the required instruction count
-			while(instructionCount_ < MOLOGIE_DETOURS_DETOUR_SIZE)
+			// A 16 byte aligned function owns everything up to the next 16 byte boundary, so the detour may cover its RET
+			bool aligned = (reinterpret_cast<address_type>(targetFunction) & 15) == 0;
+			while(instructionCount_ < detourSize_)
 			{
-				if(*pbCurOp == 0xC3) // Abort if a RET instruction is hit
+				if(*pbCurOp == 0xC3 && !aligned) // Abort if a RET instruction is hit
 				{
 					throw DetourDisassemblerException("The target function is too short. Strictly refusing to detour it.");
 				}
@@ -403,28 +465,30 @@ namespace MologieDetours
 			}
 
 			// Backup the original code
-			// Add 5 bytes of space to shove an extra jmp if we need to rewrite a single jmp/jcc + imm8 (note: supporting more would require many changes to generate line-by-line instead of just memcpy the code)
+			// Add space for the jmp back and an extra jmp if we need to rewrite a single jmp/jcc + imm8 (note: supporting more would require many changes to generate line-by-line instead of just memcpy the code)
+			size_t backupSize = instructionCount_ + 2 * MOLOGIE_DETOURS_JMP_SIZE;
 			#ifdef __APPLE__
-			size_t backupSize = instructionCount_ + MOLOGIE_DETOURS_DETOUR_SIZE + 5;
 			backupOriginalCode_ = static_cast<uint8_t*>(mmap(nullptr, backupSize, PROT_READ | PROT_WRITE, MAP_ANON | MAP_PRIVATE, -1, 0));
 			if (backupOriginalCode_ == MAP_FAILED) {
 				throw DetourPageProtectionException("Failed to allocate memory for original code backup", nullptr);
 			}
 			#else
-			backupOriginalCode_ = new uint8_t[instructionCount_ + MOLOGIE_DETOURS_DETOUR_SIZE + 5];
+			backupOriginalCode_ = new uint8_t[backupSize];
 			#endif
 
 			memcpy(backupOriginalCode_, targetFunction, instructionCount_);
 
 			// Fix relative jmps to point to the correct location
-			RelocateCode(targetFunction, backupOriginalCode_, instructionCount_, 5);
+			RelocateCode(targetFunction, backupOriginalCode_, instructionCount_, MOLOGIE_DETOURS_JMP_SIZE);
 
 			// Jump back to original function after executing replaced code
 			uint8_t* jmpBack = backupOriginalCode_ + instructionCount_;
+			#ifdef __amd64__
+			WriteAbsoluteJmp(jmpBack, reinterpret_cast<uint8_t*>(pSource_) + instructionCount_);
+			#else
 			jmpBack[0] = 0xE9;
-			// Must truncate to 32-bits to prevent overwriting bytes after (need to still compute if we need an absolute jmp sometimes in 64-bit cases)
-            uint32_t originalCodeJmpBackOffset = (uint32_t) (reinterpret_cast<address_type>(pSource_) + instructionCount_ - reinterpret_cast<address_type>(jmpBack) - MOLOGIE_DETOURS_DETOUR_SIZE);
-			*reinterpret_cast<uint32_t*>(jmpBack + 1) = originalCodeJmpBackOffset;
+			*reinterpret_cast<uint32_t*>(jmpBack + 1) = (uint32_t) (reinterpret_cast<address_type>(pSource_) + instructionCount_ - reinterpret_cast<address_type>(jmpBack) - MOLOGIE_DETOURS_DETOUR_SIZE);
+			#endif
 
 			// Make backupOriginalCode_ executable (W^X: change from RW to RX)
 			#ifdef __APPLE__
@@ -433,74 +497,46 @@ namespace MologieDetours
 				throw DetourPageProtectionException("Failed to make copy of original code executable", backupOriginalCode_);
 			}
 			#else
-			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(backupOriginalCode_, instructionCount_ + MOLOGIE_DETOURS_DETOUR_SIZE, dwProt))
+			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(backupOriginalCode_, backupSize, dwProt))
 			{
 				throw DetourPageProtectionException("Failed to make copy of original code executable", backupOriginalCode_);
 			}
 			#endif
 
-			// Create a new trampoline which points at the detour
-			#ifdef __i386__
-			trampoline_ = new uint8_t[MOLOGIE_DETOURS_DETOUR_SIZE];
-			trampoline_[0] = 0xE9;
-			*reinterpret_cast<address_pointer_type>(trampoline_ + 1) = reinterpret_cast<address_type>(pDetour_) - reinterpret_cast<address_type>(trampoline_) - MOLOGIE_DETOURS_DETOUR_SIZE;
-			#elif defined(__amd64__)
-			// TODO: Add code to check upper 32-bits of trampoline & detour to see if they are the same, if they are you can perform an E9 relative jmp like above. If not this absolute jump still works, just the CPU hates you.
-			#ifdef __APPLE__
-			size_t trampolineSize = 12;
-			trampoline_ = static_cast<uint8_t*>(mmap(nullptr, trampolineSize, PROT_READ | PROT_WRITE, MAP_ANON | MAP_PRIVATE, -1, 0));
-			if (trampoline_ == MAP_FAILED) {
-				throw DetourPageProtectionException("Failed to allocate memory for trampoline", nullptr);
-			}
-			#else
-			trampoline_ = new uint8_t[12];
-			#endif
-			//printf("TRAMPOLINE AT: 0x%016llx, DETOUR: 0x%016llx, Target Func: 0x%016llx, Orig Backup: 0x%016llx\n", reinterpret_cast<address_type>(trampoline_), reinterpret_cast<address_type>(pDetour_), reinterpret_cast<address_type>(targetFunction), reinterpret_cast<address_type>(backupOriginalCode_));
-			trampoline_[0] = 0x48; trampoline_[1] = 0xB8; // mov imm64 into RAX
-			*reinterpret_cast<address_pointer_type>(trampoline_ + 2) = reinterpret_cast<address_type>(pDetour_);
-			trampoline_[10] = 0xFF; trampoline_[11] = 0xE0; // jmp RAX
-			#endif // __arch__
-
-			// Make trampoline_ executable (W^X: change from RW to RX)
-			#if defined(__APPLE__) && defined(__amd64__)
-			if(!MOLOGIE_DETOURS_MEMORY_SIMPLE_PROTECT(trampoline_, trampolineSize, PROT_READ | PROT_EXEC))
-			{
-				throw DetourPageProtectionException("Failed to make trampoline executable", trampoline_);
-			}
-			#else
-			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(trampoline_, MOLOGIE_DETOURS_DETOUR_SIZE, dwProt))
-			{
-				throw DetourPageProtectionException("Failed to make trampoline executable", trampoline_);
-			}
-			#endif
-
 			// Unprotect original function
-			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(targetFunction, MOLOGIE_DETOURS_DETOUR_SIZE, dwProt))
+			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(targetFunction, detourSize_, dwProt))
 			{
 				throw DetourPageProtectionException("Failed to change page protection of original function", reinterpret_cast<void*>(targetFunction));
 			}
 
-			// TODO: In the future properly compute needed detour size based on if we'll need a E9 relative jump (5 bytes, 32-bit relative) or if we'll need a FF absolute 64-bit jump (12 bytes)
-			// To do so we'll need to pay attention to the upper 32-bits of the source & target address to see if the upper 32-bits is the same, if it's not we need a absolute jump, if it is we can compute a IP relative jump just like 32-bit.
 			// Redirect original function to trampoline
+			#ifdef __amd64__
+			if(detourSize_ == MOLOGIE_DETOURS_JMP_SIZE)
+			{
+				WriteAbsoluteJmp(targetFunction, trampoline_);
+			}
+			else
+			{
+				targetFunction[0] = 0xE9;
+				*reinterpret_cast<int32_t*>(targetFunction + 1) = (int32_t)trampolineOffset;
+			}
+			#else
 			targetFunction[0] = 0xE9;
-			// We must truncate to 32-bits for the relative jump to not overwrite bytes after it, 32-bit this doesn't harm anything.
-			// 64-bit this will fail to jump to addresses too far away, need to compute if we need to use a absolute jmp instead (but this means a larger detour)
-			uint32_t trampolineTargetOffset = (uint32_t) (reinterpret_cast<address_type>(trampoline_) - reinterpret_cast<address_type>(targetFunction) - MOLOGIE_DETOURS_DETOUR_SIZE);
-			*reinterpret_cast<uint32_t*>(targetFunction + 1) = trampolineTargetOffset;
+			*reinterpret_cast<uint32_t*>(targetFunction + 1) = (uint32_t) (reinterpret_cast<address_type>(trampoline_) - reinterpret_cast<address_type>(targetFunction) - MOLOGIE_DETOURS_DETOUR_SIZE);
+			#endif
 			// Create backup of detour
-			backupDetour_ = new uint8_t[MOLOGIE_DETOURS_DETOUR_SIZE];
-			memcpy(backupDetour_, targetFunction, MOLOGIE_DETOURS_DETOUR_SIZE);
+			backupDetour_ = new uint8_t[detourSize_];
+			memcpy(backupDetour_, targetFunction, detourSize_);
 
 			// Reprotect original function
-			if(!MOLOGIE_DETOURS_MEMORY_REPROTECT(targetFunction, MOLOGIE_DETOURS_DETOUR_SIZE, dwProt))
+			if(!MOLOGIE_DETOURS_MEMORY_REPROTECT(targetFunction, detourSize_, dwProt))
 			{
 				throw DetourPageProtectionException("Failed to change page protection of original function", reinterpret_cast<void*>(targetFunction));
 			}
 
 			// Flush instruction cache on Windows
 #ifdef WIN32
-			FlushInstructionCache(GetCurrentProcess(), (const void*) pSource_, MOLOGIE_DETOURS_DETOUR_SIZE);
+			FlushInstructionCache(GetCurrentProcess(), (const void*) pSource_, detourSize_);
 #endif
 		}
 
@@ -522,25 +558,25 @@ namespace MologieDetours
 			MOLOGIE_DETOURS_MEMORY_WINDOWS_INIT(dwProt);
 
 			// Make sure the modified function is left as-is
-			if(memcmp(reinterpret_cast<void*>(pSource_), backupDetour_, MOLOGIE_DETOURS_DETOUR_SIZE) != 0)
+			if(memcmp(reinterpret_cast<void*>(pSource_), backupDetour_, detourSize_) != 0)
 			{
 				throw DetourException("Function has been modified, can not revert.");
 			}
 
 			// Unprotect original function
-			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(pSource_, MOLOGIE_DETOURS_DETOUR_SIZE, dwProt))
+			if(!MOLOGIE_DETOURS_MEMORY_UNPROTECT(pSource_, detourSize_, dwProt))
 			{
 				throw DetourPageProtectionException("Failed to change page protection of original function", reinterpret_cast<void*>(pSource_));
 			}
 
 			// Restore original code
-			memcpy(reinterpret_cast<void*>(pSource_), backupOriginalCode_, MOLOGIE_DETOURS_DETOUR_SIZE);
+			memcpy(reinterpret_cast<void*>(pSource_), backupOriginalCode_, detourSize_);
 
 			// Fix relative jmps to point to the correct location
 			RelocateCode(backupOriginalCode_, reinterpret_cast<uint8_t*>(pSource_), instructionCount_, 0, true);
 
 			// Reprotect original function
-			if(!MOLOGIE_DETOURS_MEMORY_REPROTECT(pSource_, MOLOGIE_DETOURS_DETOUR_SIZE, dwProt))
+			if(!MOLOGIE_DETOURS_MEMORY_REPROTECT(pSource_, detourSize_, dwProt))
 			{
 			    throw DetourPageProtectionException("Failed to change page protection of original function", trampoline_);
 			}
@@ -575,6 +611,13 @@ namespace MologieDetours
 
 			while(pbCurOp < baseNew + size)
 			{
+#if defined(MOLOGIE_DETOURS_HDE_64)
+				if(IsAbsoluteJmp(pbCurOp))
+				{
+					pbCurOp += MOLOGIE_DETOURS_JMP_SIZE;
+					continue;
+				}
+#endif
 #if defined(MOLOGIE_DETOURS_HDE_32)
 				hde32s hs = { 0 };
 				uint8_t i = hde32_disasm(pbCurOp, &hs);
@@ -589,18 +632,11 @@ namespace MologieDetours
 				}
 
 #if defined(MOLOGIE_DETOURS_HDE_64)
-				if((hs.flags & F_MODRM) && hs.modrm == 0x0d && (hs.flags & F_DISP32)) // x86_64 RIP relative DISP32 addressing, might not even need to check the F_DISP32 flag
+				if((hs.flags & F_MODRM) && (hs.modrm & 0xC7) == 0x05 && (hs.flags & F_DISP32)) // x86_64 RIP relative DISP32 addressing
 				{
-                    // Should match various operands like MOVAPS, MOV, JMP, CALL, MOVSS, MOVQ?MOVD, MOVHPD, etc... as long as their ModRM states they are using DISP32 & RIP relative addressing then we can adjust it.
-                    // Note that this differes from the JMP & CALL RIP relative addressing that uses an IMM32 as those reflect the target address while these reflect the target memory to then read an address from.
-                    // I am blindly assuming that the memory is always at the end of the operation's bytes because as far as I can tell in the Intel manuals that's true. (unless there was also an immediate value... and I haven't found any that would have both disp & imm values)
-                    if((hs.flags & F_IMM8) || (hs.flags & F_IMM32) || (hs.flags & F_IMM64))
-                    {
-                        throw DetourRelocationException("Target function has instruction with both RIP relative DISP32 addressing & an immediate value? Cannot handle but unsure if invalid.");
-                    }
-                    // Because some operations will have prefixes and some not, and HDE doesn't tell us if a prefix was detected (we'd have to check each type of prefix) we just assume that the length of the operation - 4 (32-bits) is where the memory value should be.
-                    uint8_t offset = hs.len - 0x4;
-                    *reinterpret_cast<uint32_t*>(pbCurOp + offset) += delta;
+                    // The displacement sits right before the immediate value, if there is one
+                    uint8_t immSize = (hs.flags & F_IMM8) ? 1 : (hs.flags & F_IMM16) ? 2 : (hs.flags & F_IMM32) ? 4 : 0;
+                    RelocateRel32(pbCurOp + hs.len - 4 - immSize, delta);
 				}
 
 #endif
@@ -619,13 +655,13 @@ namespace MologieDetours
                             throw DetourRelocationException("The function contains a LOOP/JCXZ/JECXZ/JRCXZ which is not supported for patching.");
                         if(reverting)
                             throw DetourRelocationException("The relay contains a relative jmp instruction which can not be reverted.");
-                        if(spaceBelowForReloc < 5)
+                        if(spaceBelowForReloc < MOLOGIE_DETOURS_JMP_SIZE)
                             throw DetourRelocationException("The function contains a relative jmp instruction which there is insufficient space to patch.");
 
                         uint8_t offset = (hs.opcode == 0x0F) ? 2 : 1; // Note, this offset computation doesn't deal with prefixes, although I don't think any prefixes are used in any IMM8 function.
                         size_t instructionPosition = pbCurOp + i - baseNew; // This might all be easier if we didn't increment pbCurOp but just kept an offset in the loop
                         size_t remainingInstructions = size - instructionPosition;
-                        remainingInstructions += MOLOGIE_DETOURS_DETOUR_SIZE; // skip the JMP Back instruction, now we should have the distance to the end of backup + jmp back
+                        remainingInstructions += MOLOGIE_DETOURS_JMP_SIZE; // skip the JMP Back instruction, now we should have the distance to the end of backup + jmp back
                         if(remainingInstructions > 0x7F) // 127 since the offset is signed
                             throw DetourRelocationException("The function contains a relative jmp 8-bit instruction which requires too far of a jump to patch.");
 
@@ -633,9 +669,13 @@ namespace MologieDetours
                         int8_t originalJmpOffset = *reinterpret_cast<uint8_t*>(pbCurOp  + offset); // Offset could be negative (although highly unlikely)
 
                         // Write second jmp in the space after the jmp back to the original function
-                        uint8_t* relocJmp = baseNew + size + 5;
+                        uint8_t* relocJmp = baseNew + size + MOLOGIE_DETOURS_JMP_SIZE;
+#ifdef __amd64__
+                        WriteAbsoluteJmp(relocJmp, baseOld + instructionPosition + originalJmpOffset);
+#else
                         relocJmp[0] = 0xE9;
                         *reinterpret_cast<uint32_t*>(relocJmp + 1) = (uint32_t) ((baseOld - (baseNew + 10)) + originalJmpOffset);
+#endif
 
                         // Modify jmp to go to second jmp
                         *reinterpret_cast<uint8_t*>(pbCurOp  + offset) = (uint8_t) remainingInstructions;
@@ -647,22 +687,8 @@ namespace MologieDetours
                         if(hs.opcode != 0xE9 && hs.opcode != 0xE8 && hs.opcode != 0x0F)
                             throw DetourRelocationException("The target function starts with a relative jmp instruction which can not be patched (is not E9/E8/0F).");
 
-                        // TODO: Need to check delta size, if it's larger than a 32-bit jump we'd need to rewrite this code to an absolute jmp rather than this.
-                        // TODO: If delta is too big we'll have to allocate more space for that.
-					#ifdef __APPLE__
-						if((((uintptr_t)baseOld) & ((uintptr_t)baseNew) & 0xFFFFFFFF00000000) != 0) // Use an aboslute jump instead of a relative one
-						{
-							unsigned char* pbCurOp = baseNew + i;
-							pbCurOp[0] = 0xE9;  // Absolute jump (JMP)
-							*reinterpret_cast<uint32_t*>(pbCurOp + 1) = (uintptr_t)baseOld;  // Absolute jump addr
-						}
-					#else
-                        if((((uintptr_t)baseOld) & ((uintptr_t)baseNew) & 0xFFFFFFFF00000000) != 0)
-                            throw DetourRelocationException("Target relocation cannot be expressed as rel32 and is more than 32-bits away");
-					#endif
-
                         unsigned char offset = (hs.opcode == 0x0F) ? 2 : 1; // Note, this offset computation doesn't deal with prefixes.
-                        *reinterpret_cast<uint32_t*>(pbCurOp  + offset) += delta;
+                        RelocateRel32(pbCurOp + offset, delta);
 					}
 #endif
 
@@ -685,6 +711,18 @@ namespace MologieDetours
 			}
 		}
 
+#if defined(MOLOGIE_DETOURS_HDE_64)
+		void RelocateRel32(uint8_t* at, address_type delta)
+		{
+			int64_t value = (int64_t)*reinterpret_cast<int32_t*>(at) + (int64_t)delta;
+			if(value < INT32_MIN || value > INT32_MAX)
+			{
+				throw DetourRelocationException("Target relocation can not be expressed by rel32. More than 32-bits away");
+			}
+			*reinterpret_cast<int32_t*>(at) = (int32_t)value;
+		}
+#endif
+
 		/**
 		 * @fn	size_t Detour::GetInstructionSize(const void* code)
 		 *
@@ -703,6 +741,7 @@ namespace MologieDetours
 			hde32s hs = { 0 };
 			return hde32_disasm(code, &hs);
 #elif defined(MOLOGIE_DETOURS_HDE_64)
+			if(IsAbsoluteJmp(code)) return MOLOGIE_DETOURS_JMP_SIZE;
 			hde64s hs = { 0 };
 			return hde64_disasm(code, &hs);
 #endif
@@ -714,6 +753,7 @@ namespace MologieDetours
 		uint8_t* backupDetour_; // Backup of the detour code for Revert()
 		uint8_t* trampoline_; // Trampoline which points to either the detour or the backed up code
 		size_t instructionCount_; // Size of code replaced
+		size_t detourSize_; // Size of the tranpoline jump instructions in bytes
 #ifndef WIN32
 		long int pageSize_; // Size of a single memory page
 #endif

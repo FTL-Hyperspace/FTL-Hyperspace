@@ -217,8 +217,10 @@ local funcdef = lpeg.P
 	id = lN0 * lN^0;
 	id_or_operator = ("operator" * sp * ("()" + lpeg.S("+-*/<>=!&|^")^1)) + (lN0 * lN^0);
 	template = "<" * sp * lpeg.Cg(lpeg.Ct(
-		(lpeg.V("class") * ("," * sp * lpeg.V("class"))^0)^-1
+		(lpeg.V("tplarg") * ("," * sp * lpeg.V("tplarg"))^0)^-1
 	), "template") * ">" * sp;
+	-- a type, or a number as in std::array<int, 4>
+	tplarg = lpeg.V("class") + (lpeg.C(loc.digit^1) / function(n) return initdef({class = n}) end) * sp;
 	depends = "depends" * sp * "(" * sp * lpeg.Cg(lpeg.Ct(
 		(lpeg.V("class") * ("," * sp * lpeg.V("class"))^0)^-1
 	), "depends") * ")" * sp;
@@ -226,7 +228,7 @@ local funcdef = lpeg.P
 		(lpeg.V("class") * ";" * sp)^0
 	), "fields") * "}" * sp;
 	generic_code = (lpeg.P("{{") * lpeg.Cg((1 - lpeg.P("}}"))^0, "generic_code") * lpeg.P("}}"));
-	sig = "\"" * lpeg.Cg((1 - lpeg.S("\""))^1, "sig") * "\"" * sp * ":" * sp;
+	sig = (("\"" * lpeg.Cg((1 - lpeg.S("\""))^1, "sig") * "\"") + ("[" * sp * lpeg.Cg(loc.digit^1, "vtableIndex") * sp * "]")) * sp * ":" * sp;
 	args = "(" * sp * lpeg.Cg(lpeg.Ct(
 		(lpeg.V("class") * ("," * sp * lpeg.V("class"))^0)^-1
 	), "args") * ")" * sp;
@@ -235,13 +237,16 @@ local funcdef = lpeg.P
 	bp = lpeg.P{"(" * ((1 - lpeg.S"()") + lpeg.V(1))^0 * ")"};
 	class = lpeg.Ct(
 		lpeg.V("sig")^-1 *
-        (lpeg.P("forceDetour") * sp * lpeg.Cg(lpeg.Cc(true), "forceDetour"))^-1 *
+		(lpeg.P("declare") * loc.space * sp * lpeg.Cg(lpeg.Cc(true), "declare"))^-1 *
+		(lpeg.P("override") * loc.space * sp * lpeg.Cg(lpeg.Cc(true), "override"))^-1 *
 		(lpeg.P("noHook") * sp * lpeg.Cg(lpeg.Cc(true), "noHook"))^-1 *
+		(lpeg.P("redirect") * sp * lpeg.Cg(lpeg.C(lpeg.P("funcMode") + lpeg.P("sigMode") + lpeg.P("relMode")), "redirect") * sp)^-1 *
 		(lpeg.P("virtual") * sp * lpeg.Cg(lpeg.Cc(true), "virtual"))^-1 *
 		(lpeg.P("static") * sp * lpeg.Cg(lpeg.Cc(true), "static"))^-1 *
 		(lpeg.P("reference") * sp * lpeg.Cg(lpeg.Cc(true), "reference"))^-1 *
 		(lpeg.P("instruction") * sp * lpeg.Cg(lpeg.Cc(true), "instruction"))^-1 *
         (lpeg.P("offsetVariable") * sp * lpeg.Cg(lpeg.Cc(true), "isOffsetVariable"))^-1 *
+		(lpeg.P("vtable") * loc.space * sp * lpeg.Cg(lpeg.Cc(true), "vtable"))^-1 *
 		(lpeg.P("noop") * sp * lpeg.Cg(lpeg.Cc(true), "noop"))^-1 *
 		(lpeg.P("cleanup") * sp * lpeg.Cg(lpeg.Cc(true), "cleanup"))^-1 *
 		(lpeg.P("const") * sp * lpeg.Cg(lpeg.Cc(true), "const"))^-1 *
@@ -275,6 +280,7 @@ local funcdef = lpeg.P
 		lpeg.V("reg")^-1 *
 		lpeg.V("args")^-1 *
 		(lpeg.P("const") * sp * lpeg.Cg(lpeg.Cc(true), "constfunc") * sp)^-1 *
+		("->" * sp * "{" * sp * (("\"" * lpeg.Cg((1 - lpeg.P("\""))^1, "redirectTarget") * "\"") + lpeg.Cg((1 - lpeg.S("} \t\r\n"))^1, "redirectTarget")) * sp * "}" * sp)^-1 *
 		lpeg.V("default")^-1
 	) / initdef;
 }

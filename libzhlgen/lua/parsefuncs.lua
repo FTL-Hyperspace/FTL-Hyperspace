@@ -1,5 +1,6 @@
-local inputPath, funcPath, outputCPP, outputH, mode = ...
+local inputPath, funcPath, outputCPP, outputH, mode, ftlVersions = ...
 local cparser = require("cparser")
+local ppexpr = require("ppexpr")
 local lfs = require("lfs")
 
 -- Currently supported "HOST" modes
@@ -121,6 +122,11 @@ else
     error("Unsupported OS")
 end
 
+-- Correctly writes a signature as a C string, no more manual ???????/?
+local function csig(sig)
+    return ((sig or ""):gsub("\\%?", "?"):gsub("%?", "\\?"))
+end
+
 local function makeset(t)
     for k,v in ipairs(t) do
         t[v], t[k] = true, nil
@@ -142,6 +148,63 @@ local overridenChild = {}
 local globalVars = {}
 
 local globalPreCode, globalPostCode
+
+-- funcPath: one .zhl folder or "folder=versions;folder=versions", each folder behind #if FTL_VERSION_NUM
+local funcSets = {}
+for entry in funcPath:gmatch("[^;]+") do
+    local path, versions = entry:match("^(.-)=([%d,]+)$")
+    local set = {path = path or entry, versions = {}}
+    for v in (versions or ftlVersions or ""):gmatch("%d+") do set.versions[#set.versions+1] = tonumber(v) end
+    table.sort(set.versions)
+    funcSets[#funcSets+1] = set
+end
+if #funcSets > 1 then
+    table.sort(funcSets, function(a, b) return a.versions[1] < b.versions[1] end)
+    local all = {}
+    for i, set in ipairs(funcSets) do
+        local conds = {}
+        if i > 1 then conds[#conds+1] = "FTL_VERSION_NUM >= "..set.versions[1] end
+        if i < #funcSets then conds[#conds+1] = "FTL_VERSION_NUM < "..funcSets[i+1].versions[1] end
+        set.cond = table.concat(conds, " && ")
+        for _, v in ipairs(set.versions) do all[#all+1] = v end
+    end
+    ftlVersions = table.concat(all, ",")
+end
+local curVersions = {}   -- versions of the folder being loaded
+for v in (ftlVersions or ""):gmatch("%d+") do curVersions[#curVersions+1] = tonumber(v) end
+
+-- Condition for the given folders, nil when in all
+local function setsCond(sets)
+    if #funcSets < 2 then return nil end
+    local conds = {}
+    for i, set in ipairs(funcSets) do
+        if sets[i] then conds[#conds+1] = set.cond end
+    end
+    if #conds == #funcSets then return nil end
+    return #conds == 1 and conds[1] or "("..table.concat(conds, ") || (")..")"
+end
+
+local function joinCond(a, b)
+    if a and b then return "("..a..") && ("..b..")" end
+    return a or b
+end
+
+-- struct {{ }} code per folder
+local function mergeBySet(bySet)
+    if not bySet then return nil end
+    local first, same, n = nil, true, 0
+    for i = 1, #funcSets do
+        local c = bySet[i]
+        if c then n = n + 1 end
+        if i == 1 then first = c elseif c ~= first then same = false end
+    end
+    if same or #funcSets < 2 then return first end
+    local out = {}
+    for i, set in ipairs(funcSets) do
+        if bySet[i] then out[#out+1] = "\n#if "..set.cond..bySet[i].."\n#endif" end
+    end
+    return table.concat(out)
+end
 local global = cparser.ParseDefinition("namespace Global {};")
 global.dependencies = {}
 
@@ -178,6 +241,112 @@ end
 local f = io.open(inputPath, "r")
 local str = f:read("*a")
 f:close()
+
+-- Preprocessor of the IDA header: conditions decided for all ftlVersions are resolved, others stay as __pp_* fields
+local directiveLines = {}
+
+-- nil when undecided
+local function decide(directive, expr, versions)
+    local cond = ppexpr.directiveCondition(directive, expr)
+    if #versions == 0 then return ppexpr.test(cond) end
+    local result
+    for _, version in ipairs(versions) do
+        local value = ppexpr.test(cond, {values = {FTL_VERSION_NUM = version}})
+        if value == nil then return nil end
+        if result ~= nil and value ~= result then return nil end
+        result = value
+    end
+    return result
+end
+
+local function preprocess(text, versionList)
+    local versions = {}
+    for v in (versionList or ""):gmatch("%d+") do versions[#versions+1] = tonumber(v) end
+    local out, stack = {}, {}
+    local active = true
+    local lineNo = 0
+    local function passthrough(kind, line)
+        directiveLines[#directiveLines+1] = line
+        out[#out+1] = "__pp_" .. kind .. " l" .. #directiveLines .. ";"
+    end
+    local function fail(message)
+        error(string.format("%s in %s line %d", message, inputPath, lineNo))
+    end
+    for line in (text .. "\n"):gmatch("(.-)\n") do
+        lineNo = lineNo + 1
+        local directive, expr = line:match("^%s*#%s*(%a+)%s*(.-)%s*$")
+        if expr then expr = ppexpr.stripComments(expr) end
+        local cond = directive and ppexpr.directiveCondition(directive, expr)
+        local frame = stack[#stack]
+        if directive == "if" or directive == "ifdef" or directive == "ifndef" then
+            local ok, decided = pcall(decide, directive, expr, versions)
+            if not ok then fail("#" .. directive .. " " .. expr .. ": " .. decided) end
+            local new = {parent = active, extra = 0}
+            if not active then
+                new.mode = "dead"
+            elseif decided ~= nil then
+                new.mode, new.taken = "decided", decided
+                active = decided
+            else
+                new.mode = "pass"
+                passthrough("if", "#" .. directive .. " " .. expr)
+            end
+            stack[#stack+1] = new
+        elseif cond or directive == "else" or directive == "endif" then
+            if not frame then fail("#" .. directive .. " without #if") end
+            if frame.mode == "dead" then
+                if directive == "endif" then table.remove(stack) end
+            elseif directive == "endif" then
+                if frame.mode == "pass" then
+                    for _ = 0, frame.extra do passthrough("endif", "#endif") end
+                end
+                active = frame.parent
+                table.remove(stack)
+            elseif directive == "else" then
+                if frame.mode == "pass" then
+                    passthrough("else", "#else")
+                else
+                    active = not frame.taken
+                    frame.taken = true
+                end
+            elseif frame.mode == "pass" then
+                -- #elif as #else #if
+                passthrough("else", "#else")
+                passthrough("if", "#if " .. cond)
+                frame.extra = frame.extra + 1
+            elseif frame.taken then
+                active = false
+            else
+                local ok, decided = pcall(decide, "if", cond, versions)
+                if not ok then fail("#" .. directive .. " " .. expr .. ": " .. decided) end
+                if decided ~= nil then
+                    active, frame.taken = decided, decided
+                else
+                    frame.mode = "pass"
+                    active = true
+                    passthrough("if", "#if " .. cond)
+                end
+            end
+        elseif directive then
+            fail("#" .. directive .. " is not supported")
+        elseif active then
+            out[#out+1] = line
+        end
+    end
+    if #stack > 0 then fail("missing #endif") end
+    return table.concat(out, "\n")
+end
+
+local function isDirective(f)
+    return f.class:find("^__pp_") ~= nil
+end
+str = preprocess(str, ftlVersions)
+
+local function directiveOf(f)
+    local line = directiveLines[tonumber(f.name:sub(2))]
+    local directive, expr = line:match("^#%s*(%a+)%s*(.-)%s*$")
+    return directive, expr and (expr:gsub("%s*//.*$", ""))
+end
 
 cparser.UseIdaFormat(true)
 local defs = cparser.ParseDefinitions(str)
@@ -218,15 +387,31 @@ local function getsize_alignment(t)
                     size = math.ceil(size/field_alignment)*field_alignment + field_size
                     alignment = math.max(alignment, field_alignment)
                 end
-            elseif sdef.vtable then
+            elseif sdef.vtable and (not sdef.vtableCond or decide("if", sdef.vtableCond, curVersions) ~= false) then
                 size = math.ceil(size/4)*4 + 4 -- TODO: Is 4 correct on 64-bit?
                 alignment = math.max(alignment, 4)
             end
             
-            for _,f in pairs(sdef.fields) do
-                field_size, field_alignment = getsize_alignment(f)
-                size = math.ceil(size/field_alignment)*field_alignment + field_size
-                alignment = math.max(alignment, field_alignment)
+            -- undecided #if counts its first branch
+            local skip, stack = false, {}
+            for _,f in ipairs(sdef.fields) do
+                if isDirective(f) then
+                    if f.class == "__pp_if" then
+                        local directive, expr = directiveOf(f)
+                        local value = decide(directive, expr, curVersions)
+                        if value == nil then value = true end
+                        stack[#stack+1] = {skip = skip, value = value}
+                        skip = skip or not value
+                    elseif f.class == "__pp_else" then
+                        skip = stack[#stack].skip or stack[#stack].value
+                    elseif f.class == "__pp_endif" then
+                        skip = table.remove(stack).skip
+                    end
+                elseif not skip then
+                    field_size, field_alignment = getsize_alignment(f)
+                    size = math.ceil(size/field_alignment)*field_alignment + field_size
+                    alignment = math.max(alignment, field_alignment)
+                end
             end
         elseif t.class == "__int64" or t.class == "double" or t.class == 'uint64_t' or t.class == 'int64_t' then
             size = 8
@@ -351,6 +536,15 @@ end]]
 
 -- vtables
 for _,v in pairs(structs) do
+    -- conditional vptr
+    local f1, f2, f3 = v.fields[1], v.fields[2], v.fields[3]
+    if f1 and f3 and f1.class == "__pp_if" and f2.name == "_vtable" and f3.class == "__pp_endif" then
+        local directive, expr = directiveOf(f1)
+        assert(directive == "if", "conditional _vtable needs #if in "..v:cname())
+        v.vtableCond = expr
+        table.remove(v.fields, 3)
+        table.remove(v.fields, 1)
+    end
     for k,f in pairs(v.fields) do
         local cname = f:cname()
         if k == 1 and f.name == "_vtable" and f:isPointer() and structs[cname] then
@@ -439,17 +633,19 @@ for _,v in pairs(structs) do
     end
     
     for k,f in pairs(v.fields) do
-        local cname = f:cname()
-        if not f:isPointer() and structs[cname] and (f.name == "_entity" or f.name == "_base") then
-            -- inheritance
-            if v.inherits == nil then
-                v.inherits = {}
+        if not isDirective(f) then
+            local cname = f:cname()
+            if not f:isPointer() and structs[cname] and (f.name == "_entity" or f.name == "_base") then
+                -- inheritance
+                if v.inherits == nil then
+                    v.inherits = {}
+                end
+                table.insert(v.inherits, f)
+                addDependency(v, cname, false)
+                hasFuncDef[cname] = true
             end
-            table.insert(v.inherits, f)
-            addDependency(v, cname, false)
-            hasFuncDef[cname] = true
+            processField(f, v)
         end
-        processField(f, v)
     end
     
     if v.vtable then
@@ -469,19 +665,26 @@ end
 -- Load function definitions
 
 local tfiles = {}
-for d in lfs.dir(funcPath) do
-    local name = d:match("^(.-)%.zhl$")
-    local filepath = funcPath.."/"..d
-    local a = lfs.attributes(filepath)
-    if name and a and a.mode == "file" then
-        table.insert(tfiles, {
-            path = filepath,
-            name = name
-        })
+for setIndex, set in ipairs(funcSets) do
+    for d in lfs.dir(set.path) do
+        local name = d:match("^(.-)%.zhl$")
+        local filepath = set.path.."/"..d
+        local a = lfs.attributes(filepath)
+        if name and a and a.mode == "file" then
+            table.insert(tfiles, {
+                path = filepath,
+                name = name,
+                set = setIndex
+            })
+        end
     end
 end
 
-table.sort(tfiles, function(a, b) return a.path < b.path end)
+table.sort(tfiles, function(a, b)
+    if a.set ~= b.set then return a.set < b.set end
+    return a.path < b.path
+end)
+local genericBySet, globalCodeBySet = {}, {Pre = {}, Const = {}, Post = {}}
 
 local function sanitizeFunctionTemplates(str)
     -- cparser treats ``<identifier>`` after a function name as a register
@@ -505,8 +708,75 @@ local function sanitizeFunctionTemplates(str)
     return prefixed:sub(2)
 end
 
-for k,fd in pairs(tfiles) do
+-- Splits a .zhl file by preprocessor conditions
+local function splitConditions(str, filename)
+    local pieces, stack, buf, depth, lineNo, startLine, inComment = {}, {}, {}, 0, 0, 1, false
+    local function flush()
+        local conds = {}
+        for _, frame in ipairs(stack) do conds[#conds+1] = frame.cond end
+        pieces[#pieces+1] = {text = table.concat(buf), cond = #conds > 0 and table.concat(conds, " && ") or nil, line = startLine}
+        buf, startLine = {}, lineNo + 1
+    end
+    for line in str:gmatch("[^\n]*\n?") do
+        if line == "" then break end
+        lineNo = lineNo + 1
+        local directive, expr
+        if depth == 0 and not inComment then directive, expr = line:match("^%s*#%s*(%a+)%s*(.-)%s*$") end
+        local frame = stack[#stack]
+        local cond
+        if directive then
+            expr = ppexpr.stripComments(expr)
+            cond = ppexpr.directiveCondition(directive, expr)
+            if cond then
+                local ok, message = pcall(ppexpr.eval, cond)
+                if not ok then error(string.format("#%s %s: %s in %s line %d", directive, expr, message, filename, lineNo)) end
+            elseif directive ~= "else" and directive ~= "endif" then
+                error(string.format("#%s is not supported in %s line %d", directive, filename, lineNo))
+            end
+        end
+        if directive == "ifdef" or directive == "ifndef" or directive == "if" then
+            flush()
+            stack[#stack+1] = {cond = cond, taken = {cond}}
+        elseif cond or directive == "else" or directive == "endif" then
+            if not frame then error(string.format("#%s without #if in %s line %d", directive, filename, lineNo)) end
+            flush()
+            if directive == "endif" then
+                stack[#stack] = nil
+            else
+                local conds = {}
+                for _, c in ipairs(frame.taken) do conds[#conds+1] = "!"..c end
+                if cond then
+                    frame.taken[#frame.taken+1] = cond
+                    conds[#conds+1] = cond
+                end
+                frame.cond = "("..table.concat(conds, " && ")..")"
+            end
+        else
+            buf[#buf+1] = line
+            local i = 1
+            while i <= #line do
+                local two = line:sub(i, i + 1)
+                if inComment then
+                    if two == "*/" then inComment, i = false, i + 1 end
+                elseif two == "//" then
+                    break
+                elseif two == "/*" then
+                    inComment, i = true, i + 1
+                elseif two == "{{" or two == "}}" then
+                    depth, i = depth + (two == "{{" and 1 or -1), i + 1
+                end
+                i = i + 1
+            end
+        end
+    end
+    if #stack > 0 then error(string.format("missing #endif in %s", filename)) end
+    flush()
+    return pieces
+end
+
+for k,fd in ipairs(tfiles) do
     local name = fd.name
+    curVersions = funcSets[fd.set].versions
     local filename = fd.path
     local str = ""
     local f = io.open(filename, "r")
@@ -517,27 +787,64 @@ for k,fd in pairs(tfiles) do
 
     str = sanitizeFunctionTemplates(str)
     
-    local t, parsedTo = cparser.ParseFunctions(str)
-    if not t then
-        error(string.format("Failed to parse %s", filename))
-    elseif not parsedTo or parsedTo <= #str then
-        local position = parsedTo or 1
-        local prefix = str:sub(1, math.max(0, position - 1))
-        local line = 1 + select(2, prefix:gsub("\n", ""))
-        local excerpt = str:sub(position, position + 120):gsub("[\r\n]+", " ")
-        io.stderr:write(string.format(
-            "WARNING: stopped parsing %s at line %d near: %s\n",
-            filename, line, excerpt))
+    local t = {}
+    for _, piece in ipairs(splitConditions(str, filename)) do
+        local pt, parsedTo = cparser.ParseFunctions(piece.text)
+        if not pt then
+            error(string.format("Failed to parse %s", filename))
+        elseif not parsedTo or parsedTo <= #piece.text then
+            local position = parsedTo or 1
+            local prefix = piece.text:sub(1, math.max(0, position - 1))
+            local line = piece.line + select(2, prefix:gsub("\n", ""))
+            local excerpt = piece.text:sub(position, position + 120):gsub("[\r\n]+", " ")
+            io.stderr:write(string.format(
+                "WARNING: stopped parsing %s at line %d near: %s\n",
+                filename, line, excerpt))
+        end
+        for _, func in ipairs(pt) do
+            func.cond = piece.cond
+            func.set = fd.set
+            t[#t+1] = func
+        end
     end
     
     -- Preprocess functions and their arguments
+    local inVtable = false
     for _, func in ipairs(t) do
+        -- vtable slots in order, [N]: jumps to slot N
+        if func.declare and (func.sig or func.vtableIndex) then
+            error(string.format("declare %s in %s has a signature: a declared function is implemented in Hyperspace", func.name, filename))
+        end
+        if func.override and not inVtable then
+            error(string.format("override %s in %s is not after a vtable declaration", func.name, filename))
+        end
+        if func.vtableIndex then
+            if not inVtable then
+                error(string.format("[%s]: in %s is not after a vtable declaration", func.vtableIndex, filename))
+            end
+            func.sig = "#["..func.vtableIndex.."]"
+        end
+        if func.vtable then
+            func.name, func.class, func.ptr = func.class, "void", {"*", "*"}
+            -- The '#' symbol is only used internally. The Scanner needs it t know a function belongs to a vtable. (# can theoretically be written manually)
+            if func.sig and func.sig:sub(1, 1) ~= "#" then
+                local prefix = func.isOffsetVariable and "#*" or "#"
+                func.sig = prefix..func.sig:gsub("|", "|"..prefix)
+            end
+            inVtable = true
+        elseif (func.sig and func.sig ~= "#" and not func.sig:match("^#%[%d+%]$")) or func.struct then
+            inVtable = false
+        elseif inVtable and func.args and not func.redirect and not func.declare and not func.sig then
+            func.sig = "#"
+        end
+
         if func.struct then
             -- Generic code and extra dependencies for structs
             local s = structs[func:cname()]
             if s then
                 if func.generic_code then
-                    s.generic_code = (s.generic_code or "")..func.generic_code
+                    genericBySet[s] = genericBySet[s] or {}
+                    genericBySet[s][fd.set] = (genericBySet[s][fd.set] or "")..func.generic_code
                 end
 
                 if func.depends then
@@ -550,9 +857,9 @@ for k,fd in pairs(tfiles) do
             else
                 local n = func:cname()
                 if n == "GlobalPre" then
-                    globalPreCode = (globalPreCode or "")..func.generic_code:gsub("\n\t", "\n")
+                    globalCodeBySet.Pre[fd.set] = (globalCodeBySet.Pre[fd.set] or "")..func.generic_code:gsub("\n\t", "\n")
                 elseif n == "GlobalConst" then
-                    globalConstDependencies = {}
+                    globalConstDependencies = globalConstDependencies or {}
                     local dummy = {dependencies = globalConstDependencies}
                     
                     if func.depends then
@@ -562,11 +869,16 @@ for k,fd in pairs(tfiles) do
                         end
                     end
                     
-                    globalConstCode = (globalConstCode or "")..func.generic_code:gsub("\n\t", "\n")
+                    globalCodeBySet.Const[fd.set] = (globalCodeBySet.Const[fd.set] or "")..func.generic_code:gsub("\n\t", "\n")
                 elseif n == "GlobalPost" then
-                    globalPostCode = (globalPostCode or "")..func.generic_code:gsub("\n\t", "\n")
+                    globalCodeBySet.Post[fd.set] = (globalCodeBySet.Post[fd.set] or "")..func.generic_code:gsub("\n\t", "\n")
                 end
             end
+        elseif func.redirect then
+            if not func.redirectTarget then
+                error(string.format("redirect %s in %s has no ->{target}", func.name, filename))
+            end
+            functions[#functions+1] = func
         elseif func.args then
             -- Detect member functions
             if func.args[1] and func.args[1].name == "this" then
@@ -719,12 +1031,14 @@ for k,fd in pairs(tfiles) do
             
             processField(func, ps)
             
-            if not ps.funcs then ps.funcs = {} end
-            ps.funcs[#ps.funcs+1] = func
-            
-            if not functionsByFile[name] then functionsByFile[name] = {} end
-            local fbb = functionsByFile[name]
-            fbb[#fbb+1] = func
+            if not func.override then
+                if not ps.funcs then ps.funcs = {} end
+                ps.funcs[#ps.funcs+1] = func
+
+                if not functionsByFile[name] then functionsByFile[name] = {} end
+                local fbb = functionsByFile[name]
+                fbb[#fbb+1] = func
+            end
             functions[#functions+1] = func
         else
             -- Global variable, register it (todo: handle static members too)
@@ -732,6 +1046,15 @@ for k,fd in pairs(tfiles) do
         end
     end
 end
+
+curVersions = {}
+for v in (ftlVersions or ""):gmatch("%d+") do curVersions[#curVersions+1] = tonumber(v) end
+for s, bySet in pairs(genericBySet) do
+    s.generic_code = mergeBySet(bySet)
+end
+globalPreCode = mergeBySet(globalCodeBySet.Pre)
+globalConstCode = mergeBySet(globalCodeBySet.Const)
+globalPostCode = mergeBySet(globalCodeBySet.Post)
 
 ----------------------------------------------------------------------------------
 -- Write those structs
@@ -797,7 +1120,11 @@ end
 
 local function writeFields(struct, out)
     for _,f in pairs(struct.fields) do
-        out("\n%s;", f:toStringFull(struct))
+        if isDirective(f) then
+            out("\n%s", directiveLines[tonumber(f.name:sub(2))])
+        else
+            out("\n%s;", f:toStringFull(struct))
+        end
     end
 end
 
@@ -836,72 +1163,106 @@ local function compareFuncs(f1, f2)
     return n1 == n2
 end
 
+-- Signature as C string, '?' escaped against trigraphs
+local function csig(sig)
+    return ((sig or ""):gsub("\\%?", "?"):gsub("%?", "\\?"))
+end
+
+-- One vtable entry
+local function virtualText(struct, f, name, declared)
+    local t = {}
+    local function out(fmt, ...) t[#t+1] = string.format(fmt, ...) end
+    if f.name == "Free" then -- this is actually a virtual destructor
+        if declared then
+            out("\n%s virtual ~%s();", f.declare and "LIBZHL_DECLARED" or "LIBZHL_API", struct.class)
+        else
+            out("\nvirtual ~%s() {}", struct.class)
+        end
+    elseif f.args then
+        if declared then
+            out("\n%s virtual %s%s(", f.declare and "LIBZHL_DECLARED" or "LIBZHL_API", f:toString(), name)
+        else
+            out("\nvirtual %s%s(", f:toString(), name)
+        end
+        
+        local i = 0
+        for k,arg in ipairs(f.args) do
+            if not arg.hidden then
+                if i>0 then
+                    out(", ")
+                end
+                
+                -- replace pointers with references
+                if arg.ptr and #arg.ptr == 1 and arg.ptr[1] == "*" then
+                    local s = structs[arg:cname()]
+                    if (not s or (not s.vtable and not s.inherits)) and not ref_exceptions[arg.class] then
+                        arg.ptr[1] = "&"
+                    end
+                end
+                
+                local str = arg:toString()..(arg.name or "")
+                if arg.default then
+                    str = str.." = "..arg.default
+                end
+                
+                out("%s", str)
+                i = i+1
+            end
+        end
+        
+        if declared then
+            out(");")
+        else
+            out(") LIBZHL_PLACEHOLDER")
+        end
+    else
+        out("\nvirtual void v__%s();", name)
+    end
+    return table.concat(t)
+end
+
 local function writeVirtualFunctions(struct, out)
     if not struct.vtable then return end
+    if struct.vtableCond then out("\n#if %s", struct.vtableCond) end
     
     for _,f in ipairs(struct.vtable.fields) do
         local name = f.name:gsub("__.*$", "")
         
-    
-        -- Look for a function definition in the structure that shares the same name and argument types
+        local bySet, nSets = {}, 0
         for _, func in ipairs(struct.funcs or {}) do
-            if compareFuncs(func, f) then
-                f = func
-                f.virtualDeclared = true
-                break
+            local set = func.set or 1
+            if not bySet[set] and compareFuncs(func, f) then
+                bySet[set] = func
+                nSets = nSets + 1
+                func.virtualDeclared = true
             end
         end
         
-        if f.name == "Free" then -- this is actually a virtual destructor
-            if f.virtualDeclared then
-                out("\nLIBZHL_API virtual ~%s();", struct.class)
-            else
-                --out("\nvirtual ~%s() LIBZHL_PLACEHOLDER", struct.class)
-                out("\nvirtual ~%s() {}", struct.class)
-            end
-        elseif f.args then
-            if f.virtualDeclared then
-                out("\nLIBZHL_API virtual %s%s(", f:toString(), name)
-            else
-                out("\nvirtual %s%s(", f:toString(), name)
-            end
-            
-            local i = 0
-            for k,arg in ipairs(f.args) do
-                if not arg.hidden then
-                    if i>0 then
-                        out(", ")
-                    end
-                    
-                    -- replace pointers with references
-                    if arg.ptr and #arg.ptr == 1 and arg.ptr[1] == "*" then
-                        local s = structs[arg:cname()]
-                        if (not s or (not s.vtable and not s.inherits)) and not ref_exceptions[arg.class] then
-                            arg.ptr[1] = "&"
-                        end
-                    end
-                    
-                    local str = arg:toString()..(arg.name or "")
-                    if arg.default then
-                        str = str.." = "..arg.default
-                    end
-                    
-                    out("%s", str)
-                    i = i+1
+        if nSets == 0 then
+            out("%s", virtualText(struct, f, name, false))
+        else
+            local variants, order = {}, {}
+            for set = 1, math.max(#funcSets, 1) do
+                if bySet[set] then
+                    local text = virtualText(struct, bySet[set], name, true)
+                    if not variants[text] then variants[text] = {}; order[#order+1] = text end
+                    variants[text][set] = true
                 end
             end
-            --out(") = 0;")
-            
-            if f.virtualDeclared then
-                out(");")
+            if #order == 1 and nSets == math.max(#funcSets, 1) then
+                out("%s", order[1])
             else
-                out(") LIBZHL_PLACEHOLDER")
+                for i, text in ipairs(order) do
+                    out("\n#%s %s%s", i == 1 and "if" or "elif", setsCond(variants[text]), text)
+                end
+                if nSets < #funcSets then
+                    out("\n#else%s", virtualText(struct, f, name, false))
+                end
+                out("\n#endif")
             end
-        else
-            --out("\nvirtual void v__%s() = 0;", name)
-            out("\nvirtual void v__%s();", name)
         end
     end
+    if struct.vtableCond then out("\n#endif") end
 end
 
 ---------------------------------------------------------------
@@ -939,33 +1300,48 @@ end
 local function writeFunctions(struct, out)
     if struct.funcs then
         table.sort(struct.funcs, function(a, b) return a.name < b.name end)
+        local groups, order = {}, {}
         for _, func in ipairs(struct.funcs) do
+            if func.declare and func.virtual and not func.virtualDeclared then
+                error(string.format("declare virtual %s::%s has no entry in the VTable_%s of the stripped header", struct.class, func.name, struct.class))
+            end
             if func.args and not func.virtualDeclared and not func.noHook then
-                out("\n")
-                out("LIBZHL_API ")
+                local t = {func.declare and "LIBZHL_DECLARED " or "LIBZHL_API "}
                 if func.static then
-                    out("static ")
+                    t[#t+1] = "static "
                 end
                 if func.virtual then
-                    out("virtual ")
+                    t[#t+1] = "virtual "
                 end
                 
                 if func.virtual and func.name == "Free" then
-                    out("~%s();", struct.class)
+                    t[#t+1] = string.format("~%s();", struct.class)
                 else
-                    out("%s", func:toString())
+                    t[#t+1] = func:toString()
 
                     if not func.thiscall then
-                        out("__stdcall ")
+                        t[#t+1] = "__stdcall "
                     end
                     
-                    out("%s(", func.name)
-                    out(argsToString(func, true, true))
-                    out(")")
-                    if func.constfunc then out(" const") end
-                    out(";")
+                    t[#t+1] = func.name.."("..argsToString(func, true, true)..")"
+                    if func.constfunc then t[#t+1] = " const" end
+                    t[#t+1] = ";"
                 end
+                local text = table.concat(t)
+                local key = (func.cond or "").."\0"..text
+                if not groups[key] then
+                    groups[key] = {text = text, cond = func.cond, sets = {}}
+                    order[#order+1] = groups[key]
+                end
+                groups[key].sets[func.set or 1] = true
             end
+        end
+        for _, g in ipairs(order) do
+            local cond = joinCond(g.cond, setsCond(g.sets))
+            out("\n")
+            if cond then out("#if %s\n", cond) end
+            out("%s", g.text)
+            if cond then out("\n#endif") end
         end
         
         if #struct.funcs > 0 then
@@ -1027,20 +1403,18 @@ function writeStruct(struct, out, parent)
     -- Write the struct
     
     if not isGlobal then
-        if struct.vtable then
-            out("\nstruct LIBZHL_INTERFACE %s", struct:cname(parent))
-        else
-            out("\nstruct %s", struct:cname(parent))
-        end
-        
+        local head = struct:cname(parent)
         if struct.inherits then
             for i,v in ipairs(struct.inherits) do
-                if i == 1 then
-                    out(" : %s", v:cname(parent))
-                else
-                    out(", %s", v:cname(parent))
-                end
+                head = head..(i == 1 and " : " or ", ")..v:cname(parent)
             end
+        end
+        if struct.vtableCond then
+            out("\n#if %s\nstruct LIBZHL_INTERFACE %s\n#else\nstruct %s\n#endif", struct.vtableCond, head, head)
+        elseif struct.vtable then
+            out("\nstruct LIBZHL_INTERFACE %s", head)
+        else
+            out("\nstruct %s", head)
         end
         out("\n{")
         if struct.generic_code then
@@ -1110,13 +1484,72 @@ using namespace ZHL;
 
     -- C++ function implementations
     local counter = 0;
+    local curSet
     for _, func in ipairs(funcs) do
-        if func.args then
-            -- function definition
-            out([[namespace _func%d
+        if #funcSets > 1 and func.set ~= curSet then
+            if curSet then out("#endif // %s\n\n", funcSets[curSet].path:match("[^/]+/[^/]+$")) end
+            curSet = func.set
+            out("#if %s // %s\n\n", funcSets[curSet].cond, funcSets[curSet].path:match("[^/]+/[^/]+$"))
+        end
+        -- Offline every #if branch is registered with its condition
+        local condDefsOpen = false
+        if func.cond then
+            out("#if defined(ZHL_OFFLINE_SCAN) || (%s)\n#ifdef ZHL_OFFLINE_SCAN\nstatic ZHL::OfflineCondition _cond%d(\"%s\");\n#endif\n\n",
+                func.cond, counter, (func.cond:gsub("\\", "\\\\"):gsub("\"", "\\\"")))
+            condDefsOpen = true
+        end
+        local function endCondDefs(reopen)
+            if not condDefsOpen then return end
+            condDefsOpen = false
+            out("#ifdef ZHL_OFFLINE_SCAN\nstatic ZHL::OfflineCondition _condEnd%d(nullptr);\n#endif\n#endif\n\n", counter)
+            if reopen then out("#if %s\n\n", func.cond) end
+        end
+        if func.redirect then
+            local name = func.name
+            if func.varparent then name = func.varparent:cname().."::"..name end
+            local modes = {funcMode = "FUNC_MODE", sigMode = "SIG_MODE", relMode = "REL_MODE"}
+            out([[namespace _redirect%d
 {
-    static void *func = 0;
-]], counter)
+    static RedirectDefinition redirectObj("%s", "%s", RedirectDefinition::%s, "%s");
+}
+
+]], counter, name, csig(func.sig), modes[func.redirect], func.redirect == "sigMode" and csig(func.redirectTarget) or func.redirectTarget)
+        elseif func.args and func.override then
+            local funcptr
+            if func.static or not func.varparent then
+                funcptr = string.format("%s(*)(%s)", func:toString(), argsToString(func, false))
+            else
+                funcptr = string.format("%s(%s::*)(%s)%s", func:toString(), func.varparent:cname(), argsToString(func, false), (func.constfunc and " const") or "")
+            end
+            local name = func.varparent and (func.varparent:cname().."::"..func.name) or func.name
+            out([[namespace _override%d
+{
+    static OverrideDefinition overrideObj("%s", typeid(%s), "%s");
+}
+
+]], counter, name, funcptr, csig(func.sig))
+        elseif func.args then
+            -- function definition
+            out("namespace _func%d\n{\n", counter)
+            if func.declare then
+                -- Address taken at link time, virtual ones through a bridge
+                local classname = func.varparent and func.varparent:cname()
+                out("#ifdef ZHL_OFFLINE_SCAN\n    static void *func = 0;\n#else\n")
+                if (func.virtual or func.virtualDeclared) and func.name == "Free" then
+                    error(string.format("declare virtual %s: a declared destructor is not supported", classname))
+                elseif classname and not func.static then
+                    out("    struct bridge : %s { ZHL_NO_TAIL_CALL %scall(%s)%s { return %s::%s(%s); } };\n",
+                        classname, func:toString(), argsToString(func, true), (func.constfunc and " const") or "",
+                        classname, func.name, argsToString(func, true, false, false, true))
+                    out("    static void *func = ZHL::MemberAddress(static_cast<%s(%s::*)(%s)%s>(&%s::%s), &bridge::call);\n",
+                        func:toString(), classname, argsToString(func, false), (func.constfunc and " const") or "", classname, func.name)
+                else
+                    out("    static void *func = (void*)&%s;\n", classname and (classname.."::"..func.name) or func.name)
+                end
+                out("#endif\n")
+            else
+                out("    static void *func = 0;\n")
+            end
 
             local isSystemVAMD64StandardCall = arch == "x86_64" and isPOSIX and func.callingConvention == "__amd64"
 
@@ -1152,10 +1585,10 @@ using namespace ZHL;
                 if func.longlong then flags = flags + 8 end
                 if func.memPassedPointer then flags = flags + 16 end
             end
-            if func.forceDetour then flags = flags + 32 end
             -- A noHook definition only pins an address; it declares no arguments
             -- and generates no callable method, so its type describes nothing.
             if func.noHook then flags = flags + 64 end
+            if func.declare then flags = flags + 128 end
 
             local funcptr
             if func.static or isGlobal then
@@ -1166,24 +1599,31 @@ using namespace ZHL;
 
             if isSystemVAMD64StandardCall then
                 if isGlobal then
-                    out("\tstatic FunctionDefinition funcObj(\"%s\", typeid(%s), \"%s\", nullptr, 0, %d, &func);\n", func.name, funcptr, func.sig or "", flags)
+                    out("\tstatic FunctionDefinition funcObj(\"%s\", typeid(%s), \"%s\", nullptr, 0, %d, &func);\n", func.name, funcptr, csig(func.sig), flags)
                 else
-                    out("\tstatic FunctionDefinition funcObj(\"%s::%s\", typeid(%s), \"%s\", nullptr, 0, %d, &func);\n", classname, func.name, funcptr, func.sig or "", flags)
+                    out("\tstatic FunctionDefinition funcObj(\"%s::%s\", typeid(%s), \"%s\", nullptr, 0, %d, &func);\n", classname, func.name, funcptr, csig(func.sig), flags)
                 end
             else
                 if isGlobal then
-                    out("\tstatic FunctionDefinition funcObj(\"%s\", typeid(%s), \"%s\", argdata, %d, %d, &func);\n", func.name, funcptr, func.sig or "", #func.args, flags)
+                    out("\tstatic FunctionDefinition funcObj(\"%s\", typeid(%s), \"%s\", argdata, %d, %d, &func);\n", func.name, funcptr, csig(func.sig), #func.args, flags)
                 else
-                    out("\tstatic FunctionDefinition funcObj(\"%s::%s\", typeid(%s), \"%s\", argdata, %d, %d, &func);\n", classname, func.name, funcptr, func.sig or "", #func.args, flags)
+                    out("\tstatic FunctionDefinition funcObj(\"%s::%s\", typeid(%s), \"%s\", argdata, %d, %d, &func);\n", classname, func.name, funcptr, csig(func.sig), #func.args, flags)
                 end
             end
             out("}\n\n")
+            endCondDefs(true)
+
+            if func.declare then
+                -- Offline stub
+                out("#ifdef ZHL_OFFLINE_SCAN\n%s%s(%s)%s { __builtin_trap(); }\n#endif\n\n", func:toString(),
+                    classname and (classname.."::"..func.name) or func.name, argsToString(func, true), (func.constfunc and " const") or "")
+            end
             
             local isDestructor = func.virtual and func.name == "Free"
             
             --if not func.virtual then
             --if func.name ~= "Free" then
-            if not func.noHook then
+            if not func.noHook and not func.declare then
                 if func.callingConvention ~= nil then
                     if isDestructor then
                         out("%s::~%s(", classname, func.varparent.class)
@@ -1477,14 +1917,24 @@ using namespace ZHL;
             end
         else
             -- variable definition
-            if func.reference then
+            local condVar = func.cond and not func.noop
+            if condVar then out("#ifdef ZHL_OFFLINE_SCAN\nnamespace _condvar%d {\n#endif\n\n", counter) end
+            if func.vtable then
+                out("%s%s;\n\n", func:toString(), func.name)
+                out([[namespace _var%d
+{
+    static VariableDefinition varObj("%s", "%s", &%s, false);
+}
+
+]], counter, func.name, csig(func.sig), func.name)
+            elseif func.reference then
                 out("%s*__ptr_%s;\n\n", func:toString(), func.name)
                 out([[namespace _var%d
 {
     static VariableDefinition varObj("%s", "%s", &__ptr_%s);
 }
 
-]], counter, func.name, func.sig or "", func.name)
+]], counter, func.name, csig(func.sig), func.name)
             elseif func.isOffsetVariable then
                 out("%s%s;\n\n", func:toString(), func.name)
                 out([[namespace _var%d
@@ -1492,7 +1942,7 @@ using namespace ZHL;
     static VariableDefinition varObj("%s", "%s", &%s, true, true);
 }
 
-]], counter, func.name, func.sig or "", func.name)
+]], counter, func.name, csig(func.sig), func.name)
             elseif func.instruction then
                 out("%s%s;\n\n", func:toString(), func.name)
                 out([[namespace _instruction%d
@@ -1500,14 +1950,14 @@ using namespace ZHL;
     static VariableDefinition varObj("%s", "%s", &%s, false);
 }
 
-]], counter, func.name, func.sig or "", func.name)
+]], counter, func.name, csig(func.sig), func.name)
             elseif func.noop then
                 out([[namespace _noop%d
 {
     static NoOpDefinition noOpObj("%s", "%s");
 }
 
-]], counter, func.name, func.sig or "", func.name)
+]], counter, func.name, csig(func.sig), func.name)
             else
                 out("%s%s;\n\n", func:toString(), func.name)
                 out([[namespace _var%d
@@ -1515,26 +1965,46 @@ using namespace ZHL;
     static VariableDefinition varObj("%s", "%s", &%s);
 }
 
-]], counter, func.name, func.sig or "", func.name)
+]], counter, func.name, csig(func.sig), func.name)
             end
+            if condVar then out("#ifdef ZHL_OFFLINE_SCAN\n}\n#endif\n\n") end
+        end
+        if condDefsOpen then
+            endCondDefs(false)
+        elseif func.cond then
+            out("#endif\n\n")
         end
         counter = counter + 1
     end
+    if curSet then out("#endif // %s\n\n", funcSets[curSet].path:match("[^/]+/[^/]+$")) end
 end
 
 ---------------------------------------------------------------
 -- Global vars
 
 local function writeGlobalVars(funcs, out)
+    local groups, order = {}, {}
     for _,var in ipairs(funcs) do
-        if not var.args and not var.noop then
+        if not var.args and not var.noop and not var.redirect then
+            local text
             if var.reference then
-                out("\nextern LIBZHL_API %s*__ptr_%s;", var:toString(), var.name)
-                out("\n#define %s (*__ptr_%s)", var.name, var.name)
+                text = string.format("\nextern LIBZHL_API %s*__ptr_%s;\n#define %s (*__ptr_%s)", var:toString(), var.name, var.name, var.name)
             else
-                out("\nextern LIBZHL_API %s%s;", var:toString(), var.name)
+                text = string.format("\nextern LIBZHL_API %s%s;", var:toString(), var.name)
             end
+            local key = (var.cond or "").."\0"..text
+            if not groups[key] then
+                groups[key] = {text = text, cond = var.cond, sets = {}}
+                order[#order+1] = groups[key]
+            end
+            groups[key].sets[var.set or 1] = true
         end
+    end
+    for _, g in ipairs(order) do
+        local cond = joinCond(g.cond, setsCond(g.sets))
+        if cond then out("\n#if %s", cond) end
+        out("%s", g.text)
+        if cond then out("\n#endif") end
     end
     out("\n");
 end
@@ -1549,6 +2019,7 @@ f([[#pragma once
 #pragma warning( disable : 4722 )
 
 #define LIBZHL_API 
+#define LIBZHL_DECLARED 
 
 #ifdef SWIG
     #define LIBZHL_INTERFACE

@@ -8,6 +8,8 @@ import fnmatch
 import shutil
 from collections import defaultdict
 
+import ppexpr
+
 # Intentional name mismatches: (ZHL name pattern, expected nm name pattern)
 # Use * as wildcard for any characters (like glob patterns)
 # Use {class} as placeholder for the class name extracted from ZHL name
@@ -220,23 +222,37 @@ def normalize_nm_template_callable(function_name):
         return function_name
     return strip_demangled_return_type(normalized)
 
-def parse_zhl_log(log_path):
-    """Parse zhl.log into (name, address, mangled type) for every binding.
-
-    A list rather than a name -> address dict because overloads share a name:
-    ZHL tells them apart by type, so InfoBox::SetBlueprint is five bindings at
-    five addresses. The type is absent from logs written before ZHL started
-    reporting it, and is None then.
-    """
-    entries = []
+def parse_zhl_log_conditional(log_path, defines=None):
+    """Parse zhl.log into (entries, skipped, missing) for the given #if defines."""
+    entries, skipped, missing = [], [], []
+    cond = None
     with open(log_path, 'r') as f:
         for line in f:
+            line = line.rstrip()
+            if line.startswith('If '):
+                cond = line[3:]
+                holds = defines is None or ppexpr.holds(cond, defines)
+                continue
+            if line == 'Endif':
+                cond = None
+                continue
+            if cond is not None and line.startswith('Not found: '):
+                (missing if holds and defines is not None else skipped).append((cond, line[11:]))
+                continue
             # Found address for Class::Method: 0x..., dist ...[, type ...]
             m = re.match(r'Found address for (.+?): (0x[0-9a-fA-F]+),'
-                         r'.*?(?:, type (\S+))?$', line.rstrip())
+                         r'.*?(?:, type (\S+))?$', line)
             if m:
-                entries.append((m.group(1), int(m.group(2), 16), m.group(3)))
-    return entries
+                entry = (m.group(1), int(m.group(2), 16), m.group(3))
+                if cond is None or holds:
+                    entries.append(entry)
+                else:
+                    skipped.append((cond, entry[0]))
+    return entries, skipped, missing
+
+def parse_zhl_log(log_path):
+    """Every binding in zhl.log as (name, address, mangled type)."""
+    return parse_zhl_log_conditional(log_path)[0]
 
 # GNU nm only reads its host's formats; llvm-nm reads Mach-O, PE and ELF alike.
 # macOS's nm already is llvm-nm, so this only matters on Linux (e.g. in Docker).
@@ -512,15 +528,24 @@ def is_intentional_mismatch(zhl_name, actual_funcs):
 
 def main():
     if len(sys.argv) < 3:
-        print(f"Usage: {sys.argv[0]} <zhl.log> <binary>")
+        print(f"Usage: {sys.argv[0]} <zhl.log> <binary> [NAME=VALUE ...]")
+        print("NAME=VALUE are the game build's defines for the #if conditions of the .zhl files")
         sys.exit(1)
 
     zhl_path = sys.argv[1]
     binary_path = sys.argv[2]
+    defines = {}
+    for define in sys.argv[3:]:
+        name, _, value = define.partition('=')
+        defines[name] = int(value or '1', 0)
 
     print(f"Parsing {zhl_path}...")
-    zhl_funcs = parse_zhl_log(zhl_path)
+    zhl_funcs, cond_skipped, cond_missing = parse_zhl_log_conditional(zhl_path, defines)
     print(f"Found {len(zhl_funcs)} functions in zhl.log")
+    if cond_skipped:
+        print(f"Skipped {len(cond_skipped)} bindings whose #if condition does not hold for this build")
+    for cond, error in cond_missing:
+        print(f"ERROR: #if {cond} holds for this build: {error}")
 
     print(f"Parsing nm output for {binary_path}...")
     addr_to_funcs, name_to_addrs, all_addrs = parse_nm_output(binary_path)
@@ -735,7 +760,7 @@ def main():
         if len(not_in_nm_but_ok) > 20:
             print(f"  ... and {len(not_in_nm_but_ok) - 20} more")
 
-    sys.exit(1 if wrong_bindings or call_faults else 0)
+    sys.exit(1 if wrong_bindings or call_faults or cond_missing else 0)
 
 if __name__ == '__main__':
     main()
