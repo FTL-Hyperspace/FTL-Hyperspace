@@ -6,6 +6,7 @@
 #pragma warning( disable : 4722 )
 
 #define LIBZHL_API 
+#define LIBZHL_DECLARED 
 
 #ifdef SWIG
     #define LIBZHL_INTERFACE
