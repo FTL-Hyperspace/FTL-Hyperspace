@@ -1,0 +1,30 @@
+"^558d915403":  // non-unique sig
+__thiscall void DroneControl::destructor(DroneControl *this);
+"578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b490c":  // unique sig
+__thiscall void DroneControl::OnRender(DroneControl *this, bool front);
+".57":  // non-unique sig
+__thiscall bool DroneControl::OnTouch(DroneControl *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".^578d7c240883e4f0ff77fc5589e557565389ce":  // non-unique sig
+__thiscall void DroneControl::CheckDrones(DroneControl *this);
+".57":  // non-unique sig
+__thiscall void DroneControl::OnLoop(DroneControl *this);
+".^578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall void DroneControl::constructor(DroneControl *this);
+".^578d":  // non-unique sig
+__thiscall void DroneControl::SelectArmament1(DroneControl *this, unsigned int i);
+".^8d51":  // non-unique sig
+__thiscall TextString DroneControl::HolderLabel(DroneControl *this);
+".57":  // non-unique sig
+__thiscall SDLKey DroneControl::ArmamentHotkey(DroneControl *this, unsigned int i);
+".578d":  // non-unique sig
+__thiscall void DroneControl::DeselectArmament(DroneControl *this, unsigned int i);
+".57":  // non-unique sig
+__thiscall void DroneControl::SelectArmament(DroneControl *this, unsigned int i);
+".^8b41":  // non-unique sig
+__thiscall int DroneControl::NumArmamentSlots(DroneControl *this);
+".55":  // non-unique sig
+__thiscall void DroneControl::RenderWarnings(DroneControl *this);
+".57":  // non-unique sig
+__thiscall ArmamentBox *DroneControl::CreateArmamentBox(DroneControl *this, Point loc);
+".57":  // non-unique sig
+__thiscall void DroneControl::SwapArmaments(DroneControl *this, unsigned int a, unsigned int b);

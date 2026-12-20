@@ -1,0 +1,12 @@
+"1f01c390909090909090>":  // unique sig
+__thiscall int DropBox::GetHeight(DropBox *this);
+".57":  // non-unique sig
+__thiscall int DropBox::GetBodySpaceOffset(DropBox *this);
+".565331c08b54|.578b":  // non-unique sig
+__thiscall bool DropBox::Contains(DropBox *this, int x, int y);
+".57":  // non-unique sig
+__thiscall void DropBox::CalcHeight(DropBox *this);
+".~*8d??20e8(????????)e9":  // non-unique sig
+__thiscall void DropBox::OnRender(DropBox *this);
+".578d7c240883e4f0ff77fc5589e5575653be":  // non-unique sig
+__thiscall void DropBox::OnInit(DropBox *this, Point p, bool isSellBox_, TextString *titleText_, TextString *bodyText_, int bodySpace_, TextString *lowerText_);

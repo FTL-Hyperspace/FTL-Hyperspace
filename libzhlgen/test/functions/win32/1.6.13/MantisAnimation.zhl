@@ -1,0 +1,14 @@
+
+"!ffc7??(????????)????????????00????89??240c":
+vtable VTableSig_MantisAnimation;
+__thiscall void MantisAnimation::destructor(MantisAnimation *this);
+[7]:
+__thiscall bool MantisAnimation::FireShot(MantisAnimation *this);
+__thiscall int MantisAnimation::GetFiringFrame(MantisAnimation *this);
+__thiscall std::string MantisAnimation::GetShootingSound(MantisAnimation *this);
+__thiscall std::string MantisAnimation::GetDeathSound(MantisAnimation *this);
+
+struct MantisAnimation
+{{
+
+}};

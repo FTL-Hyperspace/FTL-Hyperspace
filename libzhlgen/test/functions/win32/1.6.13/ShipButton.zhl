@@ -1,0 +1,21 @@
+"578d7c240883e4f0ff77fc5589e557565389ce81ec9c0200008b1f|578d7c240883e4f0ff77fc5589e557565389ce81ecac":  // unique sig
+__thiscall void ShipButton::constructor(ShipButton *this, int shipType, int shipVariant);
+".578d":  // non-unique sig
+__thiscall void ShipButton::OnInit(ShipButton *this, const std::string& imgName, Point pos);
+".57":  // non-unique sig
+__thiscall void ShipButton::MouseMove(ShipButton *this, int x, int y);
+
+
+".!74c701(????????)85":
+vtable VTableSig_ShipButton;
+__thiscall void ShipButton::destructor(ShipButton *this);
+[7]:
+__thiscall void ShipButton::OnRender(ShipButton *this);
+
+struct ShipButton
+{{
+	ShipButton(int shipType, int shipVariant)
+	{
+		this->constructor(shipType, shipVariant);
+	}
+}};

@@ -33,13 +33,3 @@ cleanup __amd64 void OptionsScreen::OnTouch(OptionsScreen *this, TouchAction act
 cleanup __amd64 bool OptionsScreen::KeyDown(OptionsScreen *this, SDLKey sym); // 1000ff040 Linux DWARF prototype catalog by linkage
 ".554889e541565349":  //
 cleanup __amd64 void OptionsScreen::destructor(OptionsScreen *this); // 1000ffc60 Itanium source destructor prototype, Itanium D2 destructor
-
-
-struct OptionsScreen
-{{
-    struct Steam1613OptionsScreenStructAdditions
-    {
-        bool showSyncAchievements;
-        TextButton syncAchievementsButton;
-    };
-}};

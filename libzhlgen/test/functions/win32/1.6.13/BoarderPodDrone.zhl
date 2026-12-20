@@ -1,0 +1,49 @@
+"*8b4304890424e8(????????)8b??????0000????????00":  // unique sig
+__thiscall void BoarderPodDrone::constructor(BoarderPodDrone *this, int _iShipId, int _selfId, const DroneBlueprint& _bp);
+
+
+"!040000c701(????????)":
+vtable VTableSig_BoarderPodDrone;
+__thiscall void BoarderPodDrone::destructor(BoarderPodDrone *this);
+__thiscall void BoarderPodDrone::destructor2(BoarderPodDrone *this); // D0 destructor
+[3]:
+__thiscall void BoarderPodDrone::OnLoop(BoarderPodDrone *this);
+[5]:
+__thiscall void BoarderPodDrone::SetPowered(BoarderPodDrone *this, bool powered);
+[9]:
+__thiscall void BoarderPodDrone::SetDeployed(BoarderPodDrone *this, bool _deployed);
+__thiscall void BoarderPodDrone::SetDestroyed(BoarderPodDrone *this, bool dead, bool rebuildRequired);
+__thiscall void BoarderPodDrone::SetHacked(BoarderPodDrone *this, int val);
+[15]:
+__thiscall bool BoarderPodDrone::Destroyed(BoarderPodDrone *this);
+[23]:
+__thiscall bool BoarderPodDrone::CanBeDeployed(BoarderPodDrone *this);
+__thiscall bool BoarderPodDrone::RecallOnJump(BoarderPodDrone *this);
+__thiscall bool BoarderPodDrone::CanBeRecovered(BoarderPodDrone *this);
+__thiscall void BoarderPodDrone::SaveState(BoarderPodDrone *this, int fd);
+__thiscall void BoarderPodDrone::LoadState(BoarderPodDrone *this, int fd);
+__thiscall void BoarderPodDrone::BlowUp(BoarderPodDrone *this, bool silent);
+[30]:
+__thiscall void BoarderPodDrone::PickDestination(BoarderPodDrone *this);
+[35]:
+__thiscall void BoarderPodDrone::RandomizeStartingPosition(BoarderPodDrone *this);
+__thiscall bool BoarderPodDrone::HideUnderOwner(BoarderPodDrone *this);
+[38]:
+__thiscall void BoarderPodDrone::SetMovementTarget(BoarderPodDrone *this, Targetable *target);
+[42]:
+__thiscall void BoarderPodDrone::RenderDrone(BoarderPodDrone *this);
+__thiscall std::string BoarderPodDrone::GetTooltip(BoarderPodDrone *this);
+[45]:
+__thiscall void BoarderPodDrone::SetCurrentLocation(BoarderPodDrone *this, Pointf loc);
+[53]:
+__thiscall CollisionResponse BoarderPodDrone::CollisionMoving(BoarderPodDrone *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+[56]:
+__thiscall CrewDrone *BoarderPodDrone::GetBoardingDrone(BoarderPodDrone *this);
+
+struct BoarderPodDrone
+{{
+	BoarderPodDrone(int _iShipId, int _selfId, const DroneBlueprint& _bp)
+	{
+		this->constructor(_iShipId, _selfId, _bp);
+	}
+}};

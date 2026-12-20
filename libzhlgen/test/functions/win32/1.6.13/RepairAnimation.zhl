@@ -1,0 +1,14 @@
+
+"!84c700(????????)c6":
+vtable VTable_RepairAnimation;
+__thiscall void RepairAnimation::destructor(RepairAnimation *this);
+__thiscall void RepairAnimation::destructor2(RepairAnimation *this); // D0 destructor
+[7]:
+__thiscall bool RepairAnimation::FireShot(RepairAnimation *this);
+__thiscall int RepairAnimation::GetFiringFrame(RepairAnimation *this);
+
+
+struct RepairAnimation
+{{
+	RepairAnimation(int _shipId, const std::string& _race, Pointf _unk, bool _hostile);
+}};

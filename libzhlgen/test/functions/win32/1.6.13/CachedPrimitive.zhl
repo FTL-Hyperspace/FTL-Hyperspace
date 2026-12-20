@@ -1,0 +1,6 @@
+"5589e583e4f083ec108b4104c7":  // unique sig
+__thiscall void CachedPrimitive::destructor(CachedPrimitive *this);
+".5589e55383":  // non-unique sig
+__thiscall void CachedPrimitive::OnRender(CachedPrimitive *this, const GL_Color& color);
+"^f3c39090909090909090909090909090b801000000c39090909090909090909057":  // non-unique sig
+__thiscall void CachedPrimitive::CreatePrimitive(CachedPrimitive *this);

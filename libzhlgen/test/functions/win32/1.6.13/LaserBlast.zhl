@@ -1,0 +1,30 @@
+"5589e5538b417489cbc7":  // unique sig
+__thiscall void LaserBlast::OnInit(LaserBlast *this);
+
+"!18c706(????????)":
+vtable VTable_LaserBlast;
+__thiscall void LaserBlast::destructor(LaserBlast *this);
+__thiscall void LaserBlast::destructor2(LaserBlast *this); // D0 destructor
+[14]:
+__thiscall void LaserBlast::OnRenderSpecific(LaserBlast *this, int spaceId);
+[16]:
+__thiscall void LaserBlast::OnUpdate(LaserBlast *this);
+[19]:
+__thiscall void LaserBlast::ComputeHeading(LaserBlast *this);
+[28]:
+__thiscall void LaserBlast::SetSpin(LaserBlast *this, float spin);
+__thiscall void LaserBlast::SaveProjectile(LaserBlast *this, int fd);
+__thiscall void LaserBlast::LoadProjectile(LaserBlast *this, int fd);
+__thiscall int LaserBlast::GetType(LaserBlast *this);
+".!04(????????)":  // non-unique sig
+void** VTable_Targetable_LaserBlast;
+
+
+struct LaserBlast
+{{
+	LaserBlast()
+	{
+	}
+
+	LaserBlast(Pointf _position, int _ownerId, int _targetId, Pointf _target);
+}};

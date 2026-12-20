@@ -1,0 +1,34 @@
+"578d7c240883e4f0ff77fc5589e557565389??83ec5c8b410c8d":  // unique sig
+cleanup void ShipStatus::RenderShields(ShipStatus *this<ecx>, bool renderText);
+".578d":  // non-unique sig
+__thiscall void ShipStatus::constructor(ShipStatus *this);
+".^~*89f1e8(????????)8d8e":  // non-unique sig
+__thiscall void ShipStatus::OnCleanup(ShipStatus *this);
+".64ffffff8d742600>55|.55":  // non-unique sig
+__thiscall void ShipStatus::destructor(ShipStatus *this);
+".578d":  // non-unique sig
+__thiscall void ShipStatus::LinkShip(ShipStatus *this, ShipManager *ship);
+".8b44":  // non-unique sig
+__thiscall void ShipStatus::LinkCombat(ShipStatus *this, CombatControl *combat);
+".57":  // non-unique sig
+__thiscall void ShipStatus::OnLoop(ShipStatus *this);
+".578d":  // non-unique sig
+__thiscall void ShipStatus::RenderEvadeOxygen(ShipStatus *this, bool renderText);
+".5589":  // non-unique sig
+__thiscall void ShipStatus::RenderShields1(ShipStatus *this, bool renderText);
+".57":  // non-unique sig
+__thiscall void ShipStatus::RenderHealth(ShipStatus *this, bool renderText);
+".31c0":  // non-unique sig
+__thiscall bool ShipStatus::OnLButtonUp(ShipStatus *this);
+".31":  // non-unique sig
+__thiscall bool ShipStatus::OnRButtonUp(ShipStatus *this);
+".57":  // non-unique sig
+__thiscall void ShipStatus::OnMouseMove(ShipStatus *this, int mX, int mY);
+".c218":  // non-unique sig
+__thiscall void ShipStatus::OnTouch(ShipStatus *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall void ShipStatus::OnInit(ShipStatus *this, Point location, float size);
+".578d":  // non-unique sig
+__thiscall void ShipStatus::RenderResources(ShipStatus* this, bool renderText);
+".578d":  // non-unique sig
+__thiscall void ShipStatus::OnRender(ShipStatus *this);

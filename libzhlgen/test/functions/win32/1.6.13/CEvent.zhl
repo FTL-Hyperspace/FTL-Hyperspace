@@ -1,0 +1,81 @@
+"^c2080090909090909090909090909090f3":  // non-unique sig
+__thiscall void CEvent::OnWindowResize(CEvent *this, int new_x, int new_y);
+".f3":  // non-unique sig
+__thiscall void CEvent::OnLanguageChange(CEvent *this);
+".^f3":  // non-unique sig
+__thiscall void CEvent::OnRequestExit(CEvent *this);
+"*8d8d????ffff8dbd????ffffe8(????????)8d":  // unique sig
+__thiscall void CEvent::constructor(CEvent *this);
+"~.^00c701(????????)":
+vtable VTableSig_CEvent;
+[3]:
+override __thiscall void CEvent::OnInputFocus(CEvent *this);
+override __thiscall void CEvent::OnInputBlur(CEvent *this);
+override __thiscall void CEvent::OnKeyDown(CEvent *this, SDLKey key);
+override __thiscall void CEvent::OnKeyUp(CEvent *this, SDLKey key);
+[11]:
+override __thiscall void CEvent::OnLButtonDown(CEvent *this, int mX, int mY);
+override __thiscall void CEvent::OnLButtonUp(CEvent *this, int mX, int mY);
+override __thiscall void CEvent::OnRButtonDown(CEvent *this, int mX, int mY);
+override __thiscall void CEvent::OnRButtonUp(CEvent *this, int mX, int mY);
+override __thiscall void CEvent::OnMButtonDown(CEvent *this, int mX, int mY);
+[18]:
+override __thiscall void CEvent::OnTouchMove(CEvent *this, int id, int x, int y, int initialX, int initialY);
+override __thiscall void CEvent::OnTouchUp(CEvent *this, int id, int x, int y, int initialX, int initialY);
+".^55":  // non-unique sig
+static cleanup __cdecl bool CEvent::IsTouchActive(int id);
+".^55":  // non-unique sig
+static cleanup __cdecl bool CEvent::GetCtrlState();
+".^55":  // non-unique sig
+static cleanup __cdecl bool CEvent::GetShiftState();
+".^5589":  // non-unique sig
+static cleanup __cdecl bool CEvent::IsKeyboardPresent();
+".^578d":  // non-unique sig
+__thiscall void CEvent::OnEvent(CEvent *this, const InputEvent* event);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnTouchCancel(CEvent *this, int id, int x, int y, int initialX, int initialY);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnTouchDown(CEvent *this, int id, int x, int y);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnMButtonUp(CEvent *this, int mX, int mY);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnMouseWheel(CEvent *this, bool Up, bool Down);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnMouseMove(CEvent *this, int mX, int mY, int relX, int relY, bool Left, bool Right, bool Middle);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnTextEvent(CEvent *this, CEvent::TextEvent event);
+".^c2":  // non-unique sig
+__thiscall void CEvent::OnTextInput(CEvent *this, int ch);
+"~*8d8d????ffffe8(????????)8d65f0":  // unique sig
+__thiscall void CEvent::destructor(CEvent *this);
+"f3c38db426000000008dbc27000000005589e583e4f083ec1089|f3c38db426000000008dbc2700000000c2":  // unique sig
+__thiscall void CEvent::OnExit(CEvent *this);
+
+// Folded with OnExit, OnTextInput, OnMButtonUp or OnTouchCancel in the Windows builds
+declare __thiscall void CEvent::OnInputFocus(CEvent *this);
+declare __thiscall void CEvent::OnInputBlur(CEvent *this);
+declare __thiscall void CEvent::OnKeyDown(CEvent *this, SDLKey key);
+declare __thiscall void CEvent::OnKeyUp(CEvent *this, SDLKey key);
+declare __thiscall void CEvent::OnLButtonDown(CEvent *this, int mX, int mY);
+declare __thiscall void CEvent::OnLButtonUp(CEvent *this, int mX, int mY);
+declare __thiscall void CEvent::OnRButtonDown(CEvent *this, int mX, int mY);
+declare __thiscall void CEvent::OnRButtonUp(CEvent *this, int mX, int mY);
+declare __thiscall void CEvent::OnMButtonDown(CEvent *this, int mX, int mY);
+declare __thiscall void CEvent::OnTouchMove(CEvent *this, int id, int x, int y, int initialX, int initialY);
+declare __thiscall void CEvent::OnTouchUp(CEvent *this, int id, int x, int y, int initialX, int initialY);
+
+struct CEvent
+{{
+	enum TextEvent
+	{
+	  TEXT_CONFIRM = 0x0,
+	  TEXT_CANCEL = 0x1,
+	  TEXT_CLEAR = 0x2,
+	  TEXT_BACKSPACE = 0x3,
+	  TEXT_DELETE = 0x4,
+	  TEXT_LEFT = 0x5,
+	  TEXT_RIGHT = 0x6,
+	  TEXT_HOME = 0x7,
+	  TEXT_END = 0x8,
+	};
+}};

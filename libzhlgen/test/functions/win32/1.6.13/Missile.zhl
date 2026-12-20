@@ -1,0 +1,21 @@
+"578d7c240883e4f0ff77fc5589e5575383ec308b0739417474168d65f85b5f5d8d67f85fc2040089f68dbc270000000089cbe8????????c7":  // unique sig
+__thiscall void Missile::OnRenderSpecific(Missile *this, int spaceId);
+".578d":  // non-unique sig
+__thiscall void Missile::constructor(Missile *this, Pointf _position, int _ownerId, int _targetId, Pointf _target, float _heading);
+".578d":  // non-unique sig
+__thiscall void Missile::constructor(Missile *this, Missile *missile);
+"!^b803000000c39090909090909090909055":  // non-unique sig
+__thiscall int Missile::GetType(Missile *this);
+".558d":  // non-unique sig
+__thiscall void Missile::destructor(Missile *this);
+".^558d":  // non-unique sig
+__thiscall void Missile::destructor2(Missile *this); // D0 destructor
+
+
+struct Missile
+{{
+	Missile(Pointf _position, int _ownerId, int _targetId, Pointf _target, float _heading)
+	{
+		this->constructor(_position, _ownerId, _targetId, _target, _heading);
+	}
+}};

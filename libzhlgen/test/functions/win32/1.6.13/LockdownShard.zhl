@@ -1,0 +1,35 @@
+"0fb681e1":  // unique sig
+__thiscall bool LockdownShard::Done(LockdownShard *this);
+".57":  // non-unique sig
+__thiscall void LockdownShard::OnRender(LockdownShard *this);
+".^578d":  // non-unique sig
+__thiscall void LockdownShard::Update(LockdownShard *this);
+".^578d":  // non-unique sig
+__thiscall void LockdownShard::SaveState(LockdownShard *this, int fd);
+".~*890424e8(????????)8b??c003":  // non-unique sig
+// .constprop.635 clone, GCC folded superFreeze away so it is not passed here
+// (ret $0x14 against the real constructor's ret $0x18)
+__thiscall void LockdownShard::constructor(LockdownShard *this, int lockingRoom, Pointf start, Point goal);
+".~*891c24e8(????????)8b??c0":  // non-unique sig
+__thiscall void LockdownShard::constructor(LockdownShard *this, int fd);
+".~*e8(????????)8b83c003000083ec18":  // non-unique sig
+__thiscall void LockdownShard::constructor(LockdownShard *this, int lockingRoom, Pointf start, Point goal, bool superFreeze);
+
+
+struct LockdownShard
+{{
+    LockdownShard() {}
+
+	LockdownShard(int lockingRoom, Pointf start, Point goal, bool superFreeze)
+	{
+		this->constructor(lockingRoom, start, goal, superFreeze);
+	}
+
+	LockdownShard(int fd)
+	{
+		this->constructor(fd);
+	}
+
+	void Initialize(bool loading, bool superFreeze);
+	void LinkDoor(Door* door);
+}};

@@ -1,0 +1,25 @@
+"660fefc055c74124":  // unique sig
+__thiscall void CFPS::constructor(CFPS *this);
+".57":  // non-unique sig
+__thiscall double CFPS::GetTime(CFPS *this);
+".57":  // non-unique sig
+__thiscall void CFPS::OnLoop(CFPS *this);
+".f30f":  // non-unique sig
+__thiscall void CFPS::OnLoopUnpaused(CFPS *this);
+".83":  // non-unique sig
+__thiscall float CFPS::GetUnpausedTime(CFPS *this);
+".f3":  // non-unique sig
+__thiscall void CFPS::OnRender(CFPS *this);
+".8b":  // non-unique sig
+__thiscall void CFPS::IncreaseSpeedLevel(CFPS *this);
+".00>????24":  // non-unique sig
+__thiscall void CFPS::DecreaseSpeedLevel(CFPS *this);
+".c7":  // non-unique sig
+__thiscall void CFPS::NormalSpeedLevel(CFPS *this);
+".8b":  // non-unique sig
+__thiscall int CFPS::GetFPS(CFPS *this);
+".83":  // non-unique sig
+__thiscall float CFPS::GetSpeedFactor(CFPS *this);
+
+"!5589e557565389cbb9(????????)83ec4c":
+CFPS* Global_CFPS_FPSControl;

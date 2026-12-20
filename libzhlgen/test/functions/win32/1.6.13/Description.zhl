@@ -1,0 +1,6 @@
+"^558d918c00":  // non-unique sig
+__thiscall void Description::destructor(Description *this);
+".^578d":  // non-unique sig
+__thiscall void Description::constructor(Description *this);
+".^578d":  // non-unique sig
+__thiscall void Description::constructor(Description *this, Description *param_1);

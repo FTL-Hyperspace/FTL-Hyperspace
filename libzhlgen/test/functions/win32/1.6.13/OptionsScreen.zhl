@@ -1,0 +1,28 @@
+"578d7c240883e4f0ff77fc5589e557565389cb8db360":  // unique sig
+__thiscall void OptionsScreen::constructor(OptionsScreen *this);
+".83":  // non-unique sig
+__thiscall bool OptionsScreen::IsNativeFullScreenChanged(OptionsScreen *this);
+".5581":  // non-unique sig
+__thiscall void OptionsScreen::OnLanguageChange(OptionsScreen *this);
+".c3906690>":  // non-unique sig
+__thiscall void OptionsScreen::Open(OptionsScreen *this, bool mainMenu);
+".578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void OptionsScreen::CheckSelection(OptionsScreen *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void OptionsScreen::OnInit(OptionsScreen *this);
+
+".!5c200000(????????)e8":
+vtable VTableSig_OptionsScreen;
+__thiscall void OptionsScreen::destructor(OptionsScreen *this);
+[4]:
+__thiscall void OptionsScreen::Close(OptionsScreen *this);
+[6]:
+__thiscall void OptionsScreen::OnLoop(OptionsScreen *this);
+[8]:
+__thiscall void OptionsScreen::OnRender(OptionsScreen *this);
+__thiscall void OptionsScreen::MouseMove(OptionsScreen *this, int mX, int mY);
+__thiscall void OptionsScreen::MouseClick(OptionsScreen *this, int mX, int mY);
+__thiscall void OptionsScreen::MouseUp(OptionsScreen *this, int mX, int mY);
+__thiscall void OptionsScreen::MouseRightClick(OptionsScreen *this, int mX, int mY);
+__thiscall void OptionsScreen::OnTouch(OptionsScreen *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+__thiscall bool OptionsScreen::KeyDown(OptionsScreen *this, SDLKey sym);

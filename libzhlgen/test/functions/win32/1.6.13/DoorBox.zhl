@@ -1,0 +1,25 @@
+"578d7c240883e4f0ff77fc5589e557????????????????0000????????????????00????????????????02":  // unique sig
+__thiscall bool DoorBox::MouseClick(DoorBox *this, bool force);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec??80b944":  // non-unique sig
+__thiscall void DoorBox::KeyDown(DoorBox *this, SDLKey key_sym, bool shift);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec??8b57":  // non-unique sig
+__thiscall void DoorBox::constructor(DoorBox *this, Point pos, ShipSystem* sys, ShipManager* ship);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec4c8b078b????8b":  // non-unique sig
+__thiscall void DoorBox::OnTouch(DoorBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".76008dbc2700000000>57":  // non-unique sig
+__thiscall void DoorBox::OnRender(DoorBox *this, bool ignoreStatus);
+".578d7c240883e4f0ff77fc5589e557565389cb81":  // non-unique sig
+__thiscall void DoorBox::MouseMove(DoorBox *this, int mX, int mY);
+"^b801000000c3909090909090909090905589e55389cb8d":  // non-unique sig
+__thiscall bool DoorBox::HasButton(DoorBox *this);
+".5589e55389cbc7":  // non-unique sig
+__thiscall void DoorBox::destructor(DoorBox *this);
+
+
+struct DoorBox
+{{
+	DoorBox(Point pos, ShipSystem* sys, ShipManager *ship)
+	{
+		this->constructor(pos, sys, ship);
+	}
+}};

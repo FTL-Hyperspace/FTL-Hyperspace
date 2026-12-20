@@ -1,0 +1,67 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83c10c8d":  // unique sig
+__thiscall void ShipBuilder::constructor(ShipBuilder *this);
+".~*89d9e8(????????)89d9":  // non-unique sig
+__thiscall void ShipBuilder::CreateSystemBoxes(ShipBuilder *this);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void ShipBuilder::MouseMove(ShipBuilder *this, int x, int y);
+".c204":  // non-unique sig
+__thiscall void ShipBuilder::OnKeyUp(ShipBuilder *this, SDLKey sym);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::OnTextInput(ShipBuilder *this, int ch);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::OnTextEvent(ShipBuilder *this, CEvent::TextEvent event);
+".c6":  // non-unique sig
+noHook void ShipBuilder::Finish(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall int ShipBuilder::GetNextShipId(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall int ShipBuilder::GetPrevShipId(ShipBuilder *this);
+".8b81":  // non-unique sig
+__thiscall void ShipBuilder::ClearShipAchievements(ShipBuilder *this);
+".55":  // non-unique sig
+__thiscall void ShipBuilder::Close(ShipBuilder *this);
+".80":  // non-unique sig
+__thiscall ShipManager *ShipBuilder::GetShip(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall ShipManager *ShipBuilder::QuickPlayShip(ShipBuilder *this, bool tutorial);
+".578d":  // non-unique sig
+__thiscall void ShipBuilder::SetupShipAchievements(ShipBuilder *this);
+".5589e557565383":  // non-unique sig
+__thiscall void ShipBuilder::destructor(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::OnRender(ShipBuilder *this);
+".578d":  // non-unique sig
+__thiscall void ShipBuilder::OnLoop(ShipBuilder *this);
+".578d":  // non-unique sig
+__thiscall void ShipBuilder::CheckTypes(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::CreateEquipmentBoxes(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::SwitchShip(ShipBuilder *this, int shipType, int shipVariant);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::CycleShipNext(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::SwapType(ShipBuilder *this, int variant);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::CycleShipPrevious(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::MouseClick(ShipBuilder *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall void ShipBuilder::OnTouch(ShipBuilder *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d":  // non-unique sig
+__thiscall void ShipBuilder::CycleTypeNext(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::CycleTypePrev(ShipBuilder *this);
+".57":  // non-unique sig
+__thiscall void ShipBuilder::OnKeyDown(ShipBuilder *this, SDLKey key);
+".578d":  // non-unique sig
+__thiscall void ShipBuilder::Open(ShipBuilder *this);
+
+
+struct ShipBuilder
+{{
+    inline void Finish()
+    {
+        this->bDone = true;
+    }
+}};

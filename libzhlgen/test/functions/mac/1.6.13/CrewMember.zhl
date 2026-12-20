@@ -249,7 +249,7 @@ cleanup __amd64 bool CrewMember::WithinRect(CrewMember *this, int x, int y, int 
 ".55":  //
 cleanup __amd64 std::string CrewMember::GetName(CrewMember *this);
 ".55":  //
-virtual cleanup __amd64 bool CrewMember::CanHeal(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanHeal(CrewMember *this);
 ".55":  //
 cleanup __amd64 bool CrewMember::ContainsPoint(CrewMember *this, int x, int y);
 ".55":  //
@@ -271,11 +271,11 @@ cleanup __amd64 bool CrewMember::ReadyToFight(CrewMember *this); // 10005d940 Li
 ".55":  //
 cleanup __amd64 bool CrewMember::CanFight(CrewMember *this); // 10005d990 Linux DWARF prototype catalog by linkage
 ".55":  //
-virtual cleanup __amd64 bool CrewMember::CanRepair(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanRepair(CrewMember *this);
 ".55":  //
-virtual cleanup __amd64 bool CrewMember::CanSabotage(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanSabotage(CrewMember *this);
 ".55":  //
-virtual cleanup __amd64 bool CrewMember::CanMan(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanMan(CrewMember *this);
 ".554889e5b0":  //
 cleanup __amd64 bool CrewMember::CanBurn(CrewMember *this); // 10005da40 Linux DWARF prototype catalog by linkage
 ".55":  //

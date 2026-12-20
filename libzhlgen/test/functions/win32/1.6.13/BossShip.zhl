@@ -1,0 +1,26 @@
+"c9c390>578d7c240883e4f0ff77fc5589e5575389cb83":  // unique sig
+__thiscall void BossShip::constructor(BossShip *this, SpaceManager *space);
+".55":  // non-unique sig
+__thiscall void BossShip::SaveBoss(BossShip *this, int file);
+".57":  // non-unique sig
+__thiscall void BossShip::LoadBoss(BossShip *this, int file);
+".5589e55389cb8b4908|.89c8":  // non-unique sig
+__thiscall void BossShip::ClearLocation(BossShip *this);
+".00??????00000000>":  // non-unique sig
+__thiscall bool BossShip::Defeated(BossShip *this);
+".57":  // non-unique sig
+__thiscall LocationEvent* BossShip::GetSubEvent(BossShip *this);
+".578d":  // non-unique sig
+__thiscall void BossShip::StartStage(BossShip *this);
+".578d":  // non-unique sig
+__thiscall LocationEvent* BossShip::GetEvent(BossShip *this);
+
+"!01(????????)c741080000000085c07408890424e8????????89d9e8????????89":
+vtable VTableSig_BossShip;
+__thiscall void BossShip::destructor(BossShip *this);
+[2]:
+__thiscall void BossShip::OnLoop(BossShip *this);
+[4]:
+__thiscall bool BossShip::IsBoss(BossShip *this);
+__thiscall void BossShip::Restart(BossShip *this);
+__thiscall bool BossShip::IncomingFire(BossShip *this);

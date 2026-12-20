@@ -1,0 +1,23 @@
+"8b54240489c88b??40":  // unique sig
+__thiscall GL_Color ArtilleryBox::GetCooldownColor(ArtilleryBox *this);
+".b8ffff":  // non-unique sig
+__thiscall int ArtilleryBox::GetCooldownLevel(ArtilleryBox *this);
+".d9":  // non-unique sig
+__thiscall float ArtilleryBox::GetCooldownFraction(ArtilleryBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb81":  // non-unique sig
+__thiscall void ArtilleryBox::OnRender(ArtilleryBox *this, bool ignoreStatus);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec1c":  // non-unique sig
+__thiscall void ArtilleryBox::constructor(ArtilleryBox *this, Point pos, ArtillerySystem* sys);
+"^5589e5565389ce":  // non-unique sig
+__thiscall void ArtilleryBox::destructor(ArtilleryBox *this);
+
+
+struct ArtilleryBox
+{{
+	ArtilleryBox(Point pos, ArtillerySystem* sys)
+	{
+		this->constructor(pos, sys);
+	}
+
+	int _HS_GetHeightModifier();
+}};

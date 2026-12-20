@@ -1,0 +1,23 @@
+"578d7c240883e4f0ff77fc5589e557565389ce81ec????00008b178b????8b??????????????????????89":  // unique sig
+__thiscall void DefenseDrone::constructor(DefenseDrone *this, int iShipId, int selfId, DroneBlueprint *blueprint);
+
+".!8c040000c7??(????????)c7":
+vtable VTableSig_DefenseDrone;
+__thiscall void DefenseDrone::destructor(DefenseDrone *this);
+[3]:
+__thiscall void DefenseDrone::OnLoop(DefenseDrone *this);
+[5]:
+__thiscall void DefenseDrone::SetPowered(DefenseDrone *this, bool powered);
+[9]:
+__thiscall void DefenseDrone::SetDeployed(DefenseDrone *this, bool deployed);
+[30]:
+__thiscall void DefenseDrone::PickDestination(DefenseDrone *this);
+__thiscall void DefenseDrone::PickTarget(DefenseDrone *this);
+__thiscall bool DefenseDrone::HasTarget(DefenseDrone *this);
+[38]:
+__thiscall void DefenseDrone::SetMovementTarget(DefenseDrone *this, Targetable *target);
+__thiscall void DefenseDrone::SetWeaponTarget(DefenseDrone *this, Targetable *target);
+__thiscall bool DefenseDrone::ValidTargetObject(DefenseDrone *this, Targetable *target);
+[42]:
+__thiscall void DefenseDrone::RenderDrone(DefenseDrone *this);
+__thiscall std::string DefenseDrone::GetTooltip(DefenseDrone *this);

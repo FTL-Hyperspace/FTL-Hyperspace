@@ -1,0 +1,54 @@
+"c6410400c6":  // unique sig
+__thiscall void CrewAI::constructor(CrewAI *this);
+".57":  // non-unique sig
+__thiscall void CrewAI::OnInit(CrewAI *this, ShipManager *shipManager, int boardingAI);
+".8b":  // non-unique sig
+__thiscall bool CrewAI::ReadyForTeleport(CrewAI *this);
+".57":  // non-unique sig
+__thiscall void CrewAI::SetTeleportRequest(CrewAI *this, int value);
+".57":  // non-unique sig
+__thiscall void CrewAI::SealRoom(CrewAI *this, int roomId);
+".55":  // non-unique sig
+__thiscall int CrewAI::ReadyForEvac(CrewAI *this, bool force);
+".578d":  // non-unique sig
+__thiscall int CrewAI::PrioritizeIntruderRoom(CrewAI *this, CrewMember *crew, int roomId, int target);
+".578d":  // non-unique sig
+__thiscall void CrewAI::SelectRepair(CrewAI *this, CrewMember *crewmember);
+".00>57":  // non-unique sig
+__thiscall void CrewAI::AssignTask(CrewAI *this, CrewTask task, int crewId);
+".c204":  // non-unique sig
+__thiscall void CrewAI::UpdateThreatDirection(CrewAI *this, int dir);
+".57":  // non-unique sig
+__thiscall bool CrewAI::CloseAirlocks(CrewAI *this);
+".57":  // non-unique sig
+__thiscall bool CrewAI::SafeBlowoutOxygen(CrewAI *this, int roomId);
+".5589":  // non-unique sig
+__thiscall int CrewAI::CrewDoingTask(CrewAI *this, CrewTask task);
+".57":  // non-unique sig
+__thiscall int CrewAI::DangerRating(CrewAI *this,int roomId,int crewId);
+".8b51":  // non-unique sig
+__thiscall void CrewAI::CheckForHealing(CrewAI *this);
+".8b44":  // non-unique sig
+__thiscall int CrewAI::PrioritizeSystem(CrewAI *this, int sysId);
+".57":  // non-unique sig
+__thiscall int CrewAI::PrioritizeTask(CrewAI *this, CrewTask task, int crewId);
+".578d":  // non-unique sig
+__thiscall bool CrewAI::AttemptToAssign(CrewAI *this, CrewTask task);
+".578d7c":  // non-unique sig
+__thiscall void CrewAI::AssignCrewmembers(CrewAI *this);
+".57":  // non-unique sig
+__thiscall void CrewAI::UpdateCrewMember(CrewAI *this, int crewId);
+".f3c3":  // non-unique sig
+__thiscall void CrewAI::OnRender(CrewAI *this);
+".57":  // non-unique sig
+__thiscall int CrewAI::ChoosePriorityRoom(CrewAI *this, CrewMember *crew);
+".8b??1c??41":  // non-unique sig
+__thiscall void CrewAI::UpdateIntruders(CrewAI *this);
+".57":  // non-unique sig
+__thiscall void CrewAI::CheckForProblems(CrewAI *this);
+".578d":  // non-unique sig
+__thiscall void CrewAI::UpdateDrones(CrewAI *this);
+".578d7c":  // non-unique sig
+__thiscall void CrewAI::OnLoop(CrewAI *this);
+".578d":  // non-unique sig
+__thiscall std::vector<Point> CrewAI::GetSafeOxygenSquares(CrewAI *this);

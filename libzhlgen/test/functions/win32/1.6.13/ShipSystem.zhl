@@ -1,0 +1,228 @@
+"^8b4140c3":  // non-unique sig
+__thiscall int ShipSystem::GetId(ShipSystem *this);
+".^31":  // non-unique sig
+__thiscall WeaponBlueprint *ShipSystem::GetWeaponInfo(ShipSystem *this);
+".^8b018b80a0":  // non-unique sig
+__thiscall bool ShipSystem::Clickable(ShipSystem *this);
+".^55":  // non-unique sig
+__thiscall bool ShipSystem::Powered(ShipSystem *this);
+".^55":  // non-unique sig
+__thiscall std::string ShipSystem::GetName(ShipSystem *this);
+".^8b":  // non-unique sig
+__thiscall bool ShipSystem::CompletelyDestroyed(ShipSystem *this);
+".^8b44":  // non-unique sig
+__thiscall void ShipSystem::ForceBatteryPower(ShipSystem *this, int val);
+".57":  // non-unique sig
+__thiscall std::string ShipSystem::GetOverrideTooltip(ShipSystem *this);
+".^f3":  // non-unique sig
+__thiscall void ShipSystem::ShipDestroyed(ShipSystem *this);
+".8b":  // non-unique sig
+__thiscall bool ShipSystem::CanBeSabatoged(ShipSystem *this);
+".8b":  // non-unique sig
+__thiscall void ShipSystem::SetHackingLevel(ShipSystem *this, int hackingLevel);
+".^b8":  // non-unique sig
+__thiscall bool ShipSystem::IsRoomBased(ShipSystem *this);
+".0f":  // non-unique sig
+__thiscall bool ShipSystem::GetNeedsPower(ShipSystem *this);
+".57":  // non-unique sig
+__thiscall bool ShipSystem::PartialDamage(ShipSystem *this, float amount);
+".^578d7c240883e4f0ff77fc5589e55783ec148b":  // non-unique sig
+__thiscall void ShipSystem::SetFloorImage1(ShipSystem *this, const std::string &name);
+".57":  // non-unique sig
+__thiscall void ShipSystem::constructor(ShipSystem *this, int systemId, int roomId, int shipId, int startingPower);
+"~!0cc706(????????)c74608":
+vtable VTableSig_ShipSystem;
+[35]:
+override __thiscall void ShipSystem::Jump(ShipSystem *this);
+".^*e8(????????)83":  // non-unique sig
+__thiscall void ShipSystem::SetFloorImage(ShipSystem *this, const std::string &name);
+".^8d4c":  // non-unique sig
+static cleanup __cdecl ComputerGlowInfo *ShipSystem::GetGlowInfoForImage(const std::string &image);
+".^8d4c240483e4f0ff71fc5589e557":  // non-unique sig
+static cleanup __cdecl std::string ShipSystem::GetLevelDescription(int systemId, int level, bool tooltip);
+".^8d4c240483e4f0ff71fc5589e557":  // non-unique sig
+static cleanup __cdecl std::string ShipSystem::GetMannedDescription(int skillId, int level);
+".^8d4c":  // non-unique sig
+static cleanup __cdecl std::string ShipSystem::SystemIdToName(int systemId);
+".^0f":  // non-unique sig
+__thiscall bool ShipSystem::GetExploded(ShipSystem *this);
+".578d":  // non-unique sig
+__thiscall void ShipSystem::RenderSystemSymbol(ShipSystem *this, bool forPowerUI, int forceColor);
+".^8b4140":  // non-unique sig
+__thiscall void ShipSystem::CheckForRepower(ShipSystem *this);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int ShipSystem::NameToSystemId(const std::string& name);
+".^578d":  // non-unique sig
+__thiscall bool ShipSystem::DamageOverTime(ShipSystem *this, float unk);
+".^8b44":  // non-unique sig
+static cleanup __cdecl int ShipSystem::GetEngineDodgeFactor(int level);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::IonDamage(ShipSystem *this, int amount);
+".^578d":  // non-unique sig
+__thiscall bool ShipSystem::DecreasePower(ShipSystem *this, bool force);
+".^578d":  // non-unique sig
+__thiscall bool ShipSystem::IncreasePower(ShipSystem *this, int amount, bool force);
+".^578d":  // non-unique sig
+__thiscall bool ShipSystem::RawDecreasePower(ShipSystem *this);
+".^578d":  // non-unique sig
+__thiscall bool ShipSystem::RawIncreasePower(ShipSystem *this, int amount);
+".^8b":  // non-unique sig
+__thiscall void ShipSystem::CheckDlcEnabled(ShipSystem *this);
+".^f30f10":  // non-unique sig
+__thiscall void ShipSystem::SetRepairOverTime(ShipSystem *this, float val);
+".^f30f10":  // non-unique sig
+__thiscall void ShipSystem::SetDamageOverTime(ShipSystem *this, float val);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::SetDividePower(ShipSystem *this, int val);
+".^578d":  // non-unique sig
+__thiscall int ShipSystem::SetPowerLoss(ShipSystem *this, int power);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::SetPowerCap(ShipSystem *this, int cap);
+".^83b91c":  // non-unique sig
+__thiscall void ShipSystem::ClearStatus(ShipSystem *this);
+".^8b":  // non-unique sig
+__thiscall int ShipSystem::GetPowerLoss(ShipSystem *this);
+".^578d":  // non-unique sig
+__thiscall int ShipSystem::RenderPowerBoxes(ShipSystem *this, int x, int y, int width, int height, int gap, int heightMod, bool flash);
+".^8b":  // non-unique sig
+static cleanup __cdecl bool ShipSystem::IsSubsystem(int systemType);
+".^80b9":  // non-unique sig
+__thiscall void ShipSystem::StartingPowerUp1(ShipSystem *this);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::DowngradeSystem(ShipSystem *this);
+".^c781":  // non-unique sig
+__thiscall void ShipSystem::UnlockSystem(ShipSystem *this);
+".0f":  // non-unique sig
+__thiscall GL_Primitive *ShipSystem::GetSystemPrimitive(ShipSystem *this, int status, bool forPowerUI, bool selected);
+".8b":  // non-unique sig
+__thiscall bool ShipSystem::UpgradeSystem(ShipSystem *this, int amount);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::AddLock(ShipSystem *this, int lock);
+".^8b81":  // non-unique sig
+__thiscall void ShipSystem::UpdateLock(ShipSystem *this);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::LockSystem(ShipSystem *this, int lock);
+".^8b54":  // non-unique sig
+__thiscall TimerHelper ShipSystem::GetLockTimer(ShipSystem *this);
+".f3":  // non-unique sig
+__thiscall void ShipSystem::SetLockTimer(ShipSystem *this, float time);
+".^8b81":  // non-unique sig
+__thiscall int ShipSystem::GetLockCount(ShipSystem *this);
+".^8b":  // non-unique sig
+__thiscall bool ShipSystem::GetLocked(ShipSystem *this);
+".^8b":  // non-unique sig
+__thiscall void ShipSystem::SetActiveManned(ShipSystem *this, int val);
+".^8b41":  // non-unique sig
+__thiscall int ShipSystem::IsMannedBoost(ShipSystem *this);
+".^578d":  // non-unique sig
+__thiscall void ShipSystem::OnRenderFloor(ShipSystem *this);
+".^5589":  // non-unique sig
+__thiscall bool ShipSystem::BlockedBoosted(ShipSystem *this, bool countLimit);
+".^578d":  // non-unique sig
+__thiscall std::string ShipSystem::GetInteriorImageName(ShipSystem *this);
+".^0f":  // non-unique sig
+__thiscall bool ShipSystem::GetIonPulse(ShipSystem *this);
+".^c6":  // non-unique sig
+__thiscall void ShipSystem::TriggerIonPulse(ShipSystem *this);
+".^8b81":  // non-unique sig
+__thiscall int ShipSystem::GetPowerCap(ShipSystem *this);
+".^8b4148":  // non-unique sig
+__thiscall int ShipSystem::GetEffectivePower(ShipSystem *this);
+".^55":  // non-unique sig
+__thiscall void ShipSystem::LoadState(ShipSystem *this, int file);
+".^55":  // non-unique sig
+__thiscall void ShipSystem::SaveState(ShipSystem *this, int file);
+".^5531c0":  // non-unique sig
+__thiscall bool ShipSystem::PartialRepair(ShipSystem *this, float speed, bool autoRepair);
+".^578d81":  // non-unique sig
+__thiscall void ShipSystem::CheckForRepower1(ShipSystem *this);
+".578d":  // non-unique sig
+__thiscall void ShipSystem::RemoveBatteryPower(ShipSystem *this);
+".578d":  // non-unique sig
+__thiscall void ShipSystem::OnLoop(ShipSystem *this);
+".80":  // non-unique sig
+__thiscall void ShipSystem::SetBonusPower(ShipSystem *this, int amount, int permanentPower);
+".578d7c240883e4f0ff77fc5589e557565383":  // non-unique sig
+__thiscall void ShipSystem::CheckMaxPower(ShipSystem *this);
+".^578d7c240883e4f0ff77fc5589e557565383":  // non-unique sig
+__thiscall bool ShipSystem::ForceIncreasePower(ShipSystem *this, int amount);
+".^5589e557565389ce":  // non-unique sig
+__thiscall void ShipSystem::destructor(ShipSystem *this);
+".^8b01c6":  // non-unique sig
+__thiscall void ShipSystem::StopHacking(ShipSystem *this);
+// Folded with ShipSystem::StopHacking in the Windows builds
+declare __thiscall void ShipSystem::Jump(ShipSystem *this);
+".^8379":  // non-unique sig
+__thiscall void ShipSystem::OnRenderEffects(ShipSystem *this);
+".^f3c3":  // non-unique sig
+__thiscall void ShipSystem::OnRenderHighlight(ShipSystem *this);
+".^31":  // non-unique sig
+__thiscall bool ShipSystem::NeedsRepairing(ShipSystem *this);
+".578d7c240883e4f0ff77fc5589e557568d":  // non-unique sig
+__thiscall void ShipSystem::OnRender(ShipSystem *this);
+".5589e5538b":  // non-unique sig
+__thiscall bool ShipSystem::Functioning(ShipSystem *this);
+".55????????????????????83":  // non-unique sig
+static cleanup __cdecl int ShipSystem::RenderPowerBoxesPlain(int x, int y, int width, int height, int gap, int current, int temp, int max);
+".^578d7c240883e4f0ff77fc5589e557565383ec2c??????????00008b":  // non-unique sig
+__thiscall bool ShipSystem::ForceDecreasePower(ShipSystem *this, int powerLoss);
+".^~*e8(????????)89f1e8":  // non-unique sig
+__thiscall void ShipSystem::Restart(ShipSystem *this);
+".^~*890424e8(????????)89d983":  // non-unique sig
+__thiscall void ShipSystem::AddDamage(ShipSystem *this, int amount);
+".^~*e8(????????)2b":  // non-unique sig
+__thiscall int ShipSystem::GetMaxPower(ShipSystem *this);
+".8b91280100|.538b":  // non-unique sig
+__thiscall bool ShipSystem::Ioned(ShipSystem *this, int num);
+"578d7c240883e4f0ff77fc5589e557565389cb83ec2c8b410c|80b91801000000c7":  // unique sig
+__thiscall void ShipSystem::StartingPowerUp(ShipSystem *this);
+
+"!a1(b439????)89|!a1(????????)890424e8????f7ffe8????f7ff8b|!0c50f7ffa1(????????)":
+GL_Primitive** ShipSystem__glowBlue;
+"c7042400000000f30f11442404e8????????a1(????????)890424":
+GL_Primitive** ShipSystem__glowWhite;
+".!a1(????????)890424e8????f7ffe8????f7ff80|.!3ef7ffa3(????????)":
+GL_Primitive** ShipSystem__glowRed;
+
+"!00????a1(????????)??f0ffff":
+GL_Primitive** ShipSystem__manningOutline;
+"!(ac39????)bff0|.!ffa1(????????)bef0|.!dbf7ff83ec28a3(????????)":
+GL_Primitive** ShipSystem__manningWhite;
+"!00e9????ffffa1(????????)??e8":  // unique sig
+GL_Primitive** ShipSystem__manningGreen;
+".!1ce8??????ffa3(????????)":  // non-unique sig
+GL_Primitive** ShipSystem__manningYellow;
+
+"!a1(9c39????)e9|.!a3(????????)8b85f8feffff8d8d00ffffff83ec2839c87408890424e8????20000f28b5|.!d8f7ff83ec28a3(????????)":
+GL_Primitive** ShipSystem__manningBarOn;
+"!05(a039????)f3|!0484c0a1(????????)0f45|!4405(????????)f30f":  // unique sig
+GL_Primitive** ShipSystem__manningBarOff;
+"!(9839????)0f44|.!05(????????)f30f104dcc|.!a3(????????)8b85f8feffff3b859cfdffff7408890424e834":  // non-unique sig
+GL_Primitive** ShipSystem__manningBarIon;
+
+"!8b??(????????)83faff89":
+GL_Primitive** ShipSystem__lockBlue;
+".!8b??(????????)":  // non-unique sig
+GL_Primitive** ShipSystem__lockWhite;
+".!a1(????????)":  // non-unique sig
+GL_Primitive** ShipSystem__lockHack;
+
+"a1(????????)890424e8????????c744240800000000c74424040000c0c1c7042400000000":
+GL_Primitive** ShipSystem__sabotageImage;
+
+"!743ba1(????????)":
+GL_Primitive** ShipSystem__fireImage;
+
+
+struct ShipSystem
+{{
+	ShipSystem() { }
+
+	ShipSystem(int systemId, int roomId, int shipId, int startingPower)
+	{
+		this->constructor(systemId, roomId, shipId, startingPower);
+	}
+
+	void CompleteSave(int fd);
+	void CompleteLoad(int fd);
+}};

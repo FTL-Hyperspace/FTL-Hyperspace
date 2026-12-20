@@ -1,0 +1,68 @@
+"578d81e80000008d7c240883e4f0ff77fc5589e557565389ce":  // unique sig
+__thiscall void InfoBox::CreateTipBox(InfoBox *this);
+".578d":  // non-unique sig
+__thiscall void InfoBox::constructor(InfoBox *this);
+".57":  // non-unique sig
+__thiscall void InfoBox::CreateCustomWindow(InfoBox *this, bool primary, int height, int width);
+".55":  // non-unique sig
+__thiscall void InfoBox::ClearCustomBoxes(InfoBox *this);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int InfoBox::CalcCenterCountForSystem(int systemId, int maxPower);
+".5589":  // non-unique sig
+static cleanup __cdecl int InfoBox::CalcWidthForSystem(int systemId, int maxPower);
+".578d":  // non-unique sig
+__thiscall void InfoBox::SetBlueprint(InfoBox *this, const WeaponBlueprint* bp, int status, bool hasWeaponSystem, int yShift);
+".80b9":  // non-unique sig
+__thiscall void InfoBox::CreateTipBox1(InfoBox *this);
+".578d7c":  // non-unique sig
+__thiscall void InfoBox::SetBlueprint(InfoBox *this, const DroneBlueprint* bp, int status, bool hasDroneSystem, int yShift);
+".578d":  // non-unique sig
+__thiscall void InfoBox::SetBlueprint(InfoBox *this, const ItemBlueprint* bp);
+".57":  // non-unique sig
+__thiscall void InfoBox::SetBlueprint(InfoBox *this, const CrewBlueprint* bp, int yShift, bool detailedCrew);
+".578d":  // non-unique sig
+__thiscall void InfoBox::SetBlueprint(InfoBox *this, const AugmentBlueprint* bp);
+".57":  // non-unique sig
+__thiscall void InfoBox::Clear(InfoBox *this);
+".83":  // non-unique sig
+__thiscall bool InfoBox::IsEmpty(InfoBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cf":  // non-unique sig
+__thiscall int InfoBox::CalcBoxHeight(InfoBox *this);
+".578d":  // non-unique sig
+__thiscall void InfoBox::SetSystem(InfoBox *this, int systemId, int maxPower, int currentLevel, int upgrade, int yShift, int forceSystemWidth);
+".578d":  // non-unique sig
+__thiscall void InfoBox::SetSystem(InfoBox *this, ShipSystem *system, int upgrade, int yShift, int forceSystemWidth);
+".578d":  // non-unique sig
+__thiscall void InfoBox::SetDescription(InfoBox *this, Description *desc, int width, int height, InfoBox::ExpandDir dir);
+".57":  // non-unique sig
+__thiscall void InfoBox::SetText(InfoBox *this, const std::string& title, const std::string& text, int width, int height, InfoBox::ExpandDir dir);
+".5781":  // non-unique sig
+__thiscall void InfoBox::SetWarning(InfoBox *this, const std::string &text);
+".57":  // non-unique sig
+__thiscall void InfoBox::AddDroneIcon(InfoBox *this, const std::string &icon);
+".57":  // non-unique sig
+__thiscall void InfoBox::OnRender(InfoBox *this);
+"^*e8(????????)8b834802":  // non-unique sig
+__thiscall void InfoBox::destructor(InfoBox *this);
+
+".!05(????????)c39090909090f3":
+GL_Color *Global_InfoBox_detailsBarOn;
+"!05(????????)0f2805????????0f2905????????c39090909090f3":  // unique sig
+GL_Color *Global_InfoBox_detailsBarOff;
+
+
+struct InfoBox
+{{
+	InfoBox()
+	{
+		this->constructor();
+	}
+
+	enum ExpandDir
+	{
+	  EXPAND_UP = -1,
+	  EXPAND_NONE = 0,
+	  EXPAND_DOWN = 1,
+	};
+
+}};

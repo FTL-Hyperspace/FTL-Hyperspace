@@ -31,11 +31,11 @@ cleanup __amd64 Globals::Ellipse SpaceDrone::GetShieldShape(SpaceDrone *this); /
 ".f3c366666666662e0f1f840000000000488b07488b":  // unique sig
 cleanup __amd64 void SpaceDrone::MouseMove(SpaceDrone *this, int mX, int mY); // 00461000 DWARF original prototype
 ".554889f5534889fb4883ec084885f6744f":  // unique sig
-virtual cleanup __amd64 void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable *target);
+cleanup __amd64 void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable *target);
 ".660fd64760":  // unique sig
 cleanup __amd64 void SpaceDrone::SetCurrentLocation(SpaceDrone *this, Pointf loc); // 00461230 DWARF original prototype
 ".5589f5534889fb4883ec08488b07ff506084c074":  // unique sig
-virtual cleanup __amd64 void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
+cleanup __amd64 void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
 ".53488b074889fbff503884c075":  // unique sig
 cleanup __amd64 bool SpaceDrone::ValidTarget(SpaceDrone *this); // 004619d0 DWARF original prototype
 ".53488b074889fbff5060":  // unique sig
@@ -75,7 +75,7 @@ cleanup __amd64 void SpaceDrone::UpdatePoweredDown(SpaceDrone *this); // 0046656
 ".53488b4760":  // unique sig
 cleanup __amd64 void SpaceDrone::UpdateLocation(SpaceDrone *this); // 00467d00 DWARF original prototype
 ".415741564155415455534889fb4883ec68488b":  // unique sig
-virtual cleanup __amd64 Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
+cleanup __amd64 Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
 ".f3c3662e0f1f8400000000000f1f4000b801000000c3662e0f1f840000000000b8":  // unique sig
 cleanup __amd64 void SpaceDrone::PickDestination(SpaceDrone *this); // 00469750 DWARF original prototype
 ".b801000000c3662e0f1f840000000000b801000000c3662e0f1f84000000000031c0c3662e0f1f8400000000000f1f00f3":  // unique sig

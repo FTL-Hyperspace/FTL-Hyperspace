@@ -1,0 +1,42 @@
+"5589e556538b750889cbc7":  // unique sig
+__thiscall void ShipAI::constructor(ShipAI *this, bool player);
+".8b44":  // non-unique sig
+__thiscall void ShipAI::SetStalemate(ShipAI *this, bool stalemate);
+".f3":  // non-unique sig
+__thiscall bool ShipAI::GetStalemate(ShipAI *this);
+".55":  // non-unique sig
+__thiscall void ShipAI::Save(ShipAI *this, int fd);
+".55":  // non-unique sig
+__thiscall void ShipAI::Load(ShipAI *this, int fd);
+".57":  // non-unique sig
+__thiscall void ShipAI::OnInit(ShipAI *this, ShipManager *shipManager, int boardingAI);
+".90>??0f":  // non-unique sig
+__thiscall void ShipAI::SetEscapeTimer(ShipAI *this, float val);
+".57":  // non-unique sig
+__thiscall bool ShipAI::RequiredEvac(ShipAI *this);
+".8b??24":  // non-unique sig
+__thiscall void ShipAI::SetSurrenderThreshold(ShipAI *this, int amount);
+".8b":  // non-unique sig
+__thiscall void ShipAI::SetEscapeThreshold(ShipAI *this, int amount);
+".8b":  // non-unique sig
+__thiscall bool ShipAI::Surrender(ShipAI *this);
+".8b":  // non-unique sig
+__thiscall bool ShipAI::Escape(ShipAI *this);
+".80":  // non-unique sig
+__thiscall bool ShipAI::Escaped(ShipAI *this);
+".8b0180":  // non-unique sig
+__thiscall bool ShipAI::Destroyed(ShipAI *this);
+".57":  // non-unique sig
+__thiscall void ShipAI::SetEvacRequest(ShipAI *this, int val);
+".5783":  // non-unique sig
+__thiscall void ShipAI::SetEnemyShip(ShipAI *this, ShipManager *ship);
+".8b":  // non-unique sig
+__thiscall std::pair<int, int> ShipAI::GetTeleportCommand(ShipAI *this);
+".c681ec00000000c7|.660fef":  // non-unique sig
+__thiscall void ShipAI::RestartStalemate(ShipAI *this);
+".c6":  // non-unique sig
+__thiscall void ShipAI::CancelEscape(ShipAI *this);
+".57":  // non-unique sig
+__thiscall void ShipAI::CheckPowerLevels(ShipAI *this, bool hostile);
+".57":  // non-unique sig
+__thiscall void ShipAI::OnLoop(ShipAI *this, bool hostile);

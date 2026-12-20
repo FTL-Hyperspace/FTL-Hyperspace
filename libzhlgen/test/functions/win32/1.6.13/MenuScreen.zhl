@@ -1,0 +1,24 @@
+"c7816c03":  // unique sig
+__thiscall void MenuScreen::OnLoop(MenuScreen *this);
+".0f":  // non-unique sig
+__thiscall bool MenuScreen::KeyDown(MenuScreen *this, SDLKey sym);
+".5589e556538b":  // non-unique sig
+__thiscall int MenuScreen::GetCommand(MenuScreen *this);
+".578d":  // non-unique sig
+__thiscall void MenuScreen::constructor(MenuScreen *this);
+".^578d":  // non-unique sig
+__thiscall void MenuScreen::SetSaveEnabled(MenuScreen *this, bool val);
+".5589e5575653????????83":  // non-unique sig
+__thiscall void MenuScreen::destructor(MenuScreen *this);
+".57":  // non-unique sig
+__thiscall void MenuScreen::OnRender(MenuScreen *this);
+".578d":  // non-unique sig
+__thiscall void MenuScreen::MouseMove(MenuScreen *this, int mX, int mY);
+".578d":  // non-unique sig
+__thiscall void MenuScreen::MouseClick(MenuScreen *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall void MenuScreen::OnTouch(MenuScreen *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d":  // non-unique sig
+__thiscall void MenuScreen::Open(MenuScreen *this);
+".~*e8(????????)8d8e68":  // non-unique sig
+__thiscall void MenuScreen::OnLanguageChange(MenuScreen *this);

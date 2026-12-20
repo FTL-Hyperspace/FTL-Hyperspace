@@ -1425,7 +1425,7 @@ HOOK_METHOD_PRIORITY(MouseControl, RenderTooltip, 9999, (Point tooltipPoint, boo
     }
     if (scrollAmount != 0.f) CSurface::GL_Translate(0.f, -scrollAmount);
     if (!tooltipTitle.empty()) freetype::easy_printAutoNewlines(13, text_x, tooltipPoint.y + 13, width, tooltipTitle);
-#ifdef _WIN32
+#if FTL_VERSION_NUM < 10612 // 1.6.12 and above dropped MouseControl::tooltipFont
     freetype::easy_printAutoNewlines(tooltipFont, text_x, tooltipPoint.y + 11.f + mainText_yOffset, width, tooltip);
 #else
     freetype::easy_printAutoNewlines(tLib->currentLanguage == "ja" ? 10 : 12, text_x, tooltipPoint.y + 11.f + mainText_yOffset, width, tooltip);

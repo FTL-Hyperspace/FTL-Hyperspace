@@ -1,0 +1,11 @@
+"578d7c240883e4f0ff77fc5589e557565381ec??0100008b07898d??feffff8985??feffff8b4704c7":  // unique sig
+__thiscall Animation AnimationControl::GetAnimation(AnimationControl *this, const std::string& animName);
+".578d7c240883e4f0ff77fc5589e557565383ec??8b07":  // non-unique sig
+__thiscall WeaponAnimation AnimationControl::GetWeapon(AnimationControl *this, const std::string &weapon);
+".~*b9????????e8(????????)8b7dfc":  // non-unique sig
+__thiscall void AnimationControl::RenderWeaponIcon(AnimationControl *this, const std::string &weapon);
+".57b8":  // non-unique sig
+__thiscall void AnimationControl::ImportAnimations(AnimationControl *this, const std::string &filename);
+
+".!b9(????????)e8????fa":
+AnimationControl* Global_AnimationControl_Animations;

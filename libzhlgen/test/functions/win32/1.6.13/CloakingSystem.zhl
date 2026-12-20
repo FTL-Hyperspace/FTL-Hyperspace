@@ -1,0 +1,24 @@
+"5589e55389cb83e4f083ec108b810c020000c701????????c74108????????890424e8????????8b83d80100008d93e001000039d074??890424e8????????89d9e8????????8b":  // unique sig
+__thiscall void CloakingSystem::destructor(CloakingSystem *this);
+".578d":  // non-unique sig
+__thiscall void CloakingSystem::Jump(CloakingSystem *this);
+".578d":  // non-unique sig
+__thiscall void CloakingSystem::constructor(CloakingSystem *this, int type, int roomId, int shipId, int starting_power);
+".57":  // non-unique sig
+__thiscall void CloakingSystem::FiredWeapon(CloakingSystem *this);
+".55":  // non-unique sig
+__thiscall void CloakingSystem::Save(CloakingSystem *this, int fd);
+".57":  // non-unique sig
+__thiscall void CloakingSystem::Load(CloakingSystem *this, int fd);
+".57":  // non-unique sig
+__thiscall void CloakingSystem::ForceReady(CloakingSystem *this);
+".83":  // non-unique sig
+__thiscall float CloakingSystem::GetTimerProgress(CloakingSystem *this);
+".55":  // non-unique sig
+__thiscall bool CloakingSystem::Ready(CloakingSystem *this);
+".57":  // non-unique sig
+__thiscall void CloakingSystem::SetTurnedOn(CloakingSystem *this, bool val);
+".8b51":  // non-unique sig
+__thiscall void CloakingSystem::OnRenderFloor(CloakingSystem *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83":  // non-unique sig
+__thiscall void CloakingSystem::OnLoop(CloakingSystem *this);

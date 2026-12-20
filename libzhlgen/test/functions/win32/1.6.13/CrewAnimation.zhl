@@ -1,0 +1,70 @@
+"5731c08d7c240883e4f0ff77fc5589e557565389ce":  // unique sig
+__thiscall void CrewAnimation::SaveState(CrewAnimation *this, int fd);
+".57":  // non-unique sig
+__thiscall void CrewAnimation::LoadState(CrewAnimation *this, int fd);
+".578d7c240883e4f0ff77fc5589e5575389cb83ec108b41":  // non-unique sig
+__thiscall void CrewAnimation::StartTeleport(CrewAnimation *this);
+".57":  // non-unique sig
+__thiscall void CrewAnimation::StartTeleportArrive(CrewAnimation *this);
+".8b":  // non-unique sig
+__thiscall bool CrewAnimation::TeleportArrived(CrewAnimation *this);
+".8379":  // non-unique sig
+__thiscall bool CrewAnimation::Dead(CrewAnimation *this);
+".57":  // non-unique sig
+__thiscall void CrewAnimation::RenderIcon(CrewAnimation *this, bool border);
+".5589":  // non-unique sig
+__thiscall void CrewAnimation::RenderTarget(CrewAnimation *this);
+".83":  // non-unique sig
+__thiscall float CrewAnimation::GetDamageDone(CrewAnimation *this);
+".57":  // non-unique sig
+__thiscall void CrewAnimation::SetPosition(CrewAnimation *this, int x, int y);
+".~*890424e8(????????)8b??8801":  // non-unique sig
+__thiscall void CrewAnimation::OnUpdate(CrewAnimation *this, Pointf position, bool moving, bool fighting, bool repairing, bool dying, bool onFire);
+".8b44":  // non-unique sig
+__thiscall void CrewAnimation::SetDirection(CrewAnimation *this, int dir);
+".55":  // non-unique sig
+__thiscall void CrewAnimation::SetDirection(CrewAnimation *this, Pointf newPosition, Pointf goal);
+".578d7c240883e4f0ff77fc5589e557568d":  // non-unique sig
+__thiscall void CrewAnimation::SetupStrips(CrewAnimation *this);
+".5589":  // non-unique sig
+__thiscall void CrewAnimation::SetMale(CrewAnimation *this, bool male);
+".57":  // non-unique sig
+__thiscall void CrewAnimation::SetLayers(CrewAnimation *this, std::vector<GL_Color> *layers);
+".00>578d7c240883e4f0ff77fc5589????????????????????????????8b":  // non-unique sig
+__thiscall void CrewAnimation::OnInit(CrewAnimation *this, const std::string& name, Pointf position, bool enemy);
+".578d":  // non-unique sig
+__thiscall void CrewAnimation::constructor(CrewAnimation *this, int shipId, const std::string& race, Pointf unk, bool hostile);
+"8b81c009":  // unique sig
+__thiscall void CrewAnimation::UpdateShooting(CrewAnimation *this);
+
+
+".!c700(????????)8b80c8":
+vtable VTableSig_CrewAnimation;
+__thiscall void CrewAnimation::destructor(CrewAnimation *this);
+[2]:
+__thiscall void CrewAnimation::OnRender(CrewAnimation *this, float scale, int selectedState, bool outlineOnly);
+__thiscall void CrewAnimation::OnRenderProps(CrewAnimation *this);
+__thiscall void CrewAnimation::OnUpdateEffects(CrewAnimation *this);
+__thiscall void CrewAnimation::UpdateFiring(CrewAnimation *this);
+__thiscall void CrewAnimation::UpdateShooting1(CrewAnimation *this);
+__thiscall bool CrewAnimation::FireShot(CrewAnimation *this);
+__thiscall int CrewAnimation::GetFiringFrame(CrewAnimation *this);
+__thiscall std::string CrewAnimation::GetShootingSound(CrewAnimation *this);
+__thiscall std::string CrewAnimation::GetDeathSound(CrewAnimation *this);
+__thiscall void CrewAnimation::Restart(CrewAnimation *this);
+__thiscall bool CrewAnimation::CustomDeath(CrewAnimation *this);
+
+struct CrewAnimation
+{{
+	CrewAnimation()
+	{
+	}
+
+	CrewAnimation(int _shipId, const std::string& _race, Pointf _unk, char _hostile)
+	{
+		this->constructor(_shipId, _race, _unk, _hostile);
+	}
+
+	bool _HS_CustomDeath();
+
+}};

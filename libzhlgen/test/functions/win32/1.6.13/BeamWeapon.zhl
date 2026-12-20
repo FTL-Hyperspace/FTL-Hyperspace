@@ -1,0 +1,39 @@
+"5589e556538b5d0889ce83e4f08b0389":  // unique sig
+__thiscall void BeamWeapon::SetMovingTarget(BeamWeapon *this, Targetable *target);
+".57":  // non-unique sig
+__thiscall void BeamWeapon::SaveProjectile(BeamWeapon *this, int fd);
+".57":  // non-unique sig
+__thiscall void BeamWeapon::LoadProjectile(BeamWeapon *this, int fd);
+".55":  // non-unique sig
+__thiscall bool BeamWeapon::Dead(BeamWeapon *this);
+".57":  // non-unique sig
+__thiscall void BeamWeapon::OnRenderSpecific(BeamWeapon *this, int spaceId);
+".578d":  // non-unique sig
+__thiscall void BeamWeapon::constructor(BeamWeapon *this, Pointf _position, int _ownerId, int _targetId, Pointf _target, Pointf _target2, int _length, Targetable *_targetable, float heading);
+".578d":  // non-unique sig
+__thiscall void BeamWeapon::constructor(BeamWeapon *this, BeamWeapon *beam);
+".80":  // non-unique sig
+__thiscall void BeamWeapon::OnUpdate(BeamWeapon *this);
+".578d":  // non-unique sig
+__thiscall void BeamWeapon::CollisionCheck(BeamWeapon *this, Collideable *other);
+"^578d7c240883e4f0ff77fc5589e5575389cb8d490483ec10c741fc00000000f30f1005????????f30f11442404f30f110424e8????????c7430c00000000c743100000000083ec088d65f889d85b5f5d8d67f85fc24c009090909090909090908b":  // non-unique sig
+__thiscall CollisionResponse BeamWeapon::CollisionMoving(BeamWeapon *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+".8b":  // non-unique sig
+__thiscall void BeamWeapon::SetWeaponAnimation(BeamWeapon *this, WeaponAnimation *animation);
+".f3":  // non-unique sig
+__thiscall void BeamWeapon::EnterDestinationSpace(BeamWeapon *this);
+".b8":  // non-unique sig
+__thiscall int BeamWeapon::GetType(BeamWeapon *this);
+".c39090909090>5589c8|.9090909090909090909090>55":  // non-unique sig
+__thiscall void BeamWeapon::destructor(BeamWeapon *this);
+".^5589":  // non-unique sig
+__thiscall void BeamWeapon::destructor2(BeamWeapon *this); // D0 destructor
+
+
+struct BeamWeapon
+{{
+	BeamWeapon(Pointf _position, int _ownerId, int _targetId, Pointf _target, Pointf _target2, int _length, Targetable *_targetable, float _heading = 0.0f)
+	{
+		this->constructor(_position, _ownerId, _targetId, _target, _target2, _length, _targetable, _heading);
+	}
+}};

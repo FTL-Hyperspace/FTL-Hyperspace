@@ -1,0 +1,44 @@
+"578d7c240883e4f0ff77fc5589e557565389cb81ec8c0000008079":  // unique sig
+__thiscall void WarningMessage::RenderWithAlpha(WarningMessage *this, float alpha);
+".00>57??????????????????????????????89":  // non-unique sig
+__thiscall void WarningMessage::constructor(WarningMessage *this);
+".57":  // non-unique sig
+__thiscall void WarningMessage::InitImage(WarningMessage *this, const std::string& imageName, Point position, float time, bool flash);
+".57":  // non-unique sig
+__thiscall void WarningMessage::InitText(WarningMessage *this, const TextString& text, Point position, float time, GL_Color textColor, bool centerText, bool flash);
+".57":  // non-unique sig
+__thiscall void WarningMessage::OnLoop(WarningMessage *this);
+".80":  // non-unique sig
+__thiscall void WarningMessage::OnRender(WarningMessage *this);
+".578d":  // non-unique sig
+__thiscall void WarningMessage::SetImage(WarningMessage *this, const std::string& imageName);
+".57":  // non-unique sig
+__thiscall void WarningMessage::SetText(WarningMessage *this, const TextString& text);
+".578d":  // non-unique sig
+__thiscall void WarningMessage::SetText(WarningMessage *this, const TextString& text, GL_Color textColor);
+".578d":  // non-unique sig
+__thiscall void WarningMessage::SetPosition(WarningMessage *this, Point position);
+".57":  // non-unique sig
+__thiscall void WarningMessage::SetLoop(WarningMessage *this, bool loop);
+".57":  // non-unique sig
+__thiscall void WarningMessage::SetSound(WarningMessage *this, const std::string& sound);
+".8b":  // non-unique sig
+__thiscall void WarningMessage::SetWarningLine(WarningMessage *this, bool enable);
+".80":  // non-unique sig
+__thiscall void WarningMessage::Start(WarningMessage *this);
+"^558d91d000":  // non-unique sig
+__thiscall void WarningMessage::destructor(WarningMessage *this);
+
+
+struct WarningMessage
+{{
+	WarningMessage()
+	{
+		this->constructor();
+	}
+
+	inline void Stop()
+	{
+		tracker.Stop(false);
+	}
+}};

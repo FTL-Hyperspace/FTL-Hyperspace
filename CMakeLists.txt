@@ -122,7 +122,7 @@ file(GLOB_RECURSE HS_SOURCES CONFIGURE_DEPENDS
 )
 
 # Placed explicitly below
-list(FILTER HS_SOURCES EXCLUDE REGEX "/src/(zhl/|main\\.cpp$)")
+list(FILTER HS_SOURCES EXCLUDE REGEX "/src/(zhl/|loader/|main\\.cpp$)")
 
 # Hooking engine
 file(GLOB ZHL_SOURCES CONFIGURE_DEPENDS
@@ -150,6 +150,19 @@ file(GLOB LUA_SOURCES CONFIGURE_DEPENDS
 # Enable testing - controlled by ENABLE_TESTING option
 option(ENABLE_TESTING "Enable Hyperspace automated testing" OFF)
 
+# The FTL version to build for, code checks it as a number: 1.6.13 is 10613, #if FTL_VERSION_NUM >= 10613
+set(FTL_VERSION "" CACHE STRING "FTL version to build for")
+if(NOT FTL_VERSION MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
+    message(FATAL_ERROR "Set FTL_VERSION, e.g. -DFTL_VERSION=1.6.13")
+endif()
+math(EXPR FTL_VERSION_NUM "${CMAKE_MATCH_1} * 10000 + ${CMAKE_MATCH_2} * 100 + ${CMAKE_MATCH_3}")
+set(FTL_KNOWN_VERSIONS 1.6.9 1.6.12 1.6.13)
+if(NOT FTL_VERSION IN_LIST FTL_KNOWN_VERSIONS)
+    message(WARNING "FTL ${FTL_VERSION} is not a known version, known are 1.6.9, 1.6.12 and 1.6.13")
+endif()
+target_compile_definitions(Hyperspace PRIVATE FTL_VERSION_NUM=${FTL_VERSION_NUM})
+set(FTLGAME_CPP generated/FTLGame${FTLGAME_PLATFORM}.cpp)
+
 if(ENABLE_TESTING)
     # Automatically include all test files recursively
     file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS
@@ -168,7 +181,7 @@ target_sources(
 
     # Hook definitions for this platform
     generated/FTLGame${FTLGAME_PLATFORM}.h
-    generated/FTLGame${FTLGAME_PLATFORM}.cpp
+    ${FTLGAME_CPP}
 
     # Test sources first (if enabled) - ensures TestScript hooks into the game loop first
     ${TEST_SOURCES}
@@ -231,17 +244,20 @@ if(UNIX)
         set(name_suffix "x86")
     endif()
 
-    if(STEAM_1_6_13_BUILD)
-        target_compile_definitions(Hyperspace PRIVATE STEAM_1_6_13_BUILD)
-        set_target_properties(Hyperspace PROPERTIES OUTPUT_NAME "Hyperspace.1.6.13.${name_suffix}")
-    else()
-        set_target_properties(Hyperspace PROPERTIES OUTPUT_NAME "Hyperspace.1.6.12.${name_suffix}")
-    endif()
+    set_target_properties(Hyperspace PROPERTIES OUTPUT_NAME "Hyperspace.${FTL_VERSION}.${name_suffix}")
 elseif(WIN32)
     # OpenGL, just raw OpenGL goodness
     target_link_libraries(Hyperspace PRIVATE OpenGL::GL)
 
     target_compile_definitions(Hyperspace PRIVATE BUILD_DLL)
+
+    # Strip symbols from releas builds
+    target_link_options(Hyperspace PRIVATE $<$<CONFIG:Release>:-s>)
+
+    # Builds from 1.6.12+ have naming parity with Linux & macOS. 1.6.9 stays Hyperspace.dll
+    if(FTL_VERSION_NUM GREATER_EQUAL 10612)
+        set_target_properties(Hyperspace PROPERTIES OUTPUT_NAME "Hyperspace.${FTL_VERSION}.x86")
+    endif()
 endif()
 
 # Discord Rich Presence, on by default on Windows

@@ -1504,7 +1504,10 @@ struct OptionsScreen
   ControlsScreen controls;
   TextButton closeButton;
   TextButton wipeProfileButton;
-  STEAM1613OPTIONSSCREENADDITIONS_TYPE STEAM1613OPTIONSSCREENADDITONS_NAME;
+#if FTL_VERSION_NUM >= 10613
+  bool showSyncAchievements;
+  TextButton syncAchievementsButton;
+#endif
   int choiceFullscreen;
   int choiceVSync;
   int choiceFrameLimit;
@@ -1530,7 +1533,7 @@ struct OptionsScreen
 struct CreditScreen
 {
   float scroll;
-  //float scrollSpeed; // This exists on Linux
+  float scrollSpeed; // new in 1.6.12
   std__string shipName;
   std__string crewString;
   float pausing;
@@ -1540,8 +1543,6 @@ struct CreditScreen
   int touchesDown;
   double touchDownTime;
   float skipMessageTimer;
-  char gap5C[3]; // This is writing some crap outside of the CreditScreen struct! Could be dangerous, this doesn't exist on Linux?
-  char _unk; // This doesn't exist
 };
 
 /* 474 */
@@ -1580,7 +1581,9 @@ struct MainMenu
   bool bChangedLogin;
   std__vector_12CrewMemberZ1 testCrew;
   bool bChangedScreen;
-  char gap34A4[7];
+#if FTL_VERSION_NUM >= 10613
+  bool bSyncScreen; // new in 1.6.13
+#endif
   std__string error;
 };
 
@@ -6003,6 +6006,9 @@ struct SettingValues
   int dialogKeys;
   bool logging;
   bool bShowChangelog;
+#if FTL_VERSION_NUM >= 10613
+  bool bShowSyncAchievements; // new in 1.6.13
+#endif
   int loadingSaveVersion;
   bool achPopups;
   bool vsync;

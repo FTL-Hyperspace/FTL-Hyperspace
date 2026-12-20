@@ -1,0 +1,14 @@
+
+"!c7>06(????????)????????????????4628":
+vtable VTableSig_RockAlien;
+__thiscall void RockAlien::destructor(RockAlien *this);
+[32]:
+__thiscall bool RockAlien::CanBurn(RockAlien *this);
+__thiscall int RockAlien::GetMaxHealth(RockAlien *this);
+[37]:
+__thiscall bool RockAlien::FireFightingSoundEffect(RockAlien *this);
+__thiscall std::string RockAlien::GetUniqueRepairing(RockAlien *this);
+[40]:
+__thiscall float RockAlien::GetMoveSpeedMultipler(RockAlien *this);
+[45]:
+__thiscall float RockAlien::GetFireRepairMultiplier(RockAlien *this);

@@ -1,0 +1,36 @@
+"578d7c240883e4f0ff77fc5589e557565389ce81ec9c0000008b39":  // unique sig
+__thiscall std::string TextLibrary::FormatText<TextString>(TextLibrary *this, const std::string &name, TextString *param_2);
+".5783c1308d7c240883e4f0ff77fc5589e55783ec148b07890424e8????????8b7dfc83ec04c98d67f85fc204009066908d":  // non-unique sig
+noHook void TextLibrary::SetLanguage(TextLibrary *this, const std::string &language);
+".578d":  // non-unique sig
+__thiscall void TextLibrary::Clear(TextLibrary *this);
+".57b8":  // non-unique sig
+__thiscall void TextLibrary::LoadText(TextLibrary *this, const std::string &data, const std::string &filename);
+".^578d":  // non-unique sig
+__thiscall std::string TextLibrary::GetText(TextLibrary *this, const std::string& name, const std::string& lang);
+"^578d7c240883e4f0ff77fc5589e55756538d45":  // non-unique sig
+__thiscall std::string TextLibrary::FormatText<std::string_>(TextLibrary *this, const std::string &name);
+".578d":  // non-unique sig
+__thiscall std::string TextLibrary::FormatText<float>(TextLibrary *this, const std::string &name);
+".57":  // non-unique sig
+__thiscall std::string TextLibrary::FormatText<int>(TextLibrary *this, const std::string &name);
+".578d":  // non-unique sig
+__thiscall std::string TextLibrary::DoFormatText<std::string_>(TextLibrary *this, int index, const std::string &text, const std::string &v);
+".578d":  // non-unique sig
+__thiscall std::string TextLibrary::DoFormatText<float>(TextLibrary *this, int index, const std::string &text, float v);
+".578d":  // non-unique sig
+__thiscall std::string TextLibrary::DoFormatText<int>(TextLibrary *this, int index, const std::string &text, int v);
+
+
+struct TextLibrary
+{{
+	std::string GetText(const std::string& name)
+	{
+        return TextLibrary::GetText(name, currentLanguage);
+	}
+
+	void SetLanguage(const std::string &language)
+	{
+		currentLanguage = language;
+	}
+}};

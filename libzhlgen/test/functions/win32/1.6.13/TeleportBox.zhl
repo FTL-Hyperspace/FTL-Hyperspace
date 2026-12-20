@@ -1,0 +1,25 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec4c80b9b002":  // unique sig
+__thiscall bool TeleportBox::MouseClick(TeleportBox *this, bool force);
+".578d7c240883e4f0ff77fc5589f889e55756538d":  // non-unique sig
+__thiscall void TeleportBox::KeyDown(TeleportBox *this, SDLKey key_sym, bool shift);
+".578d7c240883e4f0ff77fc5589e557565389cb81":  // non-unique sig
+__thiscall void TeleportBox::constructor(TeleportBox *this, Point pos, TeleportSystem* sys);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec6c8b078b????8b57????????????????????89":  // non-unique sig
+__thiscall void TeleportBox::OnTouch(TeleportBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec??0f":  // non-unique sig
+__thiscall void TeleportBox::OnRender(TeleportBox *this, bool ignoreStatus);
+".578d7c240883e4f0ff77fc5589e557565389cb81ec8c0000008b378b7f04893424897c2404e8????????8b":  // non-unique sig
+__thiscall void TeleportBox::MouseMove(TeleportBox *this, int mX, int mY);
+"!^b801000000c390909090909090909090558d91b8":  // non-unique sig
+__thiscall bool TeleportBox::HasButton(TeleportBox *this);
+".558d":  // non-unique sig
+__thiscall void TeleportBox::destructor(TeleportBox *this);
+
+
+struct TeleportBox
+{{
+	TeleportBox(Point pos, TeleportSystem* sys)
+	{
+		this->constructor(pos, sys);
+	}
+}};

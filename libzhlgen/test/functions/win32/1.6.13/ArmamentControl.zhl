@@ -1,0 +1,76 @@
+"^8b44240488415c":  // non-unique sig
+__thiscall void ArmamentControl::SetOpen(ArmamentControl *this, bool open);
+".f3":  // non-unique sig
+__thiscall void ArmamentControl::OnCleanup(ArmamentControl *this);
+".^f3":  // non-unique sig
+__thiscall void ArmamentControl::Close(ArmamentControl *this);
+".^578d":  // non-unique sig
+__thiscall ArmamentBox *ArmamentControl::CreateArmamentBox(ArmamentControl *this, Point loc);
+".^31":  // non-unique sig
+__thiscall int ArmamentControl::NumArmamentSlots(ArmamentControl *this);
+".57":  // non-unique sig
+__thiscall Point ArmamentControl::ArmamentBoxOrigin(ArmamentControl *this);
+".^c2":  // non-unique sig
+__thiscall void ArmamentControl::DeselectArmament(ArmamentControl *this, unsigned int i);
+".^c2":  // non-unique sig
+__thiscall void ArmamentControl::SelectArmament(ArmamentControl *this, unsigned int i);
+".^f3":  // non-unique sig
+__thiscall void ArmamentControl::RenderWarnings(ArmamentControl *this);
+".^31":  // non-unique sig
+__thiscall SDLKey ArmamentControl::ArmamentHotkey(ArmamentControl *this, unsigned int i);
+".^c2":  // non-unique sig
+__thiscall void ArmamentControl::SwapArmaments(ArmamentControl *this, unsigned int a, unsigned int b);
+".^8d":  // non-unique sig
+__thiscall TextString ArmamentControl::HolderLabel(ArmamentControl *this);
+".^0f":  // non-unique sig
+__thiscall bool ArmamentControl::IsDragging(ArmamentControl *this);
+"538b5910":  // unique sig
+__thiscall bool ArmamentControl::IsAnyTouchTooltipOpen(ArmamentControl *this);
+".56":  // non-unique sig
+__thiscall bool ArmamentControl::IsAnyTouchTooltipActive(ArmamentControl *this);
+".57":  // non-unique sig
+__thiscall void ArmamentControl::LinkShip(ArmamentControl *this, ShipManager *ship);
+".^5589":  // non-unique sig
+__thiscall void ArmamentControl::SetPosition(ArmamentControl *this, Point loc);
+".^55":  // non-unique sig
+__thiscall void ArmamentControl::CreateSmallBoxes(ArmamentControl *this);
+".^55":  // non-unique sig
+__thiscall void ArmamentControl::OnLanguageChange(ArmamentControl *this);
+".^578d":  // non-unique sig
+__thiscall void ArmamentControl::CreateHolderTab(ArmamentControl *this);
+".^55":  // non-unique sig
+__thiscall void ArmamentControl::ClearArmamentBoxes(ArmamentControl *this);
+".^578d":  // non-unique sig
+__thiscall int ArmamentControl::GetSelectedSlot(ArmamentControl *this);
+".^578d":  // non-unique sig
+__thiscall bool ArmamentControl::IsTouchInHitBox(ArmamentControl *this, int x, int y);
+".^578d":  // non-unique sig
+__thiscall bool ArmamentControl::Dragging(ArmamentControl *this);
+".^57??????????????????????????????89":  // non-unique sig
+__thiscall void ArmamentControl::constructor(ArmamentControl *this, int systemId);
+".^578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall void ArmamentControl::OnRender(ArmamentControl *this, bool front);
+".^5589e557565383":  // non-unique sig
+__thiscall void ArmamentControl::destructor(ArmamentControl *this);
+".^8b51":  // non-unique sig
+__thiscall void ArmamentControl::RButton(ArmamentControl *this, int mX, int mY, bool shift);
+".^8079":  // non-unique sig
+__thiscall void ArmamentControl::RenderDragging(ArmamentControl *this);
+".^5789":  // non-unique sig
+__thiscall void ArmamentControl::RenderTouchTooltips(ArmamentControl *this, bool unk); // bool parameter (unnamed in DWARF) since 1.6.12
+".^578d":  // non-unique sig
+__thiscall void ArmamentControl::Restart(ArmamentControl *this);
+".5789ca":  // non-unique sig
+__thiscall bool ArmamentControl::OnTouch(ArmamentControl *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall void ArmamentControl::MouseMove(ArmamentControl *this, int mX, int mY);
+".^5589e55789":  // non-unique sig
+__thiscall bool ArmamentControl::LButton(ArmamentControl *this, int mX, int mY, bool shift);
+".^578d":  // non-unique sig
+__thiscall bool ArmamentControl::KeyDown(ArmamentControl *this, SDLKey key);
+".578d7c240883e4f0ff77fc5589e557565389??83ec1c":  // non-unique sig
+__thiscall void ArmamentControl::RenderLabels(ArmamentControl *this);
+".578d":  // non-unique sig
+__thiscall bool ArmamentControl::LButtonUp(ArmamentControl *this, int mX, int mY, bool shift);
+".^~*e8(????????)80bba2":  // non-unique sig
+__thiscall void ArmamentControl::OnLoop(ArmamentControl *this);

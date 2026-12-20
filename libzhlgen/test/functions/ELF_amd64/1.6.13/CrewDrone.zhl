@@ -9,7 +9,7 @@ cleanup __amd64 void CrewDrone::SetInstantPowered(CrewDrone *this); // 00434df0 
 ".41544084f65589":  // unique sig
 cleanup __amd64 void CrewDrone::SetPowered(CrewDrone *this, bool powered); // 00434e80 DWARF original prototype
 "!.41564155415455488daf48":  // unique sig
-virtual cleanup __amd64 void CrewDrone::OnLoop(CrewDrone *this);
+cleanup __amd64 void CrewDrone::OnLoop(CrewDrone *this);
 "!.41544989f449c1fc20554889f5534889fb8b":  // unique sig
 cleanup __amd64 void CrewDrone::SetWorldLocation(CrewDrone *this, Point p); // 00435290 DWARF original prototype
 ".5589f5534889fb4883ec084084":  // unique sig
@@ -71,7 +71,7 @@ cleanup __amd64 bool CrewDrone::GetIntruder(CrewDrone *this); // 0043bee0 DWARF 
 ".80bf60070000007507":  // unique sig
 cleanup __amd64 bool CrewDrone::Functional(CrewDrone *this); // 0043bf10 DWARF original prototype
 ".8b57084889f8":  // unique sig
-virtual cleanup __amd64 bool CrewDrone::ProvidesVision(CrewDrone *this);
+cleanup __amd64 bool CrewDrone::ProvidesVision(CrewDrone *this);
 "!.c3662e0f1f8400000000000f1f4400004881":  // non-unique sig
 noHook __amd64 bool CrewDrone::__DO_NOT_HOOK_43c3d0(CrewDrone *this); // 0043c3d0
 "!.c3662e0f1f8400000000000f1f4400004881":  // non-unique sig

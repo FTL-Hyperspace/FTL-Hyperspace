@@ -1,0 +1,29 @@
+"558b8950":  // unique sig
+__thiscall int CloakingBox::GetCooldownLevel(CloakingBox *this);
+".5589e553":  // non-unique sig
+__thiscall float CloakingBox::GetCooldownFraction(CloakingBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec1c":  // non-unique sig
+__thiscall void CloakingBox::OnRender(CloakingBox *this, bool ignoreStatus);
+".0000>55":  // non-unique sig
+__thiscall void CloakingBox::destructor(CloakingBox *this);
+".578d7c240883e4f0ff77fc5589e5575389cb83ec10":  // non-unique sig
+__thiscall bool CloakingBox::MouseClick(CloakingBox *this, bool force);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec4c8b":  // non-unique sig
+__thiscall void CloakingBox::OnTouch(CloakingBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall void CloakingBox::KeyDown(CloakingBox *this, SDLKey key_sym, bool shift);
+".578d7c240883e4f0ff77fc5589e557565389cb81ec8c":  // non-unique sig
+__thiscall void CloakingBox::MouseMove(CloakingBox *this, int mX, int mY);
+".578d7c240883e4f0ff77fc5589f889e557565389cf8d75d0|.b600000000>57":  // non-unique sig
+__thiscall void CloakingBox::constructor(CloakingBox *this, Point pos, CloakingSystem* sys);
+"^b801000000c3909090909090909090905531":  // non-unique sig
+__thiscall bool CloakingBox::HasButton(CloakingBox *this);
+
+
+struct CloakingBox
+{{
+	CloakingBox(Point pos, CloakingSystem* sys)
+	{
+		this->constructor(pos, sys);
+	}
+}};

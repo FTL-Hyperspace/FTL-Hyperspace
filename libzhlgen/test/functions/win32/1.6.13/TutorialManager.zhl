@@ -1,0 +1,59 @@
+"578d7c240883e4f0ff77fc5589e5575389cb8d490483ec20c6|578d7c240883e4f0ff77fc5589e557565389cb8d49048db3":  // unique sig
+__thiscall void TutorialManager::constructor(TutorialManager *this);
+".0f":  // non-unique sig
+__thiscall bool TutorialManager::Running(TutorialManager *this);
+".8b":  // non-unique sig
+__thiscall void TutorialManager::LinkMap(TutorialManager *this, StarMap *map);
+"!.57":  // non-unique sig
+__thiscall void TutorialManager::UpdateDescBox(TutorialManager *this, const std::string &text);
+".c20400>":  // non-unique sig
+__thiscall LocationEvent *TutorialManager::GetEvent(TutorialManager *this);
+".0f":  // non-unique sig
+__thiscall bool TutorialManager::QuitTutorial(TutorialManager *this);
+".80":  // non-unique sig
+__thiscall void TutorialManager::Stop(TutorialManager *this);
+".f3":  // non-unique sig
+__thiscall void TutorialManager::OnLanguageChange(TutorialManager *this);
+"^~*890424e8(????????)89c38b45c88d":  // non-unique sig
+__thiscall bool TutorialManager::IsStateBefore(TutorialManager *this, const std::string &state);
+".5789":  // non-unique sig
+__thiscall int TutorialManager::StateValue(TutorialManager *this, const std::string &state);
+".578d":  // non-unique sig
+__thiscall bool TutorialManager::IsState(TutorialManager *this, const std::string &state);
+".57ba":  // non-unique sig
+__thiscall bool TutorialManager::AllowJumping(TutorialManager *this);
+".~*b9????????e8(????????)0fb6c0":  // non-unique sig
+__thiscall bool TutorialManager::AllowUpgrades(TutorialManager *this);
+"8a90>578d|2600>578d7c240883e4f0ff77fc5589e557565383ec5c8b07":  // unique sig
+__thiscall bool TutorialManager::IsStateAfter(TutorialManager *this, const std::string &state);
+"578d81f8|5789c88d9034":  // unique sig
+__thiscall bool TutorialManager::CheckState(TutorialManager *this);
+".578d":  // non-unique sig
+__thiscall void TutorialManager::AdvanceState(TutorialManager *this);
+"!578d??f800":  // non-unique sig
+noHook void TutorialManager::__DO_NOT_HOOK_4149e0(); // anchor before TutorialManager::AdvanceState1
+"!.29f8ffff8d|!.6b????e888|!.00e9a4":  // non-unique sig
+noHook void TutorialManager::__DO_NOT_HOOK_415fd0(); // anchor before TutorialManager::AdvanceState1
+".57":  // non-unique sig
+__thiscall void TutorialManager::AdvanceState1(TutorialManager *this);
+".80390075":  // non-unique sig
+__thiscall void TutorialManager::OnLoop(TutorialManager *this);
+".~*e8(????????)84c00f85????????e9????????89":  // non-unique sig
+__thiscall bool TutorialManager::MouseClick(TutorialManager *this);
+"57b87c0101008d7c240883e4f0ff77fc5589e5575653e8??????008d|57b86c":  // unique sig
+__thiscall void TutorialManager::LoadTutorial(TutorialManager *this);
+".578d":  // non-unique sig
+__thiscall void TutorialManager::OnInit(TutorialManager *this, ShipManager *ship, CommandGui *gui, CrewControl *crewControl, Upgrades *upgradesScreen, CombatControl *combatControl, SystemControl *sysControl, TabbedWindow *unk);
+".578d":  // non-unique sig
+__thiscall void TutorialManager::Start(TutorialManager *this);
+".578d7c240883e4f0ff77fc5589e557565389??83":  // non-unique sig
+__thiscall void TutorialManager::destructor(TutorialManager *this);
+".8039":  // non-unique sig
+__thiscall void TutorialManager::OnRender(TutorialManager *this);
+".2600>57":  // non-unique sig
+__thiscall void TutorialManager::MouseMove(TutorialManager *this, int mX, int mY);
+".578d":  // non-unique sig
+__thiscall bool TutorialManager::OnTouch(TutorialManager *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+
+"!b9(????????)e8????????84c075??8b4b08":
+TutorialManager* Global_TutorialManager_Tutorial;

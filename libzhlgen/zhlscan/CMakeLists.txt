@@ -60,7 +60,12 @@ function(add_definitions_module platform generated_source target_bits)
     add_library(${name} MODULE ${HYPERSPACE_ROOT}/${generated_source} ${MODULE_SOURCES})
     add_dependencies(${name} hs_zhl)
     set_target_properties(${name} PROPERTIES PREFIX lib SUFFIX .so CXX_VISIBILITY_PRESET hidden)
-    target_compile_definitions(${name} PRIVATE ZHL_OFFLINE_SCAN ZHL_TARGET_BITS=${target_bits})
+    if(name STREQUAL "ftlgame-win32-1.6.9")
+        set(ftl_version_num 10609)
+    else()
+        set(ftl_version_num 10613)
+    endif()
+    target_compile_definitions(${name} PRIVATE ZHL_OFFLINE_SCAN ZHL_TARGET_BITS=${target_bits} FTL_VERSION_NUM=${ftl_version_num})
     target_include_directories(${name} PRIVATE
         ${HYPERSPACE_ROOT}/src/zhl
         ${HYPERSPACE_ROOT}/src
@@ -70,12 +75,20 @@ function(add_definitions_module platform generated_source target_bits)
     # The generated headers use uint8_t without including <cstdint>; libc++ provides it
     # transitively, libstdc++ does not.
     target_compile_options(${name} PRIVATE -w -include cstdint)
+    # FTLGameWin32.cpp contains 32-bit inline asm in naked wrappers that can't assemble in 64-bit mode.
+    if(platform STREQUAL "win32")
+        target_compile_options(${name} PRIVATE "-D__asm__(...)=")
+        if(NOT WIN32)
+            target_include_directories(${name} PRIVATE stubs)
+        endif()
+    endif()
 endfunction()
 
 add_definitions_module(darwin  generated/FTLGameMacOSAMD64.cpp 64)
 add_definitions_module(linux64 generated/FTLGameELF64.cpp      64)
 add_definitions_module(linux32 generated/FTLGameELF32.cpp      32)
 add_definitions_module(win32   generated/FTLGameWin32.cpp      32)
+add_definitions_module(win32   generated/FTLGameWin32.cpp      32 1.6.9)
 
 # When a preserved generated source is present, build a second definitions
 # module so verify_sigs.py can scan the old and current ZHL sets independently.
@@ -90,18 +103,4 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/old_zhl_cpp/FTLGameELF32.cpp)
 endif()
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/old_zhl_cpp/FTLGameWin32.cpp)
     add_definitions_module(win32   libzhlgen/zhlscan/old_zhl_cpp/FTLGameWin32.cpp      32 old)
-endif()
-
-# FTLGameWin32.cpp contains 32-bit inline asm in naked wrappers that cannot
-# assemble in 64-bit mode; compile it out. Off Windows it also needs
-# <windows.h>/<io.h> stand-ins.
-target_compile_options(ftlgame-win32 PRIVATE "-D__asm__(...)=")
-if(TARGET ftlgame-win32-old)
-    target_compile_options(ftlgame-win32-old PRIVATE "-D__asm__(...)=")
-endif()
-if(NOT WIN32)
-    target_include_directories(ftlgame-win32 PRIVATE stubs)
-    if(TARGET ftlgame-win32-old)
-        target_include_directories(ftlgame-win32-old PRIVATE stubs)
-    endif()
 endif()

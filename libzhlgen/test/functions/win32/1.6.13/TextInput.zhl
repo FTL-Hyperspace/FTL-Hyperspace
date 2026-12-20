@@ -1,0 +1,42 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec3c8b078b4f08":  // unique sig
+__thiscall void TextInput::constructor(TextInput *this, int maxChars, TextInput::AllowedCharType allowedCharType, const std::string& prompt);
+".5789":  // non-unique sig
+__thiscall std::string TextInput::GetUTF8(TextInput *this, int start, int end);
+".578d":  // non-unique sig
+__thiscall void TextInput::OnRender(TextInput *this, int font, Point pos);
+".5589":  // non-unique sig
+__thiscall void TextInput::OnLoop(TextInput *this);
+".80":  // non-unique sig
+__thiscall void TextInput::OnTextEvent(TextInput *this, CEvent::TextEvent event);
+".0fb6":  // non-unique sig
+__thiscall bool TextInput::GetActive(TextInput *this);
+".57":  // non-unique sig
+__thiscall std::string TextInput::GetText(TextInput *this);
+".57":  // non-unique sig
+__thiscall void TextInput::Start(TextInput *this);
+".55c6":  // non-unique sig
+__thiscall void TextInput::Stop(TextInput *this);
+".57":  // non-unique sig
+__thiscall int TextInput::SetText(TextInput *this, const std::string& text);
+".80":  // non-unique sig
+__thiscall void TextInput::OnTextInput(TextInput *this, int asciiChar);
+
+
+struct TextInput depends (CEvent)
+{{
+	enum AllowedCharType
+	{
+	  ALLOW_ASCII = 0x0,
+	  ALLOW_LANGUAGE = 0x1,
+	  ALLOW_ANY = 0x2,
+	};
+
+	TextInput()
+	{
+	}
+
+	TextInput(int maxChars, TextInput::AllowedCharType allowedCharType, const std::string& prompt)
+	{
+		this->constructor(maxChars, allowedCharType, prompt);
+	};
+}};

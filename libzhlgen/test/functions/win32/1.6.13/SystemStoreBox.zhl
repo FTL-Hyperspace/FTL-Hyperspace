@@ -1,0 +1,40 @@
+"8b8190010000c3":  // unique sig
+__thiscall int SystemStoreBox::GetExtraData(SystemStoreBox *this);
+".8b9138":  // unique sig
+__thiscall bool SystemStoreBox::CanHold(SystemStoreBox *this);
+".578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void SystemStoreBox::SetExtraData(SystemStoreBox *this, int droneChoice);
+".578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void SystemStoreBox::Activate(SystemStoreBox *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall int SystemStoreBox::SetInfoBox(SystemStoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+".578d7c240883e4f0ff77fc5589e557565389cb81":  // non-unique sig
+__thiscall void SystemStoreBox::constructor(SystemStoreBox *this, ShipManager *shopper, Equipment *equip, int sys);
+".578d7c240883e4f0ff77fc5589e557565389cb8d75d883ec4ce8f2":  // non-unique sig
+__thiscall void SystemStoreBox::Purchase(SystemStoreBox *this);
+".578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void SystemStoreBox::Confirm(SystemStoreBox *this, bool val);
+".5731c0":  // non-unique sig
+__thiscall void SystemStoreBox::OnLoop(SystemStoreBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec5c":  // non-unique sig
+__thiscall void SystemStoreBox::MouseMove(SystemStoreBox *this, int mX, int mY);
+"^578d41088d7c240883e4f0ff77fc5589e557565389??83ec2c":  // non-unique sig
+__thiscall TextString SystemStoreBox::GetConfirmText(SystemStoreBox *this);
+".0fb681":  // non-unique sig
+__thiscall bool SystemStoreBox::RequiresConfirm(SystemStoreBox *this);
+".909090909090909090>55":  // non-unique sig
+__thiscall void SystemStoreBox::destructor(SystemStoreBox *this);
+
+
+struct SystemStoreBox
+{{
+	SystemStoreBox(ShipManager *_shopper, Equipment *_equip, int _sys)
+	{
+		this->constructor(_shopper, _equip, _sys);
+	}
+
+	SystemStoreBox()
+	{
+		StoreBox::constructor("storeUI/store_buy_crew", nullptr, nullptr);
+	}
+}};

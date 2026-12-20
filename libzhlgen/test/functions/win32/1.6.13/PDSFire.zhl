@@ -1,0 +1,28 @@
+"*e8(????????)b876":  // unique sig
+__thiscall void PDSFire::constructor(PDSFire *this, Point pos, int destinationSpace, Pointf destination);
+
+
+".!5c030000c701(????????)":
+vtable VTableSig_PDSFire;
+__thiscall void PDSFire::destructor(PDSFire *this);
+__thiscall void PDSFire::destructor2(PDSFire *this); // D0 destructor
+[2]:
+__thiscall CollisionResponse PDSFire::CollisionMoving(PDSFire *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+[14]:
+__thiscall void PDSFire::OnRenderSpecific(PDSFire *this, int spaceId);
+__thiscall void PDSFire::CollisionCheck(PDSFire *this, Collideable *other);
+__thiscall void PDSFire::OnUpdate(PDSFire *this);
+[27]:
+__thiscall int PDSFire::ForceRenderLayer(PDSFire *this);
+[29]:
+__thiscall void PDSFire::SaveProjectile(PDSFire *this, int fd);
+__thiscall void PDSFire::LoadProjectile(PDSFire *this, int fd);
+__thiscall int PDSFire::GetType(PDSFire *this);
+
+struct PDSFire
+{{
+	PDSFire(Point pos, int destinationSpace, Pointf destination)
+	{
+		this->constructor(pos, destinationSpace, destination);
+	}
+}};

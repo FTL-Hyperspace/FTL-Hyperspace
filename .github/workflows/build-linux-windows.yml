@@ -26,4 +26,6 @@ jobs:
           name: hyperspace-binary
           path: |
             build-*/Hyperspace.dll
+            build-*/Hyperspace.*.x86.dll
+            build-*/xinput1_4.dll
             build-*/Hyperspace.*.so

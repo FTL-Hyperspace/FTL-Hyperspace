@@ -4,11 +4,3 @@ cleanup __cdecl void OptionsScreen::Open(OptionsScreen *this, bool mainMenu);
 cleanup __cdecl void OptionsScreen::OnLoop(OptionsScreen *this);
 ".5557565383ec6c8b9c2480000000????????c70424":
 cleanup __cdecl void OptionsScreen::OnInit(OptionsScreen *this);
-
-
-struct OptionsScreen {{
-    struct Steam1613OptionsScreenStructAdditions {
-        bool showSyncAchievements;
-        TextButton syncAchievementsButton;
-    };
-}};

@@ -1,0 +1,32 @@
+"f3c38db426000000008dbc27000000008b4424048b10":  // unique sig
+__thiscall void GenericButton::destructor(GenericButton *this);
+".8b":  // non-unique sig
+__thiscall void GenericButton::SetHitBox(GenericButton *this, const Globals::Rect *box);
+".c6":  // non-unique sig
+__thiscall void GenericButton::Reset(GenericButton *this);
+".55":  // non-unique sig
+__thiscall void GenericButton::SetLocation(GenericButton *this, Point pos);
+".8b":  // non-unique sig
+__thiscall void GenericButton::SetActive(GenericButton *this, bool active);
+".5583":  // non-unique sig
+__thiscall void GenericButton::OnLoop(GenericButton *this);
+".57":  // non-unique sig
+__thiscall void GenericButton::MouseMove(GenericButton *this, int x, int y, bool silent);
+".5589":  // non-unique sig
+__thiscall bool GenericButton::OnTouch(GenericButton *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".2c0090908db42600000000>|.578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void GenericButton::constructor(GenericButton *this);
+"^f3c39090909090909090909090909090f3c39090909090909090909090909090f3c39090909090909090909090909090f3c3909090909090909090909090909055":  // non-unique sig
+__thiscall void GenericButton::OnRightClick(GenericButton *this);
+".f3":  // non-unique sig
+__thiscall void GenericButton::ResetPrimitives(GenericButton *this);
+".f3":  // non-unique sig
+__thiscall void GenericButton::OnClick(GenericButton *this);
+".f3":  // non-unique sig
+__thiscall void GenericButton::OnRender(GenericButton *this);
+
+
+struct GenericButton
+{{
+    inline bool Hovering() {return bActive && bHover;}
+}};

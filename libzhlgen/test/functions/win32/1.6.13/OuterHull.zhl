@@ -1,0 +1,12 @@
+"*8b0c9a83c301e8(????????)8b5620":  // unique sig
+__thiscall void OuterHull::OnLoop(OuterHull *this);
+".^578d7c":  // non-unique sig
+__thiscall void OuterHull::OnRender(OuterHull *this);
+".^578d7c":  // non-unique sig
+__thiscall void OuterHull::constructor(OuterHull *this, int shipId);
+
+"!a8010000c701(????????)89":
+vtable VTable_OuterHull; //Within OuterHull constructor at 00617e90
+__thiscall void OuterHull::destructor(OuterHull *this);
+[16]:
+__thiscall void OuterHull::SetDamage(OuterHull *this, float diff);

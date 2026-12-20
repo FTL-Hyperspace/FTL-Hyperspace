@@ -1,0 +1,31 @@
+"578d7c240883e4f0ff77fc5589e55756538d5dd081":  // unique sig
+__thiscall void WindowFrame::constructor(WindowFrame *this, int x, int y, int w, int h);
+".5589":  // non-unique sig
+__thiscall void WindowFrame::destructor(WindowFrame *this);
+".55":  // non-unique sig
+__thiscall void WindowFrame::Draw(WindowFrame *this, int x, int y);
+".55":  // non-unique sig
+__thiscall void WindowFrame::Draw(WindowFrame *this, int stencilBits);
+".55":  // non-unique sig
+__thiscall void WindowFrame::DrawMask(WindowFrame *this, int unk);
+".55":  // non-unique sig
+__thiscall void WindowFrame::DrawBackground(WindowFrame *this, int stencilBits);
+".55":  // non-unique sig
+__thiscall void WindowFrame::DrawOutline(WindowFrame *this);
+".8d4c":  // non-unique sig
+static cleanup __cdecl void WindowFrame::Draw(int x, int y, int w, int h, int stencilBits);
+
+
+struct WindowFrame
+{{
+	WindowFrame(int _x, int _y, int _w, int _h)
+	{
+		this->constructor(_x, _y, _w, _h);
+	}
+
+	~WindowFrame()
+	{
+		this->destructor();
+	}
+
+}};

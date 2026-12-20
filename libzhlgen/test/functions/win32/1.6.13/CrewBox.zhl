@@ -1,0 +1,49 @@
+"5589e5530f|0fb6416884c07408":  // unique sig
+__thiscall bool CrewBox::MouseClick(CrewBox *this);
+".5557":  // non-unique sig
+__thiscall CrewMember *CrewBox::GetSelected(CrewBox *this, int x, int y, int width, int height);
+".57":  // non-unique sig
+__thiscall void CrewBox::OnRenderSkillLevel(CrewBox *this);
+".578d":  // non-unique sig
+__thiscall void CrewBox::RenderIcon(CrewBox *this);
+".578d":  // non-unique sig
+__thiscall void CrewBox::RenderLabels(CrewBox *this);
+".80":  // non-unique sig
+__thiscall void CrewBox::RenderCloneDying(CrewBox *this);
+".57":  // non-unique sig
+__thiscall void CrewBox::constructor(CrewBox *this, Point pos, CrewMember *crew, int number);
+".5589":  // non-unique sig
+__thiscall void CrewBox::destructor(CrewBox *this);
+".57":  // non-unique sig
+__thiscall void CrewBox::OnLoop(CrewBox *this, bool selected);
+".578d7c":  // non-unique sig
+__thiscall void CrewBox::OnTouch(CrewBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall CrewMember *CrewBox::GetSelected(CrewBox *this, int mouseX, int mouseY);
+".578d":  // non-unique sig
+__thiscall void CrewBox::OnRender(CrewBox *this);
+".^~*e8(????????)8d42":  // non-unique sig
+__thiscall Point CrewBox::GetBottomRight(CrewBox *this);
+
+
+struct CrewBox
+{{
+	CrewBox(Point pos_, CrewMember *crew_, int number_)
+	{
+		this->constructor(pos_, crew_, number_);
+	}
+
+	void DestroyCustom();
+
+	~CrewBox()
+	{
+		// redefined to avoid double destroy
+		DestroyCustom();
+		CSurface::GL_DestroyPrimitive(boxBackground);
+		CSurface::GL_DestroyPrimitive(boxOutline);
+		CSurface::GL_DestroyPrimitive(skillBoxBackground);
+		CSurface::GL_DestroyPrimitive(skillBoxOutline);
+		CSurface::GL_DestroyPrimitive(cooldownBar);
+		CSurface::GL_DestroyPrimitive(healthBar);
+	}
+}};

@@ -1,0 +1,23 @@
+"b8ffffffffc38d76008dbc2700000000d9e8d9e0c3908d76008dbc2700000000b8":  // unique sig
+__thiscall int CloneBox::GetCooldownLevel(CloneBox *this);
+".d9":  // non-unique sig
+__thiscall float CloneBox::GetCooldownFraction(CloneBox *this);
+".55":  // non-unique sig
+__thiscall void CloneBox::destructor(CloneBox *this);
+".57":  // non-unique sig
+__thiscall int CloneBox::GetHeightModifier(CloneBox* this);
+".5589e55389cb83e4f083ec10c7":  // non-unique sig
+__thiscall void CloneBox::destructor1(CloneBox *this);
+".578d7c240883e4f0ff77fc5589e5575653??????????????????????8b":  // non-unique sig
+__thiscall void CloneBox::constructor(CloneBox *this, Point pos, CloneSystem* sys);
+".578d7c240883e4f0ff77fc5589e557565389??81":  // non-unique sig
+__thiscall void CloneBox::OnRender(CloneBox *this, bool ignoreStatus);
+
+
+struct CloneBox
+{{
+	CloneBox(Point pos, CloneSystem* sys)
+	{
+		this->constructor(pos, sys);
+	}
+}};

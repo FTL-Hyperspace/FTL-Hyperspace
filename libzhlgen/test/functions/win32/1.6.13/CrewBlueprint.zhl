@@ -1,0 +1,32 @@
+"*8d??d4891424e8(????????)8b":  // unique sig
+static cleanup __cdecl std::string CrewBlueprint::ShortenName(const std::string &name);
+".^578d7c240883e4f0ff77fc5589fa":  // non-unique sig
+__thiscall void CrewBlueprint::RandomSkills(CrewBlueprint *this, int worldLevel);
+".^5566":  // non-unique sig
+__thiscall void CrewBlueprint::RenderSkillIcon(CrewBlueprint *this, int x, int y, int skill);
+".5766":  // non-unique sig
+__thiscall void CrewBlueprint::RenderSkill(CrewBlueprint *this, int x, int y, int length, int height, int skill);
+".^8b542404":  // non-unique sig
+__thiscall GL_Color CrewBlueprint::GetCurrentSkillColor(CrewBlueprint *this, int skill);
+".^578d7c":  // non-unique sig
+__thiscall void CrewBlueprint::constructor(CrewBlueprint *this);
+".^5589":  // non-unique sig
+__thiscall void CrewBlueprint::ChooseColors(CrewBlueprint *this);
+".^8d4c240483e4f0ff71fc5589e553":  // non-unique sig
+static cleanup __cdecl std::string CrewBlueprint::skillToString(int skill);
+"~*e8(????????)8b8eb007000083":  // unique sig
+__thiscall void CrewBlueprint::constructor(CrewBlueprint *this, CrewBlueprint ** param_1);
+
+
+".!07(????????)83ec08":
+vtable VTableSig_CrewBlueprint;
+__thiscall void CrewBlueprint::destructor(CrewBlueprint *this);
+[2]:
+__thiscall void CrewBlueprint::RenderIcon(CrewBlueprint *this, float opacity);
+[4]:
+__thiscall std::string CrewBlueprint::GetNameShort(CrewBlueprint* this);
+__thiscall int CrewBlueprint::GetType(CrewBlueprint *this);
+
+struct CrewBlueprint
+{{
+}};

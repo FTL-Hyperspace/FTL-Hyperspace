@@ -1,0 +1,27 @@
+"80b988060000007509":  // unique sig
+__thiscall void CrewCustomizeBox::CheckContents(CrewCustomizeBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb81ec9c":  // non-unique sig
+__thiscall void CrewCustomizeBox::MouseClick(CrewCustomizeBox *this);
+".578d":  // non-unique sig
+__thiscall bool CrewCustomizeBox::ContainsPoint(CrewCustomizeBox *this, int x, int y);
+".578d7c240883e4f0ff77fc5589f889e557565389cb81":  // non-unique sig
+__thiscall void CrewCustomizeBox::constructor(CrewCustomizeBox *this, Point location, ShipManager *shipManager, int slot);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void CrewCustomizeBox::OnTouch(CrewCustomizeBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".^5731":  // non-unique sig
+__thiscall void CrewCustomizeBox::MouseMove(CrewCustomizeBox *this, int mX, int mY);
+".5589e553":  // non-unique sig
+__thiscall void CrewCustomizeBox::destructor(CrewCustomizeBox *this);
+".578d":  // non-unique sig
+__thiscall void CrewCustomizeBox::OnRender(CrewCustomizeBox *this, bool dragging);
+".578d":  // non-unique sig
+__thiscall void CrewCustomizeBox::SetCustomizeMode(CrewCustomizeBox *this, Point location);
+
+
+struct CrewCustomizeBox
+{{
+	CrewCustomizeBox(Point location, ShipManager *shipManager, int slot)
+    {
+        this->constructor(location, shipManager, slot);
+    }
+}};

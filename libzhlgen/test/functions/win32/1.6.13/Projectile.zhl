@@ -1,0 +1,77 @@
+"578d7c240883e4f0ff77fc5589e557565389ce83c10483":  // unique sig
+__thiscall CollisionResponse Projectile::CollisionMoving(Projectile *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+".578d":  // non-unique sig
+__thiscall void Projectile::ComputeHeading(Projectile *this);
+".5589e553":  // non-unique sig
+__thiscall void Projectile::EnterDestinationSpace(Projectile *this);
+".80b9b0000000000f85f3|.57":  // non-unique sig
+__thiscall void Projectile::OnUpdate1(Projectile *this);
+"0fb6417c84c075":  // unique sig
+__thiscall bool Projectile::Dead(Projectile *this);
+".~*893424e8(????????)83":  // non-unique sig
+__thiscall void Projectile::LoadProjectile(Projectile *this, int fd);
+".80b9b0000000000f85":  // non-unique sig
+__thiscall void Projectile::OnUpdate(Projectile *this);
+".578d7c240883e4f0ff77fc5589e557565389??81":  // non-unique sig
+__thiscall void Projectile::CollisionCheck(Projectile *this, Collideable *other);
+".^~*e8(????????)0fb686a0":  // non-unique sig
+__thiscall void Projectile::SaveProjectile(Projectile *this, int fd);
+".578d7c240883e4f0ff77fc5589e557565389??81ec??01":  // non-unique sig
+__thiscall void Projectile::constructor(Projectile *this, Pointf position, int ownerId, int targetId, Pointf target);
+".57":  // non-unique sig
+__thiscall void Projectile::Initialize(Projectile *this, const WeaponBlueprint& bp);
+".578d7c":  // non-unique sig
+__thiscall void Projectile::Initialize(Projectile *this, const std::string &blueprint);
+".578d":  // non-unique sig
+__thiscall bool Projectile::AtTarget(Projectile *this);
+".55":  // non-unique sig
+__thiscall void Projectile::SetTarget(Projectile *this, Pointf target);
+".0f":  // non-unique sig
+__thiscall bool Projectile::StartedDeath(Projectile *this);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf Projectile::RandomSidePoint(int side);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf Projectile::RandomSidePoint();
+".578d":  // non-unique sig
+__thiscall void Projectile::OnRender(Projectile *this, int spaceId);
+"^8b4130c39090909090909090909090908b":  // non-unique sig
+__thiscall int Projectile::GetOwnerId(Projectile *this);
+".8b":  // non-unique sig
+__thiscall int Projectile::GetSpaceId(Projectile *this);
+".0f":  // non-unique sig
+__thiscall bool Projectile::ValidTarget(Projectile *this);
+".c2":  // non-unique sig
+__thiscall void Projectile::SetMovingTarget(Projectile *this, Targetable *target);
+".b8":  // non-unique sig
+__thiscall int Projectile::ForceRenderLayer(Projectile *this);
+".c2":  // non-unique sig
+__thiscall void Projectile::OnRenderSpecific(Projectile *this, int spaceId);
+".c2":  // non-unique sig
+__thiscall void Projectile::SetWeaponAnimation(Projectile *this, WeaponAnimation *animation);
+".55":  // non-unique sig
+__thiscall Pointf Projectile::GetWorldCenterPoint(Projectile *this);
+".8b":  // non-unique sig
+__thiscall void Projectile::SetDestinationSpace(Projectile *this, int space);
+".55":  // non-unique sig
+__thiscall Pointf Projectile::GetRandomTargettingPoint(Projectile *this, bool valuable);
+".8b":  // non-unique sig
+__thiscall void Projectile::Kill(Projectile *this);
+".31":  // non-unique sig
+__thiscall int Projectile::GetType(Projectile *this);
+".c2":  // non-unique sig
+__thiscall void Projectile::SetSpin(Projectile *this, float spin);
+".55":  // non-unique sig
+__thiscall Pointf Projectile::GetSpeed(Projectile *this);
+".8b":  // non-unique sig
+__thiscall int Projectile::GetSelfId(Projectile *this);
+".8b":  // non-unique sig
+__thiscall void Projectile::SetDamage(Projectile *this, Damage damage);
+".909090>55":  // non-unique sig
+__thiscall void Projectile::destructor(Projectile *this);
+
+
+struct Projectile
+{{
+	void HS_OnUpdate();
+	void HS_CollisionCheck(Collideable *other);
+}};

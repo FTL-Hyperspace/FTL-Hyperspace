@@ -1,0 +1,85 @@
+// Re-Implement the entire class
+/*
+"":  // missing sig
+__thiscall bool CrewTarget::InsideRoom(CrewTarget *this, int roomId); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::MultiShots(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::ApplyDamage(CrewTarget *this, float damage); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::ExactTarget(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall int CrewTarget::GetPriority(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::ValidTarget(CrewTarget *this, int shipId); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall float CrewTarget::PositionShift(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::IsCrew(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::IsDrone(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall bool CrewTarget::IsCloned(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall void CrewTarget::destructor(CrewTarget *this); // MISSING DWARF original prototype
+"":  // missing sig
+__thiscall Point CrewTarget::GetPosition(CrewTarget *this); // MISSING DWARF original prototype
+*/
+
+
+struct CrewTarget depends (ShipObject)
+{{
+	ShipObject* GetShipObject()
+	{
+		return (ShipObject*)(this);
+	}
+
+	virtual ~CrewTarget()
+	{
+
+	}
+	virtual Point GetPosition()
+	{
+		return Point();
+	}
+	virtual float PositionShift()
+	{
+		return 0.f;
+	}
+	virtual bool InsideRoom(int roomId)
+	{
+		return false;
+	}
+	virtual bool ApplyDamage(float damage)
+	{
+		return true;
+	}
+	virtual int GetPriority()
+	{
+		return -1;
+	}
+	virtual bool ValidTarget(int shipId)
+	{
+		return false;
+	}
+	virtual bool MultiShots()
+	{
+		return false;
+	}
+	virtual bool ExactTarget()
+	{
+		return true;
+	}
+	virtual bool IsCrew()
+	{
+		return true;
+	}
+	virtual bool IsCloned()
+	{
+		return false;
+	}
+	virtual bool IsDrone()
+	{
+		return false;
+	}
+}};

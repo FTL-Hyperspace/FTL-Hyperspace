@@ -1,0 +1,39 @@
+// Chained with Global_AnimationControl_Animations
+"807910000f84??00000055":  // unique sig
+__thiscall void AnimationTracker::Update(AnimationTracker *this);
+".8b442404f3":  // non-unique sig
+__thiscall void AnimationTracker::SetLoop(AnimationTracker *this, bool loop, float loopDelay);
+".80":  // non-unique sig
+__thiscall void AnimationTracker::Stop(AnimationTracker *this, bool resetTime);
+".f3":  // non-unique sig
+__thiscall void AnimationTracker::Start(AnimationTracker *this, float time);
+".66":  // non-unique sig
+__thiscall void AnimationTracker::StartReverse(AnimationTracker *this, float time);
+".83":  // non-unique sig
+__thiscall float AnimationTracker::Progress(AnimationTracker *this, float speed);
+".f30f1041":  // non-unique sig
+__thiscall void AnimationTracker::SetProgress(AnimationTracker *this, float time);
+".55":  // non-unique sig
+__thiscall float AnimationTracker::GetAlphaLevel(AnimationTracker *this, bool reverse);
+"^5589e583e4f083ec10890c24e8????????c9c390909090909090909090909090f3c3909090909090909090909090909055":  // non-unique sig
+__thiscall void AnimationTracker::destructor(AnimationTracker *this);
+
+
+
+struct AnimationTracker
+{{
+	AnimationTracker()
+	{
+
+	}
+	void LoadState(int fd);
+	void SaveState(int fd);
+
+	//Restored inlined vanilla method
+	inline void SetCurrentTime(float newTime)
+	{
+		newTime = std::max(newTime, 0.f);
+		newTime = std::min(newTime, time);
+		current_time = newTime;
+	}
+}};

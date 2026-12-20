@@ -1,0 +1,21 @@
+"^31c0c390909090909090909090909090b803000000c39090909090909090909057":  // non-unique sig
+__thiscall int WeaponBlueprint::GetType(WeaponBlueprint *this);
+".^558d91e4":  // non-unique sig
+__thiscall void WeaponBlueprint::destructor(WeaponBlueprint *this);
+".^578d":  // non-unique sig
+__thiscall void WeaponBlueprint::constructor(WeaponBlueprint *this);
+".^578d7c240883e4f0ff77fc5589f889e557565381ec7c":  // non-unique sig
+__thiscall std::string WeaponBlueprint::GetDescription(WeaponBlueprint *this, bool tooltip);
+".^5781c16c":  // non-unique sig
+__thiscall Point WeaponBlueprint::GetDimensions(WeaponBlueprint *this);
+".^5781":  // non-unique sig
+__thiscall void WeaponBlueprint::RenderIcon(WeaponBlueprint *this, float scale);
+
+
+struct WeaponBlueprint
+{{
+	WeaponBlueprint()
+	{
+		this->constructor();
+	}
+}};

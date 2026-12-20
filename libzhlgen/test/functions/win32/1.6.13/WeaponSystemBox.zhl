@@ -1,0 +1,28 @@
+"578d7c240883e4f0ff77fc5589e5575389cb83ec108b078b57048b4f088b7f0cc7":  // unique sig
+__thiscall void WeaponSystemBox::constructor(WeaponSystemBox *this, Point pos, ShipSystem* sys, WeaponControl *weapCtrl);
+
+
+".!01(????????)85f6740f89f1e8????????893424e8????????8d8b04020000e8????????89d9e8????????89":
+vtable VTableSig_WeaponSystemBox;
+[1]:
+__thiscall void WeaponSystemBox::destructor(WeaponSystemBox *this);
+[3]:
+__thiscall bool WeaponSystemBox::HasButton(WeaponSystemBox *this);
+[6]:
+__thiscall void WeaponSystemBox::OnLoop(WeaponSystemBox *this);
+__thiscall void WeaponSystemBox::OnRender(WeaponSystemBox *this, bool ignoreStatus);
+[12]:
+__thiscall void WeaponSystemBox::OnTouch(WeaponSystemBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+[14]:
+__thiscall void WeaponSystemBox::CloseTapBox(WeaponSystemBox *this);
+__thiscall bool WeaponSystemBox::IsTouchTooltipOpen(WeaponSystemBox *this);
+__thiscall bool WeaponSystemBox::IsTouchTooltipActive(WeaponSystemBox *this);
+__thiscall void WeaponSystemBox::CloseTouchTooltip(WeaponSystemBox *this, bool immediate);
+
+struct WeaponSystemBox
+{{
+	WeaponSystemBox(Point pos, ShipSystem* sys, WeaponControl *weapCtrl)
+	{
+		this->constructor(pos, sys, weapCtrl);
+	}
+}};

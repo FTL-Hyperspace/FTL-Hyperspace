@@ -1,0 +1,20 @@
+"578d7c240883e4f0ff77fc5589f889e557565389??83ec??8b40":  // unique sig
+__thiscall void ExplosionAnimation::OnRender(ExplosionAnimation *this, Globals::Rect *shipRect, ImageDesc shipImage, GL_Primitive *shipImagePrimitive);
+".8b442404":  // non-unique sig
+__thiscall void ExplosionAnimation::SetJumpOut(ExplosionAnimation *this, bool val);
+".8b51":  // non-unique sig
+__thiscall void ExplosionAnimation::LoadGibs(ExplosionAnimation *this);
+".57??????????????????????????89":  // non-unique sig
+__thiscall ImageDesc ExplosionAnimation::GetFinalGib(ExplosionAnimation *this);
+".578d":  // non-unique sig
+__thiscall void ExplosionAnimation::OnRender1(ExplosionAnimation *this, Globals::Rect *shipRect, ImageDesc shipImage, GL_Primitive *shipImagePrimitive);
+".^578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall void ExplosionAnimation::Restart(ExplosionAnimation *this);
+".~*8dbde0fefeffe8(????????)8b85":  // non-unique sig
+__thiscall void ExplosionAnimation::OnInit(ExplosionAnimation *this, rapidxml::xml_node<char>* node, const std::string& name, Point glowOffset);
+
+".!ff(????????)c785f4":
+vtable VTableSig_ExplosionAnimation;
+__thiscall void ExplosionAnimation::destructor(ExplosionAnimation *this);
+[2]:
+__thiscall void ExplosionAnimation::Update(ExplosionAnimation *this);

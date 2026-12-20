@@ -1,0 +1,40 @@
+"5589e5538b5140":  // unique sig
+__thiscall void TabbedWindow::Close(TabbedWindow *this);
+".57":  // non-unique sig
+__thiscall bool TabbedWindow::KeyDown(TabbedWindow *this, SDLKey sym);
+".5589":  // non-unique sig
+__thiscall void TabbedWindow::ClearWindows(TabbedWindow *this);
+".53":  // non-unique sig
+__thiscall FocusWindow *TabbedWindow::GetWindow(TabbedWindow *this, int tab);
+".57":  // non-unique sig
+__thiscall void TabbedWindow::SetNewWindow(TabbedWindow *this, FocusWindow *window, int tab);
+".8b":  // non-unique sig
+__thiscall void TabbedWindow::SetBlockAccept(TabbedWindow *this, bool val);
+".57":  // non-unique sig
+__thiscall void TabbedWindow::SetTab(TabbedWindow *this, unsigned int tab);
+".8079040075":  // non-unique sig
+__thiscall void TabbedWindow::Open(TabbedWindow *this);
+".5589e557565389??83e4":  // non-unique sig
+__thiscall void TabbedWindow::destructor(TabbedWindow *this);
+".578d":  // non-unique sig
+__thiscall void TabbedWindow::AddWindow(TabbedWindow *this,const std::string& name,Button *button,FocusWindow *window);
+".578d":  // non-unique sig
+__thiscall void TabbedWindow::SetPosition(TabbedWindow *this, Point p);
+".57":  // non-unique sig
+__thiscall void TabbedWindow::constructor(TabbedWindow *this, int buttonType_, Point loc);
+".55":  // non-unique sig
+__thiscall void TabbedWindow::OnRender(TabbedWindow *this);
+".578d7c":  // non-unique sig
+__thiscall void TabbedWindow::MouseMove(TabbedWindow *this,int mX,int mY);
+".57":  // non-unique sig
+__thiscall void TabbedWindow::OnTouch(TabbedWindow *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d":  // non-unique sig
+__thiscall void TabbedWindow::OnLoop(TabbedWindow *this);
+".^578d7c240883e4f0ff77fc5589e557565389ce83ec2c":  // non-unique sig
+__thiscall void TabbedWindow::MouseClick(TabbedWindow *this, int mX, int mY);
+".^578d7c240883e4f0ff77fc5589e5575383":  // non-unique sig
+__thiscall bool TabbedWindow::KeyUp(TabbedWindow *this, SDLKey sym);
+".^578d":  // non-unique sig
+__thiscall void TabbedWindow::MouseUp(TabbedWindow *this, int mX, int mY);
+".^578d":  // non-unique sig
+__thiscall void TabbedWindow::MouseRightClick(TabbedWindow *this, int mX, int mY);

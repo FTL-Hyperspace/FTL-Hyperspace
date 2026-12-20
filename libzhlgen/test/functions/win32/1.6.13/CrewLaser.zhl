@@ -1,0 +1,16 @@
+"578d7c240883e4f0ff77fc5589e5575389cb83ec2080b9b0|578d7c240883e4f0ff77fc5589e5575389cb83ec4080b9b000000000f3":  // unique sig
+__thiscall void CrewLaser::OnUpdate(CrewLaser *this);
+".5766":  // non-unique sig
+__thiscall void CrewLaser::constructor(CrewLaser *this, Point pos, Pointf destination);
+".8b":  // non-unique sig
+__thiscall void CrewLaser::SetColor(CrewLaser *this, int r, int g, int b);
+".57":  // non-unique sig
+__thiscall void CrewLaser::OnRender(CrewLaser *this, GL_Color *color);
+"^558d915c":  // non-unique sig
+__thiscall void CrewLaser::destructor(CrewLaser *this);
+
+
+struct CrewLaser
+{{
+	CrewLaser(const CrewLaser&) = delete; // doesn't work, make compiler fail if we try
+}};

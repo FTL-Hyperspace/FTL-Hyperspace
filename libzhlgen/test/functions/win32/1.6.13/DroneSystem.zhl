@@ -1,0 +1,59 @@
+"8b4424048981f001000089":  // unique sig
+__thiscall void DroneSystem::ForceBatteryPower(DroneSystem *this, int val);
+".8b91":  // non-unique sig
+__thiscall void DroneSystem::ShipDestroyed(DroneSystem *this);
+".57":  // non-unique sig
+__thiscall bool DroneSystem::DePowerDrone(DroneSystem *this, Drone *drone, bool unk);
+".5589e5":  // non-unique sig
+__thiscall void DroneSystem::destructor(DroneSystem *this);
+".8b91c0":  // non-unique sig
+__thiscall void DroneSystem::Jump(DroneSystem *this);
+".8b91":  // non-unique sig
+__thiscall bool DroneSystem::ForceIncreasePower(DroneSystem *this, int amount);
+".578d":  // non-unique sig
+__thiscall void DroneSystem::constructor(DroneSystem *this, int roomId, int shipId, int starting_power, int slot_count);
+"~!fa83ec10c703(????????)":
+vtable VTableSig_DroneSystem;
+[41]:
+override __thiscall void DroneSystem::Restart(DroneSystem *this);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int DroneSystem::StringToDrone(std::string &name);
+".578d":  // non-unique sig
+__thiscall void DroneSystem::DroneRemoval(DroneSystem *this, Drone *drone);
+".56":  // non-unique sig
+__thiscall int DroneSystem::GetDroneValue(DroneSystem *this, int slot);
+".57":  // non-unique sig
+__thiscall Drone* DroneSystem::RemoveDrone(DroneSystem *this, int slot);
+".57":  // non-unique sig
+__thiscall void DroneSystem::CheckRecall(DroneSystem *this, Drone *drone, bool jumping);
+".578d":  // non-unique sig
+__thiscall bool DroneSystem::PowerDrone1(DroneSystem *this, Drone *drone, bool userDriven, bool force);
+".^53":  // non-unique sig
+__thiscall Drone *DroneSystem::GetDrone(DroneSystem *this, int slot);
+".8b":  // non-unique sig
+__thiscall void DroneSystem::ModifyDroneCount(DroneSystem *this, int amount);
+".5589e556":  // non-unique sig
+__thiscall void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
+".578d":  // non-unique sig
+__thiscall bool DroneSystem::DePowerDrone1(DroneSystem *this, Drone *drone, bool userDriven);
+".578d":  // non-unique sig
+__thiscall Drone *DroneSystem::AddDrone(DroneSystem *this, Drone *drone, int slot);
+".578d7c240883e4f0ff77fc5589e557565389cf":  // non-unique sig
+__thiscall void DroneSystem::OnLoop(DroneSystem *this);
+".578d":  // non-unique sig
+__thiscall void DroneSystem::CheckMaxPower(DroneSystem *this);
+".^*e8(????????)8d65":  // non-unique sig
+__thiscall void DroneSystem::UpdateBonusPower(DroneSystem *this);
+".^578d7c240883e4f0ff77fc5589e557565389??83ec2c8b??c4":  // non-unique sig
+__thiscall void DroneSystem::RemoveBatteryPower(DroneSystem *this);
+".^578d":  // non-unique sig
+__thiscall bool DroneSystem::PowerDrone(DroneSystem *this, Drone *drone, bool userDriven, bool force);
+".^578d7c240883e4f0ff77fc5589e557565383ec2c":  // non-unique sig
+__thiscall bool DroneSystem::ForceDecreasePower(DroneSystem *this, int amount);
+".^578d":  // non-unique sig
+__thiscall void DroneSystem::AddDamage(DroneSystem *this, int amount);
+".906690>":  // non-unique sig
+__thiscall void DroneSystem::SwapDrones(DroneSystem *this, int slot1, int slot2);
+// Calls ShipSystem::Jump, which is folded with ShipSystem::StopHacking in the Windows builds
+declare __thiscall void DroneSystem::Restart(DroneSystem *this);
+

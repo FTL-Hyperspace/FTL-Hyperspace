@@ -1,0 +1,28 @@
+"*89542404e8(????????)83ec1889":  // unique sig
+__thiscall void BombProjectile::constructor(BombProjectile *this, Pointf _position, int _ownerId, int _targetId, Pointf _target);
+
+
+".!020000c701(????????)":
+vtable VTableSig_BombProjectile;
+__thiscall void BombProjectile::destructor(BombProjectile *this);
+__thiscall void BombProjectile::destructor2(BombProjectile *this); // D0 destructor
+[2]:
+__thiscall CollisionResponse BombProjectile::CollisionMoving(BombProjectile *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+[11]:
+__thiscall int BombProjectile::GetOwnerId(BombProjectile *this);
+[14]:
+__thiscall void BombProjectile::OnRenderSpecific(BombProjectile *this, int spaceId);
+__thiscall void BombProjectile::CollisionCheck(BombProjectile *this, Collideable *other);
+__thiscall void BombProjectile::OnUpdate(BombProjectile *this);
+[29]:
+__thiscall void BombProjectile::SaveProjectile(BombProjectile *this, int fd);
+__thiscall void BombProjectile::LoadProjectile(BombProjectile *this, int fd);
+__thiscall int BombProjectile::GetType(BombProjectile *this);
+
+struct BombProjectile
+{{
+	BombProjectile(Pointf _position, int _ownerId, int _targetId, Pointf _target)
+	{
+		this->constructor(_position, _ownerId, _targetId, _target);
+	}
+}};

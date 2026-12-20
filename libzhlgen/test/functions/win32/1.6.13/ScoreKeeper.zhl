@@ -1,0 +1,103 @@
+"578d7c240883e4f0ff77fc5589e557565383ec5c8b37c7":  // unique sig
+__thiscall std::pair<int, int> ScoreKeeper::GetShipId(ScoreKeeper *this, const std::string& blueprintName);
+".578d":  // non-unique sig
+__thiscall std::string ScoreKeeper::GetShipBlueprint(ScoreKeeper *this, int index);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::SaveGame(ScoreKeeper *this, int fd);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::LoadGame(ScoreKeeper *this, int fd);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::RenderTopScores(ScoreKeeper *this, const std::vector<TopScore>& topScoreList, Point position, int newHighScore);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::UpdateCrewStat(ScoreKeeper *this, SCrewStats *crewmember);
+".57":  // non-unique sig
+__thiscall bool ScoreKeeper::GetShipUnlocked(ScoreKeeper *this, int shipId, int shipVariant);
+".5589":  // non-unique sig
+__thiscall void ScoreKeeper::LoadVersionOne(ScoreKeeper *this, int fd);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::SetShipName(ScoreKeeper *this, const std::string &name);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::SetShipBlueprint(ScoreKeeper *this, const std::string &blueprint);
+".8b":  // non-unique sig
+__thiscall void ScoreKeeper::SetSector(ScoreKeeper *this, int sector);
+".8b":  // non-unique sig
+__thiscall void ScoreKeeper::SetVictory(ScoreKeeper *this, bool victory);
+".55":  // non-unique sig
+__thiscall void ScoreKeeper::AddStat(ScoreKeeper *this, int stat, int amount);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::AddDefeatedShips(ScoreKeeper *this);
+".5589":  // non-unique sig
+__thiscall void ScoreKeeper::AddExploredLocations(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::AddScrapCollected(ScoreKeeper *this, int scrap);
+".5589":  // non-unique sig
+__thiscall void ScoreKeeper::AddCrew(ScoreKeeper *this);
+".55":  // non-unique sig
+__thiscall void ScoreKeeper::Reset(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::SaveScores(ScoreKeeper *this, int file, std::vector<TopScore>& topScores);
+".8b91":  // non-unique sig
+__thiscall int ScoreKeeper::GetTopScore(ScoreKeeper *this);
+".8b":  // non-unique sig
+__thiscall int ScoreKeeper::CalculateSectorScore(ScoreKeeper *this);
+".a1":  // non-unique sig
+__thiscall int ScoreKeeper::CalculateScore(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall int ScoreKeeper::AddTopScore(ScoreKeeper *this, TopScore& score, std::vector<TopScore>& topScoreList);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::AddTopScore(ScoreKeeper *this, TopScore& topScore, int type);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::AddTopScore(ScoreKeeper *this, TopScore *score, int type);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::LoadVersionTwo(ScoreKeeper *this, int fd);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::Save(ScoreKeeper *this, bool newHighScore);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::WipeProfile(ScoreKeeper *this, bool permanent);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::UnlockShip(ScoreKeeper *this, int shipType, int shipVariant, bool save, bool hidePopup);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::UnlockShip1(ScoreKeeper *this, int shipId, int layout, bool save, bool hidePopup);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::CheckCrystalUnlock(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::LoadVersionThree(ScoreKeeper *this, int fd);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::LoadVersionFour(ScoreKeeper *this, int file, int version);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::LoadCurrent(ScoreKeeper *this, int fd, int version);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::CheckTypes(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::SetupTopShip(ScoreKeeper *this, int variant);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::CycleLeft(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::CycleRight(ScoreKeeper *this);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::Open(ScoreKeeper *this, bool fromGameOver);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::MouseClick(ScoreKeeper *this, int x, int y);
+".57":  // non-unique sig
+__thiscall bool ScoreKeeper::KeyDown(ScoreKeeper *this, SDLKey key);
+".57":  // non-unique sig
+__thiscall void ScoreKeeper::OnRender(ScoreKeeper *this, bool lastPlaythrough);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::MouseMove(ScoreKeeper *this, int mX, int mY);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::OnTouch(ScoreKeeper *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".5589":  // non-unique sig
+__thiscall void ScoreKeeper::destructor(ScoreKeeper *this);
+".578d":  // non-unique sig
+__thiscall void ScoreKeeper::OnInit(ScoreKeeper *this);
+"^~*e8(????????)c70424????????e8????????8b":  // non-unique sig
+__thiscall void ScoreKeeper::constructor(ScoreKeeper *this);
+
+"!8b430cb9(????????)c6804412000000c7042401000000":
+ScoreKeeper* Global_ScoreKeeper_Keeper;
+
+
+struct ScoreKeeper
+{{
+    int CountUnlockedShips(int variant);
+}};

@@ -43,9 +43,9 @@ noHook __amd64 void SpaceDrone::DO_NOT_HOOK2(); // 1000355d0
 ".55":  //
 cleanup __amd64 void SpaceDrone::LoadState(SpaceDrone *this, int fd); // 100035880 Linux DWARF prototype catalog by linkage
 ".554889e54157415653504189f64889fb48":  //
-virtual cleanup __amd64 void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
+cleanup __amd64 void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
 ".554889e54156534989f64889fb4d85f674":  //
-virtual cleanup __amd64 void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable* target);
+cleanup __amd64 void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable* target);
 ".554889e54156534883ec30":  //
 cleanup __amd64 void SpaceDrone::SetDestination(SpaceDrone *this, float angle, float distance); // 100037e30 Linux DWARF prototype catalog by linkage
 ".55":  //
@@ -61,7 +61,7 @@ cleanup __amd64 void SpaceDrone::BlowUp(SpaceDrone *this, bool silent); // 10003
 ".554889e548":  //
 cleanup __amd64 Pointf SpaceDrone::GetSpeed(SpaceDrone *this); // 1000390e0 Linux DWARF prototype catalog by linkage
 ".554889e541":  //
-virtual cleanup __amd64 Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
+cleanup __amd64 Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
 ".55":  //
 cleanup __amd64 void SpaceDrone::SetCurrentLocation(SpaceDrone *this, Pointf loc); // 1000396c0 Linux DWARF prototype catalog by linkage
 ".55":  //

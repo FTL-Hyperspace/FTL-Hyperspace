@@ -1,0 +1,56 @@
+"578d7c240883e4f0ff77fc5589e55756538d????ffffff89??8d":  // unique sig
+__thiscall void WeaponAnimation::constructor(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::constructor(WeaponAnimation *this, GL_Texture *image, AnimationDescriptor descriptor, int chargedFrame, int fireFrame, Point firepoint, Point mountPoint);
+".57ba":  // non-unique sig
+__thiscall void WeaponAnimation::OnInit(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SaveState(WeaponAnimation *this, int fd);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::LoadState(WeaponAnimation *this, int fd);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SetBoostLevel(WeaponAnimation *this, int value);
+".8b":  // non-unique sig
+__thiscall void WeaponAnimation::SetFireTime(WeaponAnimation *this, float time);
+".80":  // non-unique sig
+__thiscall void WeaponAnimation::Explode(WeaponAnimation *this);
+".578d":  // non-unique sig
+__thiscall void WeaponAnimation::SetChargeImage(WeaponAnimation *this, GL_Texture *chargeImage);
+".8b":  // non-unique sig
+__thiscall void WeaponAnimation::SetMirror(WeaponAnimation *this, bool mirrored);
+".8b":  // non-unique sig
+__thiscall void WeaponAnimation::SetRotation(WeaponAnimation *this, bool rotation);
+".c6":  // non-unique sig
+__thiscall void WeaponAnimation::StopFiring(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SetFireLevel(WeaponAnimation *this, float completed);
+".57":  // non-unique sig
+__thiscall Pointf WeaponAnimation::GetSlide(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SetPowered(WeaponAnimation *this, bool powered);
+".8b44":  // non-unique sig
+__thiscall void WeaponAnimation::SetDirection(WeaponAnimation *this, int dir);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SetMount(WeaponAnimation *this, WeaponMount wMount);
+".83":  // non-unique sig
+__thiscall void WeaponAnimation::ComputeDirection(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SetChargedLevel(WeaponAnimation *this, float charged);
+".0fb6":  // non-unique sig
+__thiscall bool WeaponAnimation::StartFire(WeaponAnimation *this);
+".578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void WeaponAnimation::Update(WeaponAnimation *this);
+".578d":  // non-unique sig
+__thiscall void WeaponAnimation::SetHacked(WeaponAnimation *this, int val);
+".0f":  // non-unique sig
+__thiscall bool WeaponAnimation::FireShot(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::RenderIcon(WeaponAnimation *this);
+".578d":  // non-unique sig
+__thiscall Point WeaponAnimation::GetFireLocation(WeaponAnimation *this);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::OnRender(WeaponAnimation *this, float alpha);
+".578d":  // non-unique sig
+__thiscall void WeaponAnimation::RenderChargeBar(WeaponAnimation *this, float alpha);
+".57":  // non-unique sig
+__thiscall void WeaponAnimation::SetBoostAnimation(WeaponAnimation *this, Animation *boostanim);

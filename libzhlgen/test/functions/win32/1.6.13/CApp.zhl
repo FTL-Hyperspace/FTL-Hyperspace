@@ -1,0 +1,63 @@
+"5589e55389cb83e4f0e8????????8d4b":  // unique sig
+__thiscall void CApp::constructor(CApp *this);
+".55":  // non-unique sig
+__thiscall void CApp::ParseArgs(CApp *this, int argc, const char** argv);
+".57":  // non-unique sig
+__thiscall void CApp::OnLoop(CApp *this);
+".5589":  // non-unique sig
+__thiscall bool CApp::SetupWindow(CApp *this);
+".5589":  // non-unique sig
+__thiscall void CApp::OnCleanup(CApp *this);
+".57":  // non-unique sig
+__thiscall void CApp::GenInputEvents(CApp *this);
+".578d":  // non-unique sig
+__thiscall void CApp::OnSuspend(CApp *this);
+".80b9":  // non-unique sig
+__thiscall void CApp::OnResume(CApp *this);
+".57":  // non-unique sig
+__thiscall Point CApp::TranslateMouse(CApp *this, int x, int y);
+".b8":  // non-unique sig
+__thiscall bool CApp::Restart(CApp *this);
+".80":  // non-unique sig
+__thiscall void CApp::UpdateFullScreen(CApp *this);
+".80b9":  // non-unique sig
+__thiscall void CApp::UpdateWindowSettings(CApp *this);
+".578d":  // non-unique sig
+__thiscall void CApp::OnRender(CApp *this);
+".578d":  // non-unique sig
+__thiscall bool CApp::OnInit(CApp *this);
+".578d":  // non-unique sig
+__thiscall int CApp::OnExecute(CApp *this);
+
+// Folded with OnTouchCancel in the Windows builds
+declare __thiscall void CApp::OnTouchMove(CApp *this, int id, int x, int y, int initialX, int initialY);
+declare __thiscall void CApp::OnTouchUp(CApp *this, int id, int x, int y, int initialX, int initialY);
+
+".!01(????????)39d07408890424e8????????8d":
+vtable VTableSig_CApp;
+__thiscall void CApp::destructor(CApp *this);
+[2]:
+__thiscall void CApp::OnEvent(CApp *this, const InputEvent *Event);
+__thiscall void CApp::OnInputFocus(CApp *this);
+__thiscall void CApp::OnInputBlur(CApp *this);
+__thiscall void CApp::OnKeyDown(CApp *this, SDLKey key);
+__thiscall void CApp::OnKeyUp(CApp *this, SDLKey key);
+__thiscall void CApp::OnTextInput(CApp *this, int ch);
+__thiscall void CApp::OnTextEvent(CApp *this, CEvent::TextEvent textEvent);
+__thiscall void CApp::OnMouseMove(CApp *this, int x, int y, int xdiff, int ydiff, bool holdingLMB, bool holdingRMB, bool holdingMMB);
+[11]:
+__thiscall void CApp::OnLButtonDown(CApp *this, int x, int y);
+__thiscall void CApp::OnLButtonUp(CApp *this, int x, int y);
+__thiscall void CApp::OnRButtonDown(CApp *this, int x, int y);
+__thiscall void CApp::OnRButtonUp(CApp *this, int x, int y);
+__thiscall void CApp::OnMButtonDown(CApp *this, int x, int y);
+[17]:
+__thiscall void CApp::OnTouchDown(CApp *this, int id, int x, int y);
+override __thiscall void CApp::OnTouchMove(CApp *this, int id, int x, int y, int initialX, int initialY);
+override __thiscall void CApp::OnTouchUp(CApp *this, int id, int x, int y, int initialX, int initialY);
+__thiscall void CApp::OnTouchCancel(CApp *this, int id, int x, int y, int initialX, int initialY);
+[21]:
+__thiscall void CApp::OnRequestExit(CApp *this);
+__thiscall void CApp::OnExit(CApp *this);
+[24]:
+__thiscall void CApp::OnLanguageChange(CApp *this);

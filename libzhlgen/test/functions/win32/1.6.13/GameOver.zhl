@@ -1,0 +1,22 @@
+"578d7c240883e4f0ff77fc5589e557565383ec1c80b9d8":  // unique sig
+__thiscall void GameOver::MouseClick(GameOver *this, int mX, int mY);
+".5589e5575653????????83":  // non-unique sig
+__thiscall void GameOver::destructor(GameOver *this);
+".57":  // non-unique sig
+__thiscall void GameOver::OnRender(GameOver *this);
+".578d":  // non-unique sig
+__thiscall void GameOver::constructor(GameOver *this);
+".57":  // non-unique sig
+__thiscall void GameOver::SetVictory(GameOver *this, bool victory, const std::string &shipName, std::vector<std::string> *crew);
+".578d":  // non-unique sig
+__thiscall void GameOver::OpenText(GameOver *this, const std::string& text);
+".^55":  // non-unique sig
+__thiscall int GameOver::GetCommand(GameOver *this);
+".^578d7c240883e4f0ff77fc5589e557565383ec2c":  // non-unique sig
+__thiscall void GameOver::MouseMove(GameOver *this, int mX, int mY);
+".578d7c240883e4f0ff77fc5589e557565389??b9":  // non-unique sig
+__thiscall void GameOver::OnLoop(GameOver *this);
+".^578d7c240883e4f0ff77fc5589e557565389ce":  // non-unique sig
+__thiscall void GameOver::OnTouch(GameOver *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".~*8d??881e000089??24e8(????????)83":  // non-unique sig
+__thiscall bool GameOver::KeyDown(GameOver *this, SDLKey sym);

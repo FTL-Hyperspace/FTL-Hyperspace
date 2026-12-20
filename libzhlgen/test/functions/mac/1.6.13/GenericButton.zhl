@@ -9,13 +9,13 @@ cleanup __amd64 void GenericButton::SetHitBox(GenericButton *this, const Globals
 ".55":  //
 cleanup __amd64 void GenericButton::Reset(GenericButton *this); // 1000a7e90 Linux DWARF prototype catalog by linkage
 ".55":  //
-virtual cleanup __amd64 void GenericButton::SetLocation(GenericButton *this, Point position);
+cleanup __amd64 void GenericButton::SetLocation(GenericButton *this, Point position);
 ".55":  //
-virtual cleanup __amd64 void GenericButton::SetActive(GenericButton *this, bool active);
+cleanup __amd64 void GenericButton::SetActive(GenericButton *this, bool active);
 "!.55":  //
 cleanup __amd64 void GenericButton::OnLoop(GenericButton *this); // 1000a7f10 Linux DWARF prototype catalog by linkage
 ".55":  //
-virtual cleanup __amd64 void GenericButton::MouseMove(GenericButton *this, int mX, int mY, bool silent);
+cleanup __amd64 void GenericButton::MouseMove(GenericButton *this, int mX, int mY, bool silent);
 ".55":  //
 cleanup __amd64 bool GenericButton::OnTouch(GenericButton *this, TouchAction action, int id, int x, int y, int initialX, int initialY); // 1000a7f80 Linux DWARF prototype catalog by linkage
 ".554889e55d":  //

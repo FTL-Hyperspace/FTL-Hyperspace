@@ -1,0 +1,20 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec2c8b????8b????????c7":  // unique sig
+__thiscall void ControlButton::constructor(ControlButton *this, Point pos, const std::string &value);
+".578d":  // non-unique sig
+__thiscall void ControlButton::SetDesc(ControlButton *this, TextString *desc);
+".578d":  // non-unique sig
+__thiscall void ControlButton::OnLoop(ControlButton *this);
+".578d":  // non-unique sig
+__thiscall void ControlButton::OnRender(ControlButton *this);
+".8379":  // non-unique sig
+__thiscall void ControlButton::MouseMove(ControlButton *this, int mX, int mY);
+".83":  // non-unique sig
+__thiscall void ControlButton::OnTouch(ControlButton *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall void ControlButton::OnKeyDown(ControlButton *this, SDLKey sym);
+".8379":  // non-unique sig
+__thiscall bool ControlButton::GetHovering(ControlButton *this);
+".00000000>":  // non-unique sig
+__thiscall void ControlButton::SetSelected(ControlButton *this, bool val);
+".57":  // non-unique sig
+__thiscall void ControlButton::OnLanguageChange(ControlButton *this);

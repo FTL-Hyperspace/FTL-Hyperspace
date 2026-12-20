@@ -1,0 +1,65 @@
+"8b442404898184000000c204009066908b":  // unique sig
+__thiscall void CrewEquipBox::SetShipManager(CrewEquipBox *this, ShipManager *ship);
+".578d":  // non-unique sig
+__thiscall void CrewEquipBox::AddItem(CrewEquipBox *this, EquipmentBoxItem item);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::RemoveItem(CrewEquipBox *this);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::CheckContents(CrewEquipBox *this);
+".0fb681":  // non-unique sig
+__thiscall bool CrewEquipBox::GetConfirmDelete(CrewEquipBox *this);
+".80":  // non-unique sig
+__thiscall void CrewEquipBox::CloseRename(CrewEquipBox *this);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::RenderLabels(CrewEquipBox *this, bool dragging, bool isNew);
+".^~*e8(????????)8b96d4":  // non-unique sig
+__thiscall void CrewEquipBox::MouseClick(CrewEquipBox *this);
+".c204":  // non-unique sig
+__thiscall void CrewEquipBox::OnKeyDown(CrewEquipBox *this, SDLKey sym);
+".c2":  // non-unique sig
+__thiscall void CrewEquipBox::OnKeyUp(CrewEquipBox *this, SDLKey sym);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::OnTextInput(CrewEquipBox *this, SDLKey key);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::OnTextEvent(CrewEquipBox *this, CEvent::TextEvent event);
+".578d7c240883e4f0ff77fc5589e557565389cb8d":  // non-unique sig
+__thiscall void CrewEquipBox::constructor(CrewEquipBox *this, Point pos, ShipManager *ship, int slot);
+".5589e5":  // non-unique sig
+__thiscall void CrewEquipBox::destructor(CrewEquipBox *this);
+".578d":  // non-unique sig
+__thiscall void CrewEquipBox::SetPosition(CrewEquipBox *this, Point p);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::OnRender(CrewEquipBox *this, bool unk);
+".5731":  // non-unique sig
+__thiscall void CrewEquipBox::MouseMove(CrewEquipBox *this, int mX, int mY);
+".578d7c240883e4f0ff77fc5589e5":  // non-unique sig
+__thiscall void CrewEquipBox::OnTouch(CrewEquipBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+"^31c0c390909090909090909090909090b801000000c39090909090909090909031c0c39090909090909090909090909057":  // non-unique sig
+__thiscall bool CrewEquipBox::IsCargoBox(CrewEquipBox *this);
+".b8":  // non-unique sig
+__thiscall bool CrewEquipBox::CanHoldCrew(CrewEquipBox *this);
+".31":  // non-unique sig
+__thiscall bool CrewEquipBox::CanHoldDrone(CrewEquipBox *this);
+".57":  // non-unique sig
+__thiscall void CrewEquipBox::RenderLabels(CrewEquipBox *this, bool dragging);
+".31":  // non-unique sig
+__thiscall bool CrewEquipBox::CanHoldWeapon(CrewEquipBox *this);
+".31":  // non-unique sig
+__thiscall bool CrewEquipBox::CanHoldAugment(CrewEquipBox *this);
+// ".b802000000c2040090":  // unique sig
+// noHook int CrewEquipBox::GetType(CrewEquipBox *this, bool forcedEmpty);
+
+
+struct CrewEquipBox depends (TextInput)
+{{
+	CrewEquipBox()
+	{
+	}
+
+	CrewEquipBox(Point pos_, ShipManager *ship_, int slot_)
+	{
+		this->constructor(pos_, ship_, slot_);
+	}
+
+	int GetType(bool forcedEmpty) { return 2;}
+}};

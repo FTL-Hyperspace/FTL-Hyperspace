@@ -1,0 +1,61 @@
+"5589e557565383e4f083ec208b5914":  // unique sig
+__thiscall void EventGenerator::ClearSectorData(EventGenerator *this);
+".^c2":  // non-unique sig
+__thiscall void EventGenerator::PrintStatistics(EventGenerator *this, int sectors);
+".5589e557565383e4f083ec208b????01":  // non-unique sig
+__thiscall void EventGenerator::Cleanup(EventGenerator *this);
+".578d":  // non-unique sig
+__thiscall std::vector<SectorDescription> EventGenerator::GetSectorDescriptions(EventGenerator *this);
+".57":  // non-unique sig
+__thiscall TextString EventGenerator::GetTextFromList(EventGenerator *this, const std::string &listName);
+".578d":  // non-unique sig
+__thiscall std::string EventGenerator::GetImageFromList(EventGenerator *this, const std::string& listName);
+".00>57":  // non-unique sig
+__thiscall SectorDescription EventGenerator::GetSectorDescription(EventGenerator *this, const std::string& type, int level);
+".578d":  // non-unique sig
+__thiscall SectorDescription EventGenerator::GetSpecificSector(EventGenerator *this, const std::string& name);
+".5789":  // non-unique sig
+__thiscall void EventGenerator::Clear(EventGenerator *this);
+".57":  // non-unique sig
+__thiscall ShipEvent EventGenerator::GetShipEvent(EventGenerator *this, const std::string& event);
+".578d":  // non-unique sig
+__thiscall LocationEvent *EventGenerator::CreateEvent(EventGenerator *this, const std::string& name, int worldLevel, bool ignoreUnique);
+".578d":  // non-unique sig
+__thiscall LocationEvent *EventGenerator::GenerateEvent(EventGenerator *this);
+".57":  // non-unique sig
+__thiscall LocationEvent *EventGenerator::GetEvent(EventGenerator *this, const std::string &eventName, int worldLevel, bool ignoreUnique);
+".578d":  // non-unique sig
+__thiscall LocationEvent *EventGenerator::GetBaseEvent(EventGenerator *this, const std::string& name, int worldLevel, bool ignoreUnique, int seed);
+".578d":  // non-unique sig
+__thiscall void EventGenerator::InitStatistics(EventGenerator *this);
+
+"!8b8318120000c744240800000000b9(????????)8944240c8b8334080000":
+EventGenerator* Global_EventGenerator_Generator;
+
+
+struct EventGenerator depends (SectorDescription, Sector, LocationEvent)
+{{
+    SectorDescription GetSectorDescriptionCustom(const std::string& type, int level);
+
+	void ClearUsedEvent(const std::string& name)
+	{
+		auto it = usedEvents.find(name);
+		if (it != usedEvents.end())
+		{
+			events[name] = it->second;
+			usedEvents.erase(it);
+		}
+	}
+
+	void ClearUsedEvent(LocationEvent *locEvent)
+	{
+		if (locEvent)
+		{
+			ClearUsedEvent(locEvent->eventName);
+			for (auto& choice : locEvent->choices)
+			{
+				ClearUsedEvent(choice.event);
+			}
+		}
+	}
+}};

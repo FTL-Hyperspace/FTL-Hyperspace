@@ -1,0 +1,32 @@
+"^578d7c240883e4f0ff77fc5589f889e557565383ec5c":  // non-unique sig
+__thiscall std::vector<Repairable*> Spreader_Fire::GetSquares(Spreader_Fire *this, int roomId);
+".57":  // non-unique sig
+__thiscall int Spreader_Fire::CountInRoom(Spreader_Fire *this, int roomId);
+".57":  // non-unique sig
+__thiscall int Spreader_Fire::CounterRoom(Spreader_Fire *this, int roomId);
+".57":  // non-unique sig
+__thiscall bool Spreader_Fire::StartInRoom(Spreader_Fire *this, int roomId, int count);
+".57":  // non-unique sig
+__thiscall void Spreader_Fire::UpdateSpread(Spreader_Fire *this);
+".578d":  // non-unique sig
+__thiscall std::vector<Fire*> Spreader_Fire::GetSpreadables(Spreader_Fire *this, int roomId);
+".57":  // non-unique sig
+__thiscall bool Spreader_Fire::CheckSquareSpread(Spreader_Fire *this, Point to, Point from);
+".578d":  // non-unique sig
+__thiscall void Spreader_Fire::OnInit(Spreader_Fire *this);
+".57":  // non-unique sig
+__thiscall void Spreader_Fire::OnRender(Spreader_Fire *this);
+".57":  // non-unique sig
+__thiscall void Spreader_Fire::constructor(Spreader_Fire *this, int shipId);
+".c390909090909090>5589c8|.90909090>55":  // non-unique sig
+__thiscall void Spreader_Fire::destructor(Spreader_Fire *this);
+
+
+struct Spreader_Fire
+{{
+    // Originally of type bool but each one was inlined so I have no idea what it was for
+    inline void StartInGrid(int x, int y)
+    {
+        this->grid.at(x).at(y).Spread();
+    }
+}};

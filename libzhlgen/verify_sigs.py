@@ -12,8 +12,9 @@ ftl-bin/darwin/FTL-1.6.12-gog-amd64, ftl-bin/windows/FTL-1.6.9-steam-x86.
 
 For each binary: run zhlscan with the platform's libftlgame module (the game's
 own definition loading linked against that platform's generated FTLGame*.cpp)
-to produce zhl.log, then run compare_zhl_nm.py on it. Both outputs land in
-test_results/zhl_test/<os>-<binary name>/ (zhl.log, zhlscan.txt, compare.txt);
+to produce zhl.log, then run compare_zhl_nm.py on it (on Windows also
+check_reloc_sigs.py). The outputs land in
+test_results/zhl_test/<os>-<binary name>/ (zhl.log, zhlscan.txt, compare.txt, relocs.txt);
 everything is also echoed to stdout.
 
 With --compare-old, and when libzhlgen/zhlscan/old_zhl_cpp/FTLGame<platform>.cpp
@@ -42,6 +43,7 @@ BIN_DIR = ROOT / 'ftl-bin'
 BUILD_DIR = Path(os.environ.get('ZHLSCAN_BUILD_DIR', ROOT / 'build-zhlscan'))
 CONFIGURE_SCRIPT = HERE / 'zhlscan' / 'build.sh'
 COMPARE_SCRIPT = HERE / 'compare_zhl_nm.py'
+RELOCS_SCRIPT = HERE / 'check_reloc_sigs.py'
 MISMATCH_SCRIPT = HERE / 'find_new_zhl_mismap.py'
 RESULTS_DIR = ROOT / 'test_results' / 'zhl_test'
 
@@ -60,6 +62,7 @@ GENERATED_SOURCES = {
     'ftlgame-linux64': 'FTLGameELF64.cpp',
     'ftlgame-linux32': 'FTLGameELF32.cpp',
     'ftlgame-win32': 'FTLGameWin32.cpp',
+    'ftlgame-win32-1.6.9': 'FTLGameWin32.cpp',
 }
 
 HEADER_RULE = '#' * 70
@@ -67,7 +70,6 @@ HEADER_RULE = '#' * 70
 # Defines of the game builds for the .zhl #if conditions
 OS_DEFINES = {'darwin': ['__APPLE__'], 'linux': ['__linux__'], 'windows': ['_WIN32']}
 ARCH_DEFINES = {'amd64': ['__x86_64__', '__amd64__'], 'x86': ['__i386__']}
-VERSION_DEFINES = {'1.6.13': ['STEAM_1_6_13_BUILD']}
 
 
 @dataclass
@@ -104,7 +106,7 @@ class GameBinary:
     @property
     def defines(self):
         major, minor, patch = (int(part) for part in self.version.split('.'))
-        names = OS_DEFINES.get(self.os_name, []) + ARCH_DEFINES.get(self.arch, []) + VERSION_DEFINES.get(self.version, [])
+        names = OS_DEFINES.get(self.os_name, []) + ARCH_DEFINES.get(self.arch, [])
         return [f'FTL_VERSION_NUM={major * 10000 + minor * 100 + patch}'] + [f'{name}=1' for name in names]
 
     @property
@@ -112,12 +114,17 @@ class GameBinary:
         target = MODULE_TARGETS.get((self.os_name, self.arch))
         if target is None:
             sys.exit(f"{self.display_name}: no definitions module for os {self.os_name!r} arch {self.arch!r}")
+        if target == 'ftlgame-win32' and self.version == '1.6.9':
+            target = 'ftlgame-win32-1.6.9'
         return target
 
     @property
     def old_module_target(self):
         source = GENERATED_SOURCES[self.module_target]
         old_source = HERE / 'zhlscan' / 'old_zhl_cpp' / source
+        # zhlscan builds no old module for the 1.6.9 half
+        if self.module_target == 'ftlgame-win32-1.6.9':
+            return None
         return f'{self.module_target}-old' if old_source.is_file() else None
 
     def old_module_for(self, compare_old):
@@ -195,6 +202,17 @@ def compare(binary, log_path, output_name='compare.txt'):
                             binary.results_dir / output_name)
     return result.returncode == 0
 
+def check_relocs(binary, log_path):
+    """Windows only: check that no signature depends on where the exe is loaded."""
+    if binary.os_name != 'windows':
+        return True
+    source = ROOT / 'generated' / GENERATED_SOURCES[binary.module_target]
+    result = run_and_record([sys.executable, str(RELOCS_SCRIPT), str(log_path), str(binary.path), str(source),
+                             binary.version],
+                            binary.results_dir / 'relocs.txt')
+    return result.returncode == 0
+
+
 def find_new_mismaps(binary, old_log_path, new_log_path):
     """Compare old/new scan RVAs after both logs have been checked against nm."""
     result = run_and_record(
@@ -244,10 +262,11 @@ def verify(binary, compare_old=False):
     log_path = binary.results_dir / 'zhl.log'
     scanned = scan(binary, log_path)
     compared = compare(binary, log_path)
+    relocs_ok = scanned and check_relocs(binary, log_path)
     mismaps_ok = True
     if old_log_path:
         mismaps_ok = find_new_mismaps(binary, old_log_path, log_path)
-    return Outcome(passed=scanned and compared and mismaps_ok,
+    return Outcome(passed=scanned and compared and relocs_ok and mismaps_ok,
                    baseline_note=baseline_note)
 
 
@@ -266,7 +285,7 @@ def report(outcomes):
     if skipped:
         print(f"\nSKIPPED: {', '.join(skipped)}")
     if failed:
-        print(f"FAILED (unresolved or mis-bound signatures): {', '.join(failed)}", flush=True)
+        print(f"FAILED (unresolved, mis-bound or load-address dependent signatures): {', '.join(failed)}", flush=True)
         sys.exit(1)
     if verified == 0:
         print("FAILED: nothing could be verified", flush=True)

@@ -1,0 +1,29 @@
+"b803000000c38d":  // unique sig
+__thiscall int BatteryBox::GetCooldownLevel(BatteryBox *this);
+".2700000000>55":  // non-unique sig
+__thiscall float BatteryBox::GetCooldownFraction(BatteryBox *this);
+".578d7c240883e4f0ff77fc5589f889e557565389":  // non-unique sig
+__thiscall void BatteryBox::constructor(BatteryBox *this, Point pos, BatterySystem* sys);
+".578d7c240883e4f0ff77fc5589e557565389cb83":  // non-unique sig
+__thiscall void BatteryBox::OnRender(BatteryBox *this, bool ignoreStatus);
+".578d7c240883e4f0ff77fc5589e557565389cb81":  // non-unique sig
+__thiscall void BatteryBox::MouseMove(BatteryBox *this, int mX, int mY);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b49":  // non-unique sig
+__thiscall bool BatteryBox::MouseClick(BatteryBox *this, bool force);
+".57":  // non-unique sig
+__thiscall void BatteryBox::KeyDown(BatteryBox *this, SDLKey key_sym, bool shift);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec4c":  // non-unique sig
+__thiscall void BatteryBox::OnTouch(BatteryBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+"^b801000000c3909090909090909090905589e55389cb8d8944":  // non-unique sig
+__thiscall bool BatteryBox::HasButton(BatteryBox *this);
+".5589e55389cbc7":  // non-unique sig
+__thiscall void BatteryBox::destructor(BatteryBox *this);
+
+
+struct BatteryBox
+{{
+	BatteryBox(Point pos, BatterySystem* sys)
+	{
+		this->constructor(pos, sys);
+	}
+}};

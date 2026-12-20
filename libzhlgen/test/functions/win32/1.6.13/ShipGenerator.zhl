@@ -1,0 +1,26 @@
+"8d4c240483e4f0ff71fc5589e5535183ec208b198b":  // unique sig
+static cleanup __cdecl void ShipGenerator::AddDrone(ShipManager *ship, DroneBlueprint *drone, int *scrap);
+".8d4c":  // non-unique sig
+static cleanup __cdecl bool ShipGenerator::UpgradeSystem(ShipManager *ship, std::vector<int> &systemMaxes, unsigned int sysId);
+".8b44":  // non-unique sig
+static cleanup __cdecl int ShipGenerator::GetDroneFlags(DroneBlueprint *blueprint);
+".8b":  // non-unique sig
+static cleanup __cdecl int ShipGenerator::GetWeaponFlags(WeaponBlueprint *blueprint);
+".8d4c":  // non-unique sig
+static cleanup __cdecl std::vector<CrewBlueprint> ShipGenerator::GetPossibleCrewList(ShipManager *ship, const std::string &crewList, int flags);
+".8d4c240483e4f0ff71fc5589c8":  // non-unique sig
+static cleanup __cdecl std::vector<WeaponBlueprint*> ShipGenerator::GetPossibleWeaponList(ShipManager *ship, const std::string &weaponList, int scrap, int flags);
+".8d4c":  // non-unique sig
+static cleanup __cdecl std::vector<DroneBlueprint*> ShipGenerator::GetPossibleDroneList(ShipManager *ship, const std::string &droneList, int scrap, int flags, bool repeat);
+".578d7c240883e4f0ff77fc5589e557565389ce83ec6c8945c0c700000000????????????????c740080000000031c08955bcc745c800000000????????????0083":  // non-unique sig
+static cleanup __regparm3 std::vector<int> ShipGenerator::GetPossibleSystemUpgrades1(ShipManager *ship, std::vector<int> &systemMaxes, int scrap, int type);
+"8d4c240483e4f0ff71fc5589e55756535183ec488b018b79048b590889|8d4c240483e4f0ff71fc5589e55756535183ec588b4108":  // unique sig
+static cleanup __cdecl std::vector<int> ShipGenerator::GenerateSystemMaxes(const ShipBlueprint &ship, int level);
+".8d4c240483e4f0ff71fc5589e55756535183":  // non-unique sig
+static cleanup __cdecl std::vector<int> ShipGenerator::GetPossibleSystemUpgrades(ShipManager *ship, std::vector<int> &systemMaxes, int scrap, int type);
+".578d":  // non-unique sig
+static cleanup __regparm3 std::vector<int> ShipGenerator::GetPossibleSystemUpgrades2(ShipManager *ship, std::vector<int> &systemMaxes, int scrap, int type);
+".~*89da89??e8(????????)8b":  // non-unique sig
+static cleanup __regparm3 std::vector<int> ShipGenerator::GetPossibleSystemUpgrades0(ShipManager *ship, std::vector<int> &systemMaxes, int scrap, int type);
+".8d4c24":  // non-unique sig
+static cleanup __cdecl ShipManager* ShipGenerator::CreateShip(const std::string& name, int sector, ShipEvent& event);

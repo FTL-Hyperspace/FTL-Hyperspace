@@ -1,0 +1,92 @@
+"8d4118f3":  // unique sig
+__thiscall void ResourceControl::constructor(ResourceControl *this);
+".b801":  // non-unique sig
+__thiscall bool ResourceControl::ShipGlow(ResourceControl *this);
+".55":  // non-unique sig
+__thiscall void ResourceControl::RenderImage(ResourceControl *this, GL_Texture* tex, int x, int y, int rotation, GL_Color color, float opacity, bool mirror);
+".5589":  // non-unique sig
+__thiscall GL_Primitive* ResourceControl::CreateImagePrimitive(ResourceControl *this, GL_Texture *tex, int unk1, int unk2, int unk3, GL_Color color, float alpha, bool mirror);
+".5589":  // non-unique sig
+__thiscall void ResourceControl::OnInit(ResourceControl *this, int imageSwappingMode);
+".5589e556":  // non-unique sig
+__thiscall void ResourceControl::OnCleanup(ResourceControl *this);
+".55":  // non-unique sig
+__thiscall char* ResourceControl::LoadFile(ResourceControl *this, const std::string& fileName);
+".55":  // non-unique sig
+__thiscall char* ResourceControl::LoadFromResourceFile(ResourceControl *this, const std::string &fileName, std::size_t &fileSize, const std::string *unused_resourceFile);
+".f3":  // non-unique sig
+__thiscall void ResourceControl::OnLanguageChange(ResourceControl *this);
+".57":  // non-unique sig
+__thiscall void ResourceControl::destructor(ResourceControl *this);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::UnloadImage(ResourceControl *this, const std::string &name);
+".5731":  // non-unique sig
+__thiscall ImageDesc ResourceControl::GetImageData(ResourceControl *this, GL_Texture *tex);
+".57":  // non-unique sig
+__thiscall GL_Texture *ResourceControl::LoadImage(ResourceControl *this, const std::string &path);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::BindAtlases(ResourceControl *this);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::EnsureImageLoaded(ResourceControl *this, const std::string &filename);
+".57":  // non-unique sig
+__thiscall bool ResourceControl::BindImage(ResourceControl *this, const std::string& name, int image);
+".57":  // non-unique sig
+__thiscall void ResourceControl::ClearDynamicImages(ResourceControl *this);
+".578d7c240883e4f0ff77fc5589e55756538d":  // non-unique sig
+__thiscall bool ResourceControl::ImageExists(ResourceControl *this, const std::string& name);
+".578d":  // non-unique sig
+__thiscall GL_Texture* ResourceControl::GetImageId(ResourceControl *this, const std::string& dir);
+".578d7c240883e4f0ff77fc5589e557565383":  // non-unique sig
+__thiscall void ResourceControl::RenderImageString(ResourceControl *this, const std::string& tex, int x, int y, int rotation, GL_Color color, float opacity, bool mirror);
+".578d":  // non-unique sig
+__thiscall GL_Primitive* ResourceControl::CreateImagePrimitiveString(ResourceControl *this, const std::string& tex, int x, int y, int rotation, GL_Color color, float alpha, bool mirror);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::RenderLoadingBar(ResourceControl *this, float initialProgress, float finalProgress);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::RenderLoadingBarFrame(ResourceControl *this, float initialProgress, float finalProgress);
+".8b81":  // non-unique sig
+__thiscall void ResourceControl::LoadShipsFinish(ResourceControl *this);
+".ff>57":  // non-unique sig
+__thiscall freetype::font_data *ResourceControl::GetChineseFont(ResourceControl *this, int size);
+".578d7c240883e4f0ff77fc5589??????????????????????????8b":  // non-unique sig
+__thiscall void ResourceControl::PreloadFont1(ResourceControl *this, void *buffer, int size, const std::string &font);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::PreloadFont(ResourceControl *this, void *buffer, int size, const std::string& font);
+".8b??7485":  // non-unique sig
+__thiscall void ResourceControl::LoadPlayerShips(ResourceControl *this);
+".^578d":  // non-unique sig
+__thiscall void ResourceControl::LoadShipList(ResourceControl *this, std::vector<std::string> *imagesToLoad, bool displayLoadingBar);
+".8d??00000000>57":  // non-unique sig
+__thiscall void ResourceControl::LoadText(ResourceControl *this);
+".578d":  // non-unique sig
+__thiscall bool ResourceControl::PreloadResources(ResourceControl *this, bool unk);
+".578d":  // non-unique sig
+__thiscall void ResourceControl::LoadEnemyShips(ResourceControl *this, const std::string &playerShip);
+".578d7c":  // non-unique sig
+__thiscall void ResourceControl::LoadShipsStart(ResourceControl *this, std::vector<std::string> *shipImages, bool clear);
+".^578d7c240883e4f0ff77fc5589e5575653??????????897d":  // non-unique sig
+__thiscall freetype::font_data &ResourceControl::GetFontData(ResourceControl *this, int size, bool ignoreLanguage);
+".^578d7c240883e4f0ff77fc5589e557565389??????????????8b":  // non-unique sig
+__thiscall GL_Texture *ResourceControl::LoadImageFromResourceFile(ResourceControl *this, const std::string &name, const std::string &pathPrefix);
+".^578d7c240883e4f0ff77fc5589e557565381":  // non-unique sig
+__thiscall void ResourceControl::ParseAtlas(ResourceControl* this, char* buffer, int size, const std::string& physName);
+"~*e8(????????)83ec10b9":  // unique sig
+__thiscall void ResourceControl::SetRenderParams(ResourceControl *this, int width, int height, int x, int y);
+"~*89442410e8(????????)83ec24e9":  // unique sig
+__thiscall void ResourceControl::SetRenderParams(ResourceControl *this, int width, int height, int x, int y, GL_FrameBuffer *fb, int fbX, int fbY, int fbW, int fbH);
+"~*e8(????????)??????????83ec048b46":  // unique sig
+__thiscall GL_Texture *ResourceControl::GetShipImageId(ResourceControl *this, const std::string &name);
+
+"!8b45b8890424e8????????b9(????????)":
+ResourceControl* Global_ResourceControl_GlobalResources;
+
+
+struct ResourceControl depends (freetype)
+{{
+	enum ImageSwappingMode
+	{
+	  SWAP_NONE = 0x0,
+	  SWAP_SHIP_SETS = 0x1,
+	  SWAP_DYNAMIC_SHIPS = 0x2,
+	};
+}};

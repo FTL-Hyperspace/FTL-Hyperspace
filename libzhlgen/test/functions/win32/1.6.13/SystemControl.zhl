@@ -1,0 +1,81 @@
+"578d7c240883e4f0ff77fc5589e5575389cb8d4928":  // unique sig
+__thiscall void SystemControl::constructor(SystemControl *this);
+".55":  // non-unique sig
+__thiscall void SystemControl::destructor(SystemControl *this);
+".b8":  // non-unique sig
+__thiscall int SystemControl::GetHeight(SystemControl *this);
+".57":  // non-unique sig
+__thiscall void SystemControl::MouseMove(SystemControl *this, int mX, int mY);
+".8b51":  // non-unique sig
+__thiscall void SystemControl::RButton(SystemControl *this, int mX, int mY, bool shift);
+".8b":  // non-unique sig
+__thiscall void SystemControl::LButton(SystemControl *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall void SystemControl::OnTouch(SystemControl *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".8b51":  // non-unique sig
+__thiscall SystemBox* SystemControl::GetSystemBox(SystemControl *this, int systemId);
+".57":  // non-unique sig
+__thiscall Pointf SystemControl::GetSystemPoint(SystemControl *this, int systemId);
+".57":  // non-unique sig
+__thiscall Pointf SystemControl::GetReactorPoint(SystemControl *this);
+".8b":  // non-unique sig
+__thiscall bool SystemControl::IsSystemTapped(SystemControl *this, int systemId);
+".56":  // non-unique sig
+__thiscall bool SystemControl::IsAnySystemTapped(SystemControl *this);
+".57":  // non-unique sig
+__thiscall bool SystemControl::IsPointInTappedSystem(SystemControl *this, Point p);
+".8b51":  // non-unique sig
+__thiscall bool SystemControl::IsAnyTouchTooltipOpen(SystemControl *this);
+".57":  // non-unique sig
+__thiscall void SystemControl::OpenSystem(SystemControl *this, int systemId, bool lock);
+".8b51":  // non-unique sig
+__thiscall void SystemControl::CloseAll(SystemControl *this);
+".57":  // non-unique sig
+__thiscall void SystemControl::OnKeyDown(SystemControl *this, SDLKey key_sym, bool shiftHeld);
+".5589":  // non-unique sig
+__thiscall void SystemControl::OnCleanup(SystemControl *this);
+".8d4c":  // non-unique sig
+static cleanup __cdecl SystemControl::PowerBars* SystemControl::GetPowerBars(int width, int height, int gap, bool useShieldGap);
+".57b9":  // non-unique sig
+static cleanup __cdecl SystemControl::PowerBars *SystemControl::GetPowerBars1(int width, int height, int gap, bool useShieldGap);
+".578d":  // non-unique sig
+__thiscall int SystemControl::RenderBars(SystemControl *this, Point position, std::pair<int, int> power, bool ignoreStatus, bool flash);
+".578d":  // non-unique sig
+__thiscall void SystemControl::RenderPowerBar(SystemControl *this);
+".578d":  // non-unique sig
+__thiscall void SystemControl::OnRender(SystemControl *this, bool front);
+".578d":  // non-unique sig
+__thiscall void SystemControl::CreateSystemBoxes(SystemControl *this);
+".5589e583e4f08b450889":  // unique sig
+__thiscall void SystemControl::LinkCombat(SystemControl *this, CombatControl *combat);
+".57":  // non-unique sig
+__thiscall void SystemControl::OnLoop(SystemControl *this);
+".5589":  // non-unique sig
+__thiscall void SystemControl::Restart(SystemControl *this);
+"578d7c240883e4f0ff77fc5589e55756538d7dc88d75":  // unique sig
+__thiscall void SystemControl::UpdateSubSystemBox(SystemControl *this);
+".5589e583e4f08b":  // non-unique sig
+__thiscall void SystemControl::LinkShip(SystemControl *this, ShipManager *ship);
+".~*8d??20030000e8(????????)8d8d":  // non-unique sig
+__thiscall void SystemControl::OnLanguageChange(SystemControl *this);
+".~*e8(????????)8d8f78":  // non-unique sig
+__thiscall void SystemControl::OnInit(SystemControl *this, Point position);
+"!8b0185c0740c5589e583e4f0e8????????c9f3c38d|!578d7c240883e4f0ff77fc5589e557565389cb83ec6c8b3f":  // non-unique sig
+noHook void SystemControl::__DO_NOT_HOOK_4c7e80(); // anchor before SystemControl::UpdateSubSystemBox1
+"!.e97af7ffff90|!.0c350083|!.e968":  // non-unique sig
+noHook void SystemControl::__DO_NOT_HOOK_4c9350(); // anchor before SystemControl::UpdateSubSystemBox1
+".8b0185c0740c55|.578d7c240883e4f0ff77fc5589e55756538d7dc88d75|.8b":  // non-unique sig
+__thiscall void SystemControl::UpdateSubSystemBox1(SystemControl *this);
+
+".!20a1(????????)c7":
+Point* Global_SystemControl_weapon_position;
+".!a1(????????)":  // non-unique sig
+Point* Global_SystemControl_drone_position;
+
+
+struct SystemControl
+{{
+
+    bool OnScrollWheel(float direction);
+    void RButtonUp(int mX, int mY, bool shiftHeld);
+}};

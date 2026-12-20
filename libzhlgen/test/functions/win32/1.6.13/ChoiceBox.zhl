@@ -1,0 +1,56 @@
+// Chained with Global_CFPS_FPSControl
+"c6410400c7415cffffffffc3":  // unique sig
+__thiscall void ChoiceBox::Close(ChoiceBox *this);
+".57":  // non-unique sig
+__thiscall void ChoiceBox::MouseMove(ChoiceBox *this, int x, int y);
+".8b15":  // non-unique sig
+__thiscall bool ChoiceBox::KeyDown(ChoiceBox *this, SDLKey sym);
+".5589e556":  // non-unique sig
+__thiscall void ChoiceBox::SetOpen(ChoiceBox *this, bool open);
+".5589":  // non-unique sig
+__thiscall void ChoiceBox::destructor(ChoiceBox *this);
+".f3c3":  // non-unique sig
+__thiscall void ChoiceBox::OnInit(ChoiceBox *this);
+".8b":  // non-unique sig
+__thiscall int ChoiceBox::GetChoice(ChoiceBox *this);
+".8b":  // non-unique sig
+__thiscall int ChoiceBox::GetPotentialChoice(ChoiceBox *this);
+".8b416083f80c":  // non-unique sig
+__thiscall void ChoiceBox::DecreaseFont(ChoiceBox *this);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall int ChoiceBox::RenderResource(ChoiceBox *this, const std::string &name, int val, int x, int y);
+".5783":  // non-unique sig
+__thiscall void ChoiceBox::UpdateMainText(ChoiceBox *this, const std::string &text);
+".57":  // non-unique sig
+__thiscall ResourceBoxDesc ChoiceBox::RenderResources(ChoiceBox *this, ResourceEvent *resources, int x, int y, bool choice, ResourceBoxDesc desc);
+".^578d7c240883e4f0ff77fc5589e55783":  // non-unique sig
+__thiscall void ChoiceBox::MouseClick(ChoiceBox *this, int mX, int mY);
+".578d7c240883e4f0ff77fc5589e557565389ce81":  // non-unique sig
+__thiscall ResourceBoxDesc ChoiceBox::MeasureResources(ChoiceBox *this, ResourceEvent *resources, bool choice);
+".57":  // non-unique sig
+__thiscall ResourceBoxDesc ChoiceBox::PrintResourceBox(ChoiceBox *this, ResourceEvent *resources, int x, int y, GL_Color border, bool choice);
+".578d":  // non-unique sig
+__thiscall void ChoiceBox::OnRender(ChoiceBox *this);
+".578d":  // non-unique sig
+__thiscall void ChoiceBox::SetEventReward(ChoiceBox *this, ResourceEvent *resource);
+".^~*e8(????????)89??83ec18e8????????83f8ff0f84????????89??e8????????c6":  // non-unique sig
+__thiscall void ChoiceBox::OnTouch(ChoiceBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".~*e8(????????)e9????????8d4dd0":  // non-unique sig
+__thiscall void ChoiceBox::IncreaseFont(ChoiceBox *this);
+".578d":  // non-unique sig
+__thiscall void ChoiceBox::SetChoices(ChoiceBox *this, const std::string &mainText, std::vector<ChoiceText> *newChoices, std::vector<ChoiceText> *choicesSecond);
+
+
+struct ChoiceBox
+{{
+    std::vector<ChoiceText*> GetChoices()
+    {
+        std::vector<ChoiceText*> ret = std::vector<ChoiceText*>();
+        for (int i=0; i < (int)this->choices.size(); ++i)
+        {
+            ret.push_back(&this->choices[i]);
+        }
+
+        return ret;
+    }
+}};

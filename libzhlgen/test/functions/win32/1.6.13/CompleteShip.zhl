@@ -1,0 +1,62 @@
+"558b490889e583e4f0e8????????c9c3578d7c240883e4f0ff77fc5589e55753":  // unique sig
+__thiscall void CompleteShip::PauseLoop(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall void CompleteShip::Restart(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall void CompleteShip::constructor(CompleteShip *this, SpaceManager *space, bool unk, int unk2);
+".57":  // non-unique sig
+__thiscall void CompleteShip::SetShip(CompleteShip *this, ShipManager *ship);
+".57":  // non-unique sig
+__thiscall void CompleteShip::OnInit(CompleteShip *this, const ShipBlueprint* blueprint, int unk);
+".57":  // non-unique sig
+__thiscall void CompleteShip::AddBoarders(CompleteShip *this, int amount, const std::string& race, bool unk2);
+".578d":  // non-unique sig
+__thiscall CrewMember *CompleteShip::AddCrewMember(CompleteShip *this, const CrewBlueprint* blueprint, bool hostile);
+".00>57":  // non-unique sig
+__thiscall CrewMember *CompleteShip::AddCrewMember(CompleteShip *this, const std::string& race, const std::string& name, bool hostile);
+".578d":  // non-unique sig
+__thiscall Drone *CompleteShip::AddDrone(CompleteShip *this, const DroneBlueprint *blueprint, int unk);
+".57":  // non-unique sig
+__thiscall void *CompleteShip::AddCrewMember(CompleteShip *this, CrewMember *member, int unk);
+".55":  // non-unique sig
+__thiscall void CompleteShip::SaveState(CompleteShip *this, int unk);
+".57":  // non-unique sig
+__thiscall void CompleteShip::LoadState(CompleteShip *this, int unk);
+".57":  // non-unique sig
+__thiscall void CompleteShip::InitiateTeleport(CompleteShip *this, int targetRoom, int command);
+".578d":  // non-unique sig
+__thiscall void CompleteShip::OnLoop(CompleteShip *this);
+".5589":  // non-unique sig
+__thiscall std::vector<CrewMember*> CompleteShip::GetTeleportingParty(CompleteShip *this);
+".55":  // non-unique sig
+__thiscall void CompleteShip::KillRandomCrew(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall int CompleteShip::CountCrew(CompleteShip *this, bool boarders);
+".8b":  // non-unique sig
+__thiscall void CompleteShip::Jump(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall void CompleteShip::SetEnemyShip(CompleteShip *this, CompleteShip *other);
+".57":  // non-unique sig
+__thiscall bool CompleteShip::DeadCrew(CompleteShip *this);
+".578d":  // non-unique sig
+__thiscall std::vector<CrewMember*> CompleteShip::TeleportCrew(CompleteShip *this, int roomId, bool intruders);
+".57":  // non-unique sig
+__thiscall void CompleteShip::OnRender(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall void CompleteShip::OnRenderSpace(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall void CompleteShip::OnRenderShip(CompleteShip *this, bool unk1, bool unk2);
+".f3":  // non-unique sig
+__thiscall void CompleteShip::OnCleanup(CompleteShip *this);
+".57":  // non-unique sig
+__thiscall void CompleteShip::destructor(CompleteShip *this);
+"^31c0c39090909090909090909090909031c0c39090909090909090909090909031c0c390909090909090909090909090b801000000c39090909090909090909031c0c39090909090909090909090909057":  // non-unique sig
+__thiscall bool CompleteShip::IncomingFire(CompleteShip *this);
+".31":  // non-unique sig
+__thiscall bool CompleteShip::IsBoss(CompleteShip *this);
+
+
+struct CompleteShip
+{{
+	void CheckTeleportMovement();
+}};

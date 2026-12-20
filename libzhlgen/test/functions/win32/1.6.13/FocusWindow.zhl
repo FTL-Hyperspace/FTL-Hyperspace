@@ -1,0 +1,43 @@
+"^f3c39090909090909090909090909090d9":  // non-unique sig
+__thiscall void FocusWindow::destructor(FocusWindow *this);
+".^c2":  // non-unique sig
+__thiscall void FocusWindow::MouseUp(FocusWindow *this, int mX, int mY);
+".^31":  // non-unique sig
+__thiscall bool FocusWindow::KeyDown(FocusWindow *this, SDLKey sym);
+".^f3":  // non-unique sig
+__thiscall void FocusWindow::OnLoop(FocusWindow *this);
+".^31":  // non-unique sig
+__thiscall bool FocusWindow::KeyUp(FocusWindow *this, SDLKey sym);
+".^c2":  // non-unique sig
+__thiscall void FocusWindow::MouseRightClick(FocusWindow *this, int mX, int mY);
+".^31":  // non-unique sig
+__thiscall bool FocusWindow::PriorityPopup(FocusWindow *this);
+".^31":  // non-unique sig
+__thiscall bool FocusWindow::LockWindow(FocusWindow *this);
+"80791000750ac2":  // unique sig
+__thiscall void FocusWindow::MouseClick(FocusWindow *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall void FocusWindow::constructor(FocusWindow *this);
+".^558b":  // non-unique sig
+__thiscall void FocusWindow::SetOpen(FocusWindow *this, bool open);
+".^f3c3":  // non-unique sig
+__thiscall void FocusWindow::OnRender(FocusWindow *this);
+".c6":  // non-unique sig
+__thiscall void FocusWindow::Open(FocusWindow *this);
+".57":  // non-unique sig
+__thiscall void FocusWindow::MouseMove(FocusWindow *this, int x, int y);
+".5589":  // non-unique sig
+__thiscall void FocusWindow::OnTouch(FocusWindow *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".^5589e58b":  // non-unique sig
+__thiscall void FocusWindow::SetPosition(FocusWindow *this, Point p);
+".c6":  // non-unique sig
+__thiscall void FocusWindow::Close(FocusWindow *this);
+
+
+struct FocusWindow
+{{
+	FocusWindow()
+	{
+		this->constructor();
+	}
+}};

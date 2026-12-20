@@ -1,0 +1,41 @@
+"^8b015589e55389":  // non-unique sig
+__thiscall bool WeaponBox::Powered(WeaponBox *this);
+".^8d":  // non-unique sig
+__thiscall std::string WeaponBox::GetType(WeaponBox *this);
+".^8b":  // non-unique sig
+__thiscall bool WeaponBox::Empty(WeaponBox *this);
+".^578d":  // non-unique sig
+__thiscall std::string WeaponBox::Name(WeaponBox *this);
+".^8b":  // non-unique sig
+__thiscall void WeaponBox::SetDefaultAutofire(WeaponBox *this, bool val);
+".^8b01":  // non-unique sig
+__thiscall int WeaponBox::RealRequiredPower(WeaponBox *this);
+".^8b01":  // non-unique sig
+__thiscall int WeaponBox::GetBonusPower(WeaponBox *this);
+"578d7c240883e4f0ff77fc5589e5575389cb83ec108b070fb657040fb6c08904":  // unique sig
+__thiscall void WeaponBox::RenderBox(WeaponBox *this, bool dragging, bool flashPowerBox);
+".57":  // non-unique sig
+__thiscall void WeaponBox::RenderIcon(WeaponBox *this, Point *p);
+".^578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void WeaponBox::OnLoop(WeaponBox *this);
+".^578d":  // non-unique sig
+__thiscall void WeaponBox::SetWeapon(WeaponBox *this, ProjectileFactory *weap);
+".*e8(????????)8d65":  // non-unique sig
+__thiscall void WeaponBox::RenderBox1(WeaponBox *this, bool dragging, bool flashPowerBox);
+".^578d":  // non-unique sig
+__thiscall void WeaponBox::UpdateCooldownBox(WeaponBox *this, bool forIcon, Point p);
+".^578d":  // non-unique sig
+__thiscall void WeaponBox::constructor(WeaponBox *this, Point loc);
+".^578d":  // non-unique sig
+__thiscall std::string WeaponBox::GenerateTooltip(WeaponBox *this);
+".^8b0155":  // non-unique sig
+__thiscall bool WeaponBox::GetHacked(WeaponBox *this);
+".55":  // non-unique sig
+__thiscall GL_Color WeaponBox::StatusColor(WeaponBox *this);
+".^5589e557":  // non-unique sig
+__thiscall void WeaponBox::destructor(WeaponBox *this);
+
+
+struct WeaponBox
+{{
+}};

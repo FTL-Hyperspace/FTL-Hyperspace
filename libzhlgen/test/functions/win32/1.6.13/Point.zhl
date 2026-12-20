@@ -1,0 +1,55 @@
+"c70101000080":  // unique sig
+__thiscall void Point::constructor(Point *this);
+".8b":  // non-unique sig
+__thiscall void Point::constructor(Point *this, int x, int y);
+".55":  // non-unique sig
+__thiscall int Point::RelativeDistance(Point *this, Point other);
+".55":  // non-unique sig
+__thiscall int Point::Distance(Point *this, Point other);
+".55":  // non-unique sig
+__thiscall float Point::Slope(Point *this, Point p);
+".55":  // non-unique sig
+static cleanup __cdecl int Point::DistancePath(std::vector<Point> *path);
+".55":  // non-unique sig
+__thiscall bool Point::equals(Point *this, Point p);
+".55":  // non-unique sig
+__thiscall Point Point::RotatePoint(Point *this, float angle);
+".55":  // non-unique sig
+__thiscall Point Point::RotatePoint(Point *this, float angle, Point p);
+
+
+struct Point
+{{
+	Point(int xx, int yy) : x(xx), y(yy)  { }
+	Point() { }
+
+	Point operator+(const Point& other)
+	{
+		return Point(x + other.x, y + other.y);
+	}
+
+	Point operator-(const Point& other)
+	{
+		return Point(x - other.x, y - other.y);
+	}
+
+	Point operator/(int amount)
+	{
+		return Point(x / amount, y / amount);
+	}
+
+	Point operator*(int amount)
+	{
+		return Point(x * amount, y * amount);
+	}
+
+	//Required for std::map with Point keys to function properly
+    bool operator<(const Point& other) const
+    {
+        if (x == other.x) return y < other.y;
+        return x < other.x;
+    }
+
+	friend bool operator==(const Point &a, const Point &b) {return a.x==b.x && a.y==b.y;}
+	friend bool operator!=(const Point &a, const Point &b) {return a.x!=b.x || a.y!=b.y;}
+}};

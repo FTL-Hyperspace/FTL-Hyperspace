@@ -1,0 +1,79 @@
+"8b416485c07409":  // unique sig
+__thiscall Blueprint* EquipmentBox::GetBlueprint(EquipmentBox *this);
+".^5731":  // non-unique sig
+__thiscall void EquipmentBox::SetBlueprint(EquipmentBox *this, InfoBox *infoBox, bool detailedBox);
+".^8b4160":  // non-unique sig
+__thiscall int EquipmentBox::GetItemValue(EquipmentBox *this);
+".^8b5160":  // non-unique sig
+noHook bool EquipmentBox::IsEmpty(EquipmentBox *this);
+".^8b442404":  // non-unique sig
+__thiscall void EquipmentBox::SetColor(EquipmentBox *this, GL_Color color);
+".^8b":  // non-unique sig
+__thiscall void EquipmentBox::SetBlocked(EquipmentBox *this, bool val);
+".^8b44":  // non-unique sig
+__thiscall void EquipmentBox::ForceHitBox(EquipmentBox *this, Globals::Rect *newBox);
+".^5766":  // non-unique sig
+__thiscall void EquipmentBox::InitPrimitives(EquipmentBox *this);
+".^578d":  // non-unique sig
+__thiscall void EquipmentBox::constructor(EquipmentBox *this, Point loc, int slot, Point size);
+".^578d":  // non-unique sig
+__thiscall void EquipmentBox::constructor(EquipmentBox *this, Point pos, int slot);
+".^*e8(????????)83":  // non-unique sig
+__thiscall void EquipmentBox::RenderLabels(EquipmentBox *this, bool unk);
+".^8b5160":  // non-unique sig
+__thiscall int EquipmentBox::GetType(EquipmentBox *this, bool forcedEmpty);
+".^8b4160":  // non-unique sig
+__thiscall bool EquipmentBox::CanHoldDrone(EquipmentBox *this);
+".^8b??60":  // non-unique sig
+__thiscall bool EquipmentBox::CanHoldWeapon(EquipmentBox *this);
+".^5589e55389cb83c3":  // non-unique sig
+__thiscall void EquipmentBox::destructor(EquipmentBox *this);
+".^53":  // non-unique sig
+__thiscall void EquipmentBox::MouseMove(EquipmentBox *this, int x, int y);
+".66":  // non-unique sig
+__thiscall void EquipmentBox::Restart(EquipmentBox *this); // original name: RemoveItem
+// Folded with Restart in the Windows builds
+declare virtual __thiscall void EquipmentBox::RemoveItem(EquipmentBox *this);
+".^5589":  // non-unique sig
+__thiscall void EquipmentBox::SetPosition(EquipmentBox *this, Point pos);
+".8b44":  // non-unique sig
+__thiscall void EquipmentBox::AddItem(EquipmentBox *this, EquipmentBoxItem item);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec5c":  // non-unique sig
+__thiscall void EquipmentBox::OnRender(EquipmentBox *this, bool isEmpty);
+".578d7c240883e4f0ff77fc5589e55756538d":  // non-unique sig
+__thiscall void EquipmentBox::UpdateBoxImage(EquipmentBox *this, bool unk);
+
+
+".!c7>03(????????)8904":
+vtable VTableSig_EquipmentBox;
+[5]:
+__thiscall void EquipmentBox::RenderIcon(EquipmentBox *this);
+__thiscall void EquipmentBox::SetShipManager(EquipmentBox *this, ShipManager *ship);
+[8]:
+__thiscall void EquipmentBox::OnTouch(EquipmentBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+[12]:
+override __thiscall void EquipmentBox::RemoveItem(EquipmentBox *this);
+[15]:
+__thiscall bool EquipmentBox::CanHoldAugment(EquipmentBox *this);
+__thiscall void EquipmentBox::CheckContents(EquipmentBox *this);
+[18]:
+__thiscall bool EquipmentBox::IsCargoBox(EquipmentBox *this);
+__thiscall bool EquipmentBox::CanHoldCrew(EquipmentBox *this);
+__thiscall bool EquipmentBox::CanDoJob(EquipmentBox *this);
+
+struct EquipmentBox depends (AugmentBlueprint)
+{{
+	EquipmentBox()
+	{
+	}
+
+	EquipmentBox(Point pos, int slot)
+	{
+		this->constructor(pos, slot);
+	}
+
+	bool IsEmpty()
+	{
+		return !item.pWeapon && !item.pDrone && (!item.augment || item.augment->name.empty()) && !item.pCrew;
+	}
+}};

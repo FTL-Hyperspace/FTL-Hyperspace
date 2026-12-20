@@ -46,6 +46,6 @@ cleanup __amd64 void DroneSystem::AddDamage(DroneSystem *this, int amount); // 1
 ".55":  //
 cleanup __amd64 void DroneSystem::ModifyDroneCount(DroneSystem *this, int amount); // 1001ec580 Linux DWARF prototype catalog by linkage
 "!.55":  //
-virtual cleanup __amd64 void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
+cleanup __amd64 void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
 ".55":  //
 cleanup __amd64 void DroneSystem::SwapDrones(DroneSystem *this, int slot1, int slot2); // 1001ec5d0 Linux DWARF prototype catalog by linkage

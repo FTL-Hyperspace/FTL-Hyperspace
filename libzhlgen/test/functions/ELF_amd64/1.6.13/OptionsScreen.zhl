@@ -32,11 +32,3 @@ cleanup __amd64 void OptionsScreen::MouseClick(OptionsScreen *this, int mX, int 
 cleanup __amd64 void OptionsScreen::OnTouch(OptionsScreen *this, TouchAction action, int id, int x, int y, int initialX, int initialY); // 0054acb0 DWARF original prototype
 "!.554889fd488dbf????????534883ec0848c787":  // non-unique sig
 cleanup __amd64 void OptionsScreen::destructor(OptionsScreen *this); // 0054bcb0 DWARF original prototype, Itanium D1 destructor, cross-version alternative
-
-
-struct OptionsScreen {{
-    struct Steam1613OptionsScreenStructAdditions {
-        bool showSyncAchievements;
-        TextButton syncAchievementsButton;
-    };
-}};

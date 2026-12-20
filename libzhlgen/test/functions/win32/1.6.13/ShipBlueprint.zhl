@@ -1,0 +1,14 @@
+"^578d91":  // non-unique sig
+__thiscall void ShipBlueprint::destructor(ShipBlueprint *this);
+".^578d":  // non-unique sig
+__thiscall void ShipBlueprint::constructor(ShipBlueprint *this);
+".^578d7c":  // non-unique sig
+__thiscall void ShipBlueprint::constructor(ShipBlueprint *this, ShipBlueprint *param_1);
+".^~*83ec0889??891c24e8(????????)83":  // non-unique sig
+__thiscall std::string ShipBlueprint::Print(ShipBlueprint *this);
+
+
+struct ShipBlueprint
+{{
+
+}};

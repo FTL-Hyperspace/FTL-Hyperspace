@@ -1,0 +1,24 @@
+//".b801000000c2040090909090909090":  // unique sig
+// __thiscall int DroneEquipBox::GetType(DroneEquipBox *this, bool forcedEmpty);
+"^8b414485":  // non-unique sig
+__thiscall bool DroneEquipBox::CanDoJob(DroneEquipBox *this);
+".^31":  // non-unique sig
+__thiscall bool DroneEquipBox::CanHoldAugment(DroneEquipBox *this);
+".^31":  // non-unique sig
+__thiscall bool DroneEquipBox::CanHoldWeapon(DroneEquipBox *this);
+".^8b":  // non-unique sig
+__thiscall bool DroneEquipBox::CanHoldDrone(DroneEquipBox *this);
+".^31":  // non-unique sig
+__thiscall bool DroneEquipBox::IsCargoBox(DroneEquipBox *this);
+".5589e55389cb83c3":  // non-unique sig
+__thiscall void DroneEquipBox::destructor(DroneEquipBox *this);
+"*e8(????????)8b45cc8b4dd083ec108945dc8b45c8890424e8????????8b0383ec043bb02c":  // unique sig
+__thiscall void DroneEquipBox::constructor(DroneEquipBox *this, Point location, DroneSystem *sys, int slot);
+".^5589e55389cb8b4d0883e4f0e8????????85c0894344":  // non-unique sig
+__thiscall void DroneEquipBox::SetShipManager(DroneEquipBox *this, ShipManager *ship);
+".^8b414485c074??578d7c240883e4f0ff77fc5589e5575389cb83ec108b517489c18954":  // non-unique sig
+__thiscall void DroneEquipBox::AddItem(DroneEquipBox *this, EquipmentBoxItem *newItem);
+".8b414485c074|.57":  // non-unique sig
+__thiscall void DroneEquipBox::RemoveItem(DroneEquipBox *this);
+"89c88b4944|8b414485c07439578d7c240883e4f0ff77fc5589e5575389cb83ec108b517489c1891424e8????????89":  // unique sig
+__thiscall void DroneEquipBox::CheckContents(DroneEquipBox *this);

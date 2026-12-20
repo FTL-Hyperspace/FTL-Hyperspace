@@ -28,8 +28,12 @@ cp LICENSE COPYRIGHT.md "build-package-windows/"
 # Package Hyperspace.ftl from Mod Files
 "$SCRIPT_DIR/package-basemod.sh" build-package-windows/Hyperspace.ftl
 
-# Built Hyperspace.dll
-cp build-*/Hyperspace.dll "build-package-windows/${EXTRACT_DIR}/"
+# Built dll for each version
+cp build-windows-1.6.9-release/Hyperspace.dll "build-package-windows/${EXTRACT_DIR}/"
+cp build-windows-1.6.12-release/Hyperspace.1.6.12.x86.dll "build-package-windows/${EXTRACT_DIR}/"
+cp build-windows-1.6.13-release/Hyperspace.1.6.13.x86.dll "build-package-windows/${EXTRACT_DIR}/"
+# New open-source xinput1_4.dll with smart version detection (no longer a binary blob)
+cp build-windows-loader/xinput1_4.dll "build-package-windows/${EXTRACT_DIR}/"
 
 cd build-package-windows
 zip -r "../FTL.Hyperspace.${VERSION}-Windows.zip" *

@@ -1,0 +1,496 @@
+"578d7c240883e4f0ff77fc5589e557565383ec4c8b078b57":  // unique sig
+__thiscall void ShipManager::DamageTarget(ShipManager *this, Pointf location, Damage damage);
+".5731":  // non-unique sig
+__thiscall bool ShipManager::DamageShield(ShipManager *this, Pointf location, Damage damage, bool forceHit);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetTempVision(ShipManager *this, Pointf location);
+".578b":  // non-unique sig
+__thiscall bool ShipManager::ContainsMindControlledEnemy(ShipManager *this);
+".55":  // non-unique sig
+__thiscall void ShipManager::SetSafe(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::SaveCrewPositions(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::UpgradeAll(ShipManager *this);
+".55":  // non-unique sig
+__thiscall bool ShipManager::CanFitSystem(ShipManager *this, int systemId);
+".55":  // non-unique sig
+cleanup bool ShipManager::CanFitSubsystem(ShipManager *this<ecx>);
+".c2":  // non-unique sig
+__thiscall void ShipManager::HackingIonPulse(ShipManager *this, ShipSystem *_sil__DO_NOT_USE_system);
+".55":  // non-unique sig
+__thiscall int ShipManager::CountBoarders(ShipManager *this, int iRoomId);
+".57":  // non-unique sig
+__thiscall int ShipManager::DamageHull(ShipManager *this, int dmg, bool force);
+".57":  // non-unique sig
+__thiscall void ShipManager::ModifyScrapCount(ShipManager *this, int scrap, bool income);
+".578d":  // non-unique sig
+__thiscall void ShipManager::SetCloaked(ShipManager *this, bool val);
+".55":  // non-unique sig
+__thiscall int ShipManager::CountTeleportingCrew(ShipManager *this, int roomId, bool intruders);
+".578d":  // non-unique sig
+__thiscall void ShipManager::RemoveCrewmember(ShipManager *this, CrewMember *crew);
+".57b9":  // non-unique sig
+__thiscall CrewMember* ShipManager::FindCrew(ShipManager *this, const CrewBlueprint *bp);
+".5589":  // non-unique sig
+__thiscall int ShipManager::GetSystemCount(ShipManager *this);
+".55":  // non-unique sig
+__thiscall int ShipManager::GetSubSystemCount(ShipManager *this);
+".55":  // non-unique sig
+__thiscall int ShipManager::CountPlayerCrew(ShipManager *this);
+".5589":  // non-unique sig
+__thiscall int ShipManager::CountCrew(ShipManager *this, bool boarders);
+".55":  // non-unique sig
+__thiscall int ShipManager::CountCrewShipId(ShipManager *this, int roomId, int shipId);
+".5589":  // non-unique sig
+__thiscall bool ShipManager::DeadCrew(ShipManager *this);
+".5731":  // non-unique sig
+__thiscall bool ShipManager::IsCrewOverFull(ShipManager *this);
+".57":  // non-unique sig
+__thiscall bool ShipManager::IsCrewFull(ShipManager *this);
+".0f":  // non-unique sig
+__thiscall bool ShipManager::CheckCloakAchievement(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall void ShipManager::ChargeAllWeapons(ShipManager *this);
+".5589":  // non-unique sig
+__thiscall void ShipManager::CheckBatteryPower(ShipManager *this);
+".55":  // non-unique sig
+__thiscall void ShipManager::PauseLoop(ShipManager *this);
+".8b44":  // non-unique sig
+__thiscall void ShipManager::SetShowHacking(ShipManager *this, bool val);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetLastDamage(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetDestroyed(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::Blowup(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::JumpLeave(ShipManager *this);
+".8b49":  // non-unique sig
+__thiscall void ShipManager::DrainSuperShields(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall void ShipManager::PowerSuperShields(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall void ShipManager::SystemJump(ShipManager *this);
+".8b81":  // non-unique sig
+__thiscall void ShipManager::CloneHealing1(ShipManager *this);
+".c23c":  // non-unique sig
+__thiscall void ShipManager::CalculateDamage(ShipManager *this, float x, float y, Damage damage);
+".f3":  // non-unique sig
+__thiscall void ShipManager::AccelerateJumpTrack(ShipManager *this);
+".57":  // non-unique sig
+__thiscall bool ShipManager::ValidTargetPosition(ShipManager *this, Pointf location);
+//".5781c1940000008d7c240883e4f0ff77fc5589e55753":  // unique sig
+// __thiscall void ShipManager::LockdownRoom(ShipManager *this, int roomId, Pointf position);
+".578d":  // non-unique sig
+__thiscall bool ShipManager::DamageCrew(ShipManager *this, CrewMember *crew, Damage dmg);
+".578d":  // non-unique sig
+__thiscall CollisionResponse ShipManager::CollisionHull(ShipManager *this, Pointf point, Damage damage);
+".57":  // non-unique sig
+__thiscall void ShipManager::AssignRoom(ShipManager *this, CrewMember *crew, int roomId);
+".57":  // non-unique sig
+__thiscall void ShipManager::SaveSuperDrones(ShipManager *this, int fd);
+".8b51":  // non-unique sig
+__thiscall void ShipManager::DestroyBoardingDrones(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::Wait(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::JumpArrive(ShipManager *this);
+".8b81":  // non-unique sig
+__thiscall bool ShipManager::IntrudersArrived(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall void ShipManager::InstantPowerShields(ShipManager *this);
+".57":  // non-unique sig
+__thiscall Repairable *ShipManager::CheckForRepair(ShipManager *this, Point to, Point from);
+".5589":  // non-unique sig
+__thiscall void ShipManager::ModelViewUpdate(ShipManager *this, Pointf position, float heading);
+".0f":  // non-unique sig
+__thiscall bool ShipManager::CanReceiveTeleport(ShipManager *this);
+".55":  // non-unique sig
+__thiscall void ShipManager::OnCleanup(ShipManager *this);
+".57":  // non-unique sig
+__thiscall Pointf ShipManager::GetRandomRoomCenter(ShipManager *this);
+".57":  // non-unique sig
+noHook Pointf ShipManager::GetRoomCenter(ShipManager *this, int roomId);
+".5531":  // non-unique sig
+__thiscall std::vector<CrewMember*> ShipManager::GetCrewList(ShipManager *this);
+".55":  // non-unique sig
+__thiscall std::vector<ShipSystem*> ShipManager::GetSystemList(ShipManager *this);
+".55":  // non-unique sig
+__thiscall std::pair<int, int> ShipManager::GetAvailablePower(ShipManager *this);
+".55":  // non-unique sig
+__thiscall int ShipManager::GetSystemPower(ShipManager *this, int systemId);
+".55":  // non-unique sig
+__thiscall void ShipManager::ClearStatusAll(ShipManager *this);
+".55":  // non-unique sig
+__thiscall void ShipManager::ClearStatusSystem(ShipManager *this, int system);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetSystemPowerLimit(ShipManager *this, int systemId, int limit);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetSystemPowerLoss(ShipManager *this, int systemId, int powerLoss);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetSystemDividePower(ShipManager *this, int systemId, int amount);
+".55":  // non-unique sig
+__thiscall int ShipManager::GetSystemAvailablePower(ShipManager *this, int systemId);
+".55":  // non-unique sig
+__thiscall int ShipManager::GetOverPowered(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetSystemDamage(ShipManager *this, int systemId);
+".55":  // non-unique sig
+__thiscall std::pair<int, int> ShipManager::GetSystemPowerLevel(ShipManager *this, int systemId);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetSystemHealth(ShipManager *this, int systemId);
+".57":  // non-unique sig
+__thiscall bool ShipManager::IncreaseSystemPower(ShipManager *this, int systemId);
+".57":  // non-unique sig
+__thiscall bool ShipManager::ForceIncreaseSystemPower(ShipManager *this, int systemId);
+".57":  // non-unique sig
+__thiscall bool ShipManager::ForceDecreaseSystemPower(ShipManager *this, int sys);
+".8b":  // non-unique sig
+__thiscall ShipSystem *ShipManager::GetSystemInRoom(ShipManager *this, int roomId);
+".55":  // non-unique sig
+__thiscall int ShipManager::GetSystemRoom(ShipManager *this, int sysId);
+".8b44":  // non-unique sig
+__thiscall ShipSystem* ShipManager::GetSystem(ShipManager *this, int systemId);
+".8b":  // non-unique sig
+__thiscall bool ShipManager::DoorsFunction(ShipManager *this);
+".55":  // non-unique sig
+__thiscall bool ShipManager::SystemLocked(ShipManager *this, int systemId);
+".55":  // non-unique sig
+__thiscall bool ShipManager::SystemFunctions(ShipManager *this, int systemId);
+".8b":  // non-unique sig
+__thiscall bool ShipManager::HasSystem(ShipManager *this, int systemId);
+".55":  // non-unique sig
+__thiscall int ShipManager::SystemRoom(ShipManager *this, int systemId);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetSystemPowerMax(ShipManager *this, int systemId);
+".55":  // non-unique sig
+__thiscall int ShipManager::CanUpgrade(ShipManager *this, int systemId, int amount);
+".57":  // non-unique sig
+__thiscall void ShipManager::UpgradeSystem(ShipManager *this, int id, int amount);
+".55":  // non-unique sig
+__thiscall std::pair<float, float> ShipManager::GetAvailableFuel(ShipManager *this);
+".57":  // non-unique sig
+__thiscall bool ShipManager::CommandCrewMoveRoom(ShipManager *this, CrewMember *crew, int roomId);
+".57":  // non-unique sig
+__thiscall CrewMember* ShipManager::GetSelectedCrewPoint(ShipManager *this, int x, int y, bool intruder);
+".578d":  // non-unique sig
+__thiscall std::string ShipManager::GetTooltip(ShipManager *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall Repairable *ShipManager::GetSelectedRepair(ShipManager *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall bool ShipManager::PowerWeapon(ShipManager *this, ProjectileFactory *weapon, bool userDriven, bool force);
+".578d":  // non-unique sig
+__thiscall bool ShipManager::DePowerWeapon(ShipManager *this, ProjectileFactory *weapon, bool userDriven);
+".8b44":  // non-unique sig
+__thiscall int ShipManager::GetItemCount(ShipManager *this, int type);
+".57":  // non-unique sig
+__thiscall void ShipManager::AddItem(ShipManager *this, ItemBlueprint *item);
+".57":  // non-unique sig
+__thiscall void ShipManager::ModifyDroneCount(ShipManager *this, int drones);
+".57":  // non-unique sig
+__thiscall int ShipManager::GetWeaponValue(ShipManager *this, int slot);
+".57":  // non-unique sig
+__thiscall int ShipManager::GetDroneValue(ShipManager *this, int slot);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetWeaponTotal(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetDroneTotal(ShipManager *this);
+".f3":  // non-unique sig
+__thiscall void ShipManager::RemoveRoom(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetOxygenPercentage(ShipManager *this);
+".57":  // non-unique sig
+__thiscall float ShipManager::GetOxygenLevel(ShipManager *this, int roomId);
+".55":  // non-unique sig
+__thiscall std::vector<float> ShipManager::GetOxygenLevels(ShipManager *this);
+".5589":  // non-unique sig
+__thiscall void ShipManager::RemapSystemKeys(ShipManager *this);
+".57":  // non-unique sig
+__thiscall int ShipManager::RemoveWeapon(ShipManager *this, int slot);
+".57":  // non-unique sig
+__thiscall int ShipManager::RemoveDrone(ShipManager *this, int slot);
+".57":  // non-unique sig
+__thiscall int ShipManager::AddWeapon(ShipManager *this, const WeaponBlueprint* bp, int slot);
+".55":  // non-unique sig
+__thiscall SpaceDrone *ShipManager::GetNewDroneArrivals(ShipManager *this);
+".8b41":  // non-unique sig
+__thiscall WeaponSystem *ShipManager::GetWeaponSystem(ShipManager *this);
+".578d":  // non-unique sig
+__thiscall void ShipManager::ModifyMissileCount(ShipManager *this, int missiles);
+".8b81":  // non-unique sig
+__thiscall int ShipManager::GetMissileCount(ShipManager *this);
+".55":  // non-unique sig
+__thiscall std::vector<Drone*> ShipManager::GetDroneList(ShipManager *this);
+".55":  // non-unique sig
+__thiscall std::vector<SpaceDrone*> ShipManager::GetSpaceDrones(ShipManager *this);
+".53":  // non-unique sig
+__thiscall int ShipManager::IsSystemHacked(ShipManager *this, int systemId);
+".^5589e556":  // non-unique sig
+__thiscall Projectile *ShipManager::GetNextShot(ShipManager *this);
+".~*c704240500000089f9e8(????????)83":  // non-unique sig
+__thiscall int ShipManager::IsSystemHacked2(ShipManager *this, int systemId);
+"~*89d9e8(????????)89f2":  // unique sig
+__thiscall bool ShipManager::ShipFlying(ShipManager *this);
+".8b414c":  // non-unique sig
+__thiscall DroneSystem *ShipManager::GetDroneSystem(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall void ShipManager::ShutdownAllPower(ShipManager *this);
+".57":  // non-unique sig
+__thiscall bool ShipManager::DePowerDrone(ShipManager *this, Drone *drone, bool userDriven);
+".8b51":  // non-unique sig
+__thiscall void ShipManager::SetPlayerCrewScale(ShipManager *this, float scale);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void ShipManager::constructor(ShipManager *this, int shipId);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetShowWeaponCharge(ShipManager *this, bool val);
+".00>57":  // non-unique sig
+__thiscall std::vector<ProjectileFactory*> ShipManager::GetWeaponList(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::RemoveItem(ShipManager *this, const std::string& name);
+".578d":  // non-unique sig
+__thiscall void ShipManager::ExportBattleState(ShipManager *this, int file);
+".578d":  // non-unique sig
+__thiscall void ShipManager::StartSubExplosion(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::StartFire(ShipManager *this, int roomId);
+".5783":  // non-unique sig
+__thiscall int ShipManager::GetFireCount(ShipManager *this, int roomId);
+".57":  // non-unique sig
+__thiscall int ShipManager::GetFireCount(ShipManager *this);
+".578d7c":  // non-unique sig
+__thiscall void ShipManager::RemoveCrewmember(ShipManager *this, int slot);
+".578d7c240883e4f0ff77fc5589e557565383ec5c":  // non-unique sig
+__thiscall CrewBlueprint ShipManager::SelectRandomCrew(ShipManager *this, int seed, const std::string& racePref);
+".578d":  // non-unique sig
+__thiscall CollisionResponse ShipManager::CollisionShield(ShipManager *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+".57":  // non-unique sig
+__thiscall void ShipManager::PulsarDamage(ShipManager *this);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void ShipManager::DamageSystem(ShipManager *this, int systemId, Damage damage);
+".578d":  // non-unique sig
+__thiscall void ShipManager::SunDamage(ShipManager *this);
+".578d":  // non-unique sig
+__thiscall CollisionResponse ShipManager::CollisionMoving(ShipManager *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+".578d7c240883e4f0ff77fc5589e557565389??81":  // non-unique sig
+__thiscall bool ShipManager::DamageArea(ShipManager *this, Pointf location, Damage dmg, bool forceHit);
+".8b??0485????????????????00":  // non-unique sig
+__thiscall void ShipManager::RenderChargeBars(ShipManager *this);
+".8d????00000000>578d":  // non-unique sig
+__thiscall std::vector<Pointf> ShipManager::GetAllTargettingPoints(ShipManager *this);
+".578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall CrewDrone *ShipManager::CreateCrewDrone(ShipManager *this, const DroneBlueprint *bp);
+".^578d41":  // non-unique sig
+__thiscall void ShipManager::UpdateEnvironment(ShipManager *this);
+".^578d7c240883e4f0ff77fc5589e557565389ce":  // non-unique sig
+__thiscall void ShipManager::PrepareSuperDrones(ShipManager *this);
+".^578d":  // non-unique sig
+__thiscall void ShipManager::LoadSuperDrones(ShipManager *this, int fd);
+".~*e8(????????)83ec088b??cc":  // non-unique sig
+__thiscall void ShipManager::CheckCrystalAugment(ShipManager *this, Pointf pos);
+"~*e8(????????)83834c":  // unique sig
+__thiscall void ShipManager::PrepareSuperBarrage(ShipManager *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec4c":  // non-unique sig
+__thiscall int ShipManager::CreateSystems(ShipManager *this);
+".578d7c240883e4f0ff77fc5589e557565383":  // non-unique sig
+__thiscall int ShipManager::GetMaxSystemLevel(ShipManager *this, int sysId);
+".578d7c":  // non-unique sig
+__thiscall bool ShipManager::DamageBeam(ShipManager *this, Pointf location1, Pointf location2, Damage dmg);
+".578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void ShipManager::UpdateCrewmembers(ShipManager *this);
+".578d7c":  // non-unique sig
+__thiscall void ShipManager::KillEveryone(ShipManager *this, bool noClone);
+".57":  // non-unique sig
+__thiscall bool ShipManager::PowerDrone(ShipManager *this, Drone *drone, int roomId, bool userDriven, bool force);
+".57":  // non-unique sig
+__thiscall void ShipManager::ImportBattleState(ShipManager *this, int file);
+".578d":  // non-unique sig
+__thiscall void ShipManager::OnLoop(ShipManager* this);
+".578d7c":  // non-unique sig
+__thiscall void ShipManager::OnLoop1(ShipManager *this);
+".57":  // non-unique sig
+__thiscall ShipBlueprint ShipManager::SaveToBlueprint(ShipManager *this, bool overwrite);
+".578d":  // non-unique sig
+__thiscall void ShipManager::KillRandomCrew(ShipManager *this);
+".57":  // non-unique sig
+__thiscall void ShipManager::KillSpecificCrew(ShipManager *this, const std::string &name);
+".57":  // non-unique sig
+__thiscall void ShipManager::KillCrew(ShipManager *this, CrewBlueprint *blueprint);
+".57":  // non-unique sig
+__thiscall void ShipManager::AddInitialCrew(ShipManager *this, std::vector<CrewBlueprint>& blueprints);
+".578d":  // non-unique sig
+__thiscall CrewMember *ShipManager::AddCrewMemberFromString(ShipManager *this, const std::string& name, const std::string& race, bool intruder, int roomId, bool init, bool male);
+".578d813806|.5789c80538":  // non-unique sig
+__thiscall void ShipManager::ExportShip(ShipManager *this, int file);
+".578d7c":  // non-unique sig
+__thiscall void ShipManager::destructor(ShipManager *this);
+".55":  // non-unique sig
+__thiscall void ShipManager::destructor2(ShipManager *this);
+".57":  // non-unique sig
+__thiscall SpaceDrone *ShipManager::CreateSpaceDrone(ShipManager *this, const DroneBlueprint *bp);
+".578d":  // non-unique sig
+__thiscall Drone *ShipManager::CreateDrone(ShipManager *this, DroneBlueprint *drone);
+".57":  // non-unique sig
+__thiscall Drone* ShipManager::AddDrone(ShipManager *this, const DroneBlueprint *bp, int slot);
+".57":  // non-unique sig
+__thiscall void ShipManager::AddEquipmentFromList(ShipManager *this, std::vector<std::string> *equipmentList);
+".57":  // non-unique sig
+__thiscall void ShipManager::CreateArmory(ShipManager *this);
+".578d":  // non-unique sig
+__thiscall void ShipManager::Restart(ShipManager *this);
+".57":  // non-unique sig
+__thiscall int ShipManager::OnInit(ShipManager *this, ShipBlueprint *bp, int shipLevel);
+".578d":  // non-unique sig
+__thiscall void ShipManager::ImportShip(ShipManager *this, int file);
+".^578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall std::vector<Repairable*> ShipManager::GetFires(ShipManager *this, int roomId);
+".~*e8(????????)8d8b140d0000c7":  // non-unique sig
+__thiscall void ShipManager::CheckDlcEnabled(ShipManager *this);
+".~*8b4808e8(????????)84":  // non-unique sig
+__thiscall bool ShipManager::RestoreCrewPositions(ShipManager *this);
+".~*e8(????????)83ec08e8":  // non-unique sig
+__thiscall void ShipManager::OnRender(ShipManager *this, bool showInterior, bool doorControlMode);
+".^578d7c240883e4f0ff77fc5589e557565389cb83ec5c":  // non-unique sig
+__thiscall void ShipManager::CheckVision(ShipManager *this);
+"5589e5565389cb83e4f0e8":  // unique sig
+__thiscall int ShipManager::GetNetDodgeFactor(ShipManager *this);
+".^5589e583":  // non-unique sig
+__thiscall bool ShipManager::JumpCharging(ShipManager *this);
+".~*e8(????????)89":  // non-unique sig
+__thiscall int ShipManager::GetDodgeFactor(ShipManager *this);
+".~*e8(????????)83ec0484c074b8":  // non-unique sig
+__thiscall bool ShipManager::DoSensorsProvide(ShipManager *this, int vision);
+"~*e8(????????)83f80a":  // unique sig
+__thiscall int ShipManager::GetDroneCount(ShipManager *this);
+".~*e8(????????)8b8b84":  // non-unique sig
+__thiscall void ShipManager::ClearCrewSelection(ShipManager *this);
+".~*e8(????????)8b??848b??88":  // non-unique sig
+__thiscall std::vector<ProjectileFactory*> ShipManager::GetArtilleryWeapons(ShipManager *this);
+".e98db600000000>":  // non-unique sig
+__thiscall bool ShipManager::GetDodged(ShipManager *this);
+".578d7c240883e4f0ff77fc5589f889e557565383ec3c8b70":  // non-unique sig
+__thiscall std::vector<CrewMember*> ShipManager::GetSelectedCrew(ShipManager *this, int x, int y, int w, int h, bool intruders);
+".578d":  // non-unique sig
+__thiscall void ShipManager::AddCrewMember(ShipManager *this, CrewMember *crew, int roomId);
+".57":  // non-unique sig
+__thiscall void ShipManager::SetTarget(ShipManager *this, ShipManager *target);
+"~*e8(????????)8b55ec8b8324":  // unique sig
+__thiscall std::vector<CrewMember*> ShipManager::GetLeavingCrew(ShipManager *this, bool intruders);
+"~*e8(????????)8b55d08b8318":  // unique sig
+__thiscall std::vector<CrewMember*> ShipManager::TeleportCrew(ShipManager *this, int roomId, bool intruders);
+".~*e8(????????)89??83ec14":  // non-unique sig
+__thiscall CrewMember *ShipManager::AddCrewMemberFromBlueprint(ShipManager *this, CrewBlueprint* bp, int slot, bool init, int roomId, bool intruder);
+".^578d7c240883e4f0ff77fc5589e557565383ec1c":  // non-unique sig
+__thiscall void ShipManager::ManipulateDoors(ShipManager *this, int roomId, bool open);
+".57":  // non-unique sig
+__thiscall bool ShipManager::ContainsPoint(ShipManager *this, int x, int y);
+".^0fb641":  // non-unique sig
+__thiscall bool ShipManager::GetShowHacking(ShipManager *this);
+".^578d":  // non-unique sig
+__thiscall bool ShipManager::ResistDamage(ShipManager *this, const std::string &augment);
+".^578d":  // non-unique sig
+__thiscall void ShipManager::UpdateReactor(ShipManager *this);
+".^8b81":  // non-unique sig
+__thiscall void ShipManager::SetBoostFTL(ShipManager *this, bool val);
+".^a1????????c7":  // non-unique sig
+__thiscall void ShipManager::ResetScrapLevel(ShipManager *this);
+".^8b91c804000083":  // non-unique sig
+__thiscall bool ShipManager::CanCloak(ShipManager *this);
+".^8b8150":  // non-unique sig
+__thiscall int ShipManager::GetBP(ShipManager *this);
+".^8b8150":  // non-unique sig
+__thiscall void ShipManager::ModifyBP(ShipManager *this, int value);
+".^578d":  // non-unique sig
+__thiscall Pointf ShipManager::GetRandomTargettingPoint(ShipManager *this, bool valuable);
+".^578d7c240883e4f0ff77fc5589e5575383":  // non-unique sig
+__thiscall Pointf ShipManager::GetSuperShield(ShipManager *this);
+".578d7c240883e4f0ff77fc5589e557565383ec1c8b81c80400008b1f":  // non-unique sig
+__thiscall void ShipManager::ManipulateAllDoors(ShipManager *this, bool open);
+".~*e8(????????)80":  // non-unique sig
+__thiscall void ShipManager::CloneHealing(ShipManager *this);
+".~*e8(????????)894368":  // non-unique sig
+__thiscall CrewMember* ShipManager::GetCrewmember(ShipManager *this, int slot, bool present);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec3c":  // non-unique sig
+__thiscall std::vector<std::string> ShipManager::GetEquipmentList(ShipManager *this);
+"~*890424e8(????????)8b9318":  // unique sig
+__thiscall int ShipManager::AddSystem(ShipManager *this, int systemId);
+"~.!00c706(????????)":
+vtable VTableSig_EngineSystem;
+[35]:
+override __thiscall void ShipSystem::Jump(ShipSystem *this);
+"~.!10c706(????????)":
+vtable VTableSig_MedbaySystem;
+[35]:
+override __thiscall void ShipSystem::Jump(ShipSystem *this);
+"^0fb68199":  // non-unique sig
+__thiscall bool ShipManager::GetIsDying(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetOwnerId(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetSpaceId(ShipManager *this);
+".0f":  // non-unique sig
+__thiscall bool ShipManager::GetIsJumping(ShipManager *this);
+".57":  // non-unique sig
+__thiscall Globals::Ellipse ShipManager::GetShieldShape(ShipManager *this);
+".55":  // non-unique sig
+__thiscall Globals::Rect ShipManager::GetShape(ShipManager *this);
+".8b":  // non-unique sig
+__thiscall int ShipManager::GetSelfId(ShipManager *this);
+"8b511839511c0f84????????578d7c|578d7c240883e4f0ff77fc5589e557565383ec4c8b51":  // unique sig
+__thiscall void ShipManager::CheckSpreadDamage(ShipManager *this);
+".^5589":  // non-unique sig
+__thiscall int ShipManager::GetRandomSabotage(ShipManager *this);
+"ff90??????????????>8b??c804":  // unique sig
+__thiscall bool ShipManager::IsCloaked(ShipManager *this);
+".bf00000000>":  // non-unique sig
+__thiscall void ShipManager::HackingStunPulse(ShipManager *this, int roomId, float length);
+".~*e8(????????)89??e8????????85":  // non-unique sig
+__thiscall void ShipManager::RenderWeapons(ShipManager *this);
+".04c98d67f85fc20400>":  // non-unique sig
+__thiscall int ShipManager::GetRandomCrewLocation(ShipManager *this);
+"8b54240489c88b5244|5589c889e58b":  // unique sig
+__thiscall ShieldPower ShipManager::GetShieldPower(ShipManager *this);
+
+
+struct ShipManager depends (PowerManager, ShieldPower)
+{{
+	ShipManager(int shipId)
+	{
+		this->constructor(shipId);
+	}
+
+	inline Pointf GetRoomCenter(int roomId)
+	{
+		return ship.GetRoomCenter(roomId);
+	}
+
+	~ShipManager()
+	{
+		this->destructor();
+	}
+
+	inline int GetSelectedRoom(int x, int y, bool bIncludeWalls)
+	{
+		return this->ship.GetSelectedRoomId(x, y, bIncludeWalls);
+	}
+
+	inline void LockdownRoom(int roomId, Pointf position)
+	{
+		return this->ship.LockdownRoom(roomId, position);
+	}
+
+	bool SetDummyOxygen(bool useDummyOxygen);
+	void StartDummyOxygen();
+	bool StopDummyOxygen();
+
+	void InstallDummyOxygen();
+	void RemoveDummyOxygen();
+	bool DummyOxygenInstalled();
+
+	void RemoveSystem(int systemId);
+
+	int SystemWillReplace(int systemId);
+
+	bool CanFitCrew(const std::string& crewName);
+	bool CanFitSubsystem(int systemId);
+}};

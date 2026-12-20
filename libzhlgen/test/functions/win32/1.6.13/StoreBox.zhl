@@ -1,0 +1,58 @@
+"^b801000000c390909090909090909090c2":  // non-unique sig
+__thiscall bool StoreBox::CanHold(StoreBox *this);
+".c2":  // non-unique sig
+__thiscall void StoreBox::Confirm(StoreBox *this, bool val);
+".^31":  // non-unique sig
+__thiscall bool StoreBox::RequiresConfirm(StoreBox *this);
+".^8d":  // non-unique sig
+__thiscall TextString StoreBox::GetConfirmText(StoreBox *this);
+".^c2":  // non-unique sig
+__thiscall void StoreBox::SetExtraData(StoreBox *this, int data);
+".^31":  // non-unique sig
+__thiscall int StoreBox::GetExtraData(StoreBox *this);
+".^31":  // non-unique sig
+__thiscall int StoreBox::SetInfoBox(StoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+"5783c1248d7c240883e4f0ff77fc5589e55783ec148b078b":  // unique sig
+__thiscall void StoreBox::MouseMove(StoreBox *this, int mX, int mY);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec3c":  // non-unique sig
+__thiscall void StoreBox::OnTouch(StoreBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".^*81ecac000000e8(????????)80":  // non-unique sig
+__thiscall void StoreBox::OnRender(StoreBox *this);
+".^578d":  // non-unique sig
+__thiscall void StoreBox::SetPosition(StoreBox *this, Point pos);
+".^5731c08d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void StoreBox::OnLoop(StoreBox *this);
+".57":  // non-unique sig
+__thiscall void StoreBox::Purchase(StoreBox *this);
+".5589e553":  // non-unique sig
+__thiscall void StoreBox::destructor(StoreBox *this);
+".^8b442404":  // non-unique sig
+__thiscall void StoreBox::RelinkShip(StoreBox *this, ShipManager *ship, Equipment *equip);
+".57":  // non-unique sig
+__thiscall void StoreBox::constructor(StoreBox *this, const std::string& buttonImage, ShipManager *shopper, Equipment *equip);
+".^578d7c":  // non-unique sig
+__thiscall void StoreBox::InitBlueprint(StoreBox *this, Blueprint* bp);
+".8b44":  // non-unique sig
+__thiscall void StoreBox::SetShopper(StoreBox *this, ShipManager *ship);
+".^807964":  // non-unique sig
+__thiscall void StoreBox::MouseClick(StoreBox *this, int x, int y);
+".57":  // non-unique sig
+__thiscall void StoreBox::Activate(StoreBox *this);
+
+
+struct StoreBox
+{{
+	StoreBox()
+	{
+	}
+
+	StoreBox(const std::string& buttonImage, ShipManager *shopper, Equipment *ship)
+	{
+		this->constructor(buttonImage, shopper, ship);
+	}
+
+	void SetPosition(int x, int y)
+	{
+		SetPosition(Point(x, y));
+	}
+}};

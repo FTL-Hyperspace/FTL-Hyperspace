@@ -1,0 +1,41 @@
+// Excluded unresolved signature: "578d7c240883e4f0ff77fc5589e557565389c68d":  // unique sig
+// Excluded unresolved prototype: static cleanup __cdecl Pointf freetype::renderCacheItem(TextCacheItem *item, float x, float y);
+"5589e557565383e4f083ec208b3d":  // unique sig
+static cleanup __cdecl void freetype::ageCache();
+".5589":  // non-unique sig
+static cleanup __cdecl void freetype::clearCache();
+".578d":  // non-unique sig
+static cleanup __cdecl std::vector<std::string> freetype::formatLines(freetype::font_data *font, char *string, float maxWidth, freetype::font_data *font_1);
+".8d4c24":  // non-unique sig
+static cleanup __cdecl Pointf freetype::measurePrintLines(freetype::font_data *font, int maxWidth, const std::string &text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::easy_measurePrintLines(int fontSize, float x, float y, int line_length, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int freetype::easy_measureWidth(int fontSize, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::print(freetype::font_data *font, float x, float y, int maxWidth, FontAlignment align, const std::string &text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::easy_print(int fontSize, float x, float y, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::easy_printRightAlign(int fontSize, float x, float y, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::easy_printNewlinesCentered(int fontSize, float x, float y, int line_length, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::easy_printAutoNewlines(int fontSize, float x, float y, int line_length, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf freetype::easy_printCenter(int fontSize, float x, float y, const std::string& text);
+".8d4c":  // non-unique sig
+static cleanup __cdecl void freetype::easy_printAutoShrink(int fontId, float x, float y, int maxWidth, bool centered, const std::string& text);
+
+
+".^~*e8(????????)d95c241c8b":
+cleanup __cdecl float font_baseline(int font_id, float size);
+".^~*e8(????????)d95c":
+cleanup __cdecl float font_height(int font_id, float size);
+
+".!5905(????????)c7":
+float *Global_freetype_sil_freetype_outline;
+
+struct freetype
+{{
+}};

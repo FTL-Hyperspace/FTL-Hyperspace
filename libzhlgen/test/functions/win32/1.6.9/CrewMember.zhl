@@ -7,7 +7,7 @@ __thiscall void CrewMember::SetOutOfGame(CrewMember *this);
 ".55660fefc989e583ec":  // unique sig
 __thiscall float CrewMember::PositionShift(CrewMember *this);
 ".f30f1041280f2e41":  // unique sig
-virtual __thiscall bool CrewMember::CanHeal(CrewMember *this);
+__thiscall bool CrewMember::CanHeal(CrewMember *this);
 ".660fefc9f30f1015????????f30f10410855":  // unique sig
 __thiscall bool CrewMember::IsBusy1(CrewMember *this); // 0046d500 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e5575383ec3080b9fc":  // unique sig
@@ -219,7 +219,7 @@ __thiscall void CrewMember::ResetPower(CrewMember *this); // 00720c20 DWARF orig
 ".578d7c240883e4f0ff77fc5589e55783ec14f30f1007f30f110424e8????????8b7dfc83ec04c98d67f85fc2040090900f":  // unique sig
 __thiscall bool CrewMember::ShipDamage(CrewMember *this, float amount);
 ".0fb68198000000c3":  // unique sig
-virtual __thiscall bool CrewMember::CanSabotage(CrewMember *this);
+__thiscall bool CrewMember::CanSabotage(CrewMember *this);
 ".31c0c390909090909090909090909090b864":  // unique sig
 __thiscall bool CrewMember::ExactTarget(CrewMember *this); // 00720c70 DWARF original prototype
 ".b864000000c39090909090909090909031c0c3909090909090909090909090900f":  // unique sig
@@ -269,7 +269,7 @@ __thiscall bool CrewMember::FireFightingSoundEffect(CrewMember *this); // 00720f
 ".d905????????c39090909090909090900f":  // unique sig
 __thiscall float CrewMember::GetFireRepairMultiplier(CrewMember *this); // 00720f60 DWARF original prototype
 ".0fb6819800000084":  // unique sig
-virtual __thiscall bool CrewMember::CanMan(CrewMember *this);
+__thiscall bool CrewMember::CanMan(CrewMember *this);
 ".8b018b503081":  // unique sig
 __thiscall bool CrewMember::IsCrew(CrewMember *this); // 00720fb0 DWARF original prototype
 ".0fb681fc010000c39090":  // unique sig
@@ -287,7 +287,7 @@ __thiscall bool CrewMember::IsCloned(CrewMember *this); // 00721020 DWARF origin
 ".b8ffffffffc39090909090909090909080":  // unique sig
 __thiscall int CrewMember::BlockRoom(CrewMember *this); // 00721030 DWARF original prototype
 ".80b9980000000074??31c0c3":  // unique sig
-virtual __thiscall bool CrewMember::CanRepair(CrewMember *this);
+__thiscall bool CrewMember::CanRepair(CrewMember *this);
 ".0fb681e0010000c3":  // unique sig
 __thiscall bool CrewMember::OutOfGame(CrewMember *this); // 007210a0 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e55783ec24f30f2c410c89442404f30f2c41088d4df0890424e8????????8b7dfc8b45f083ec088b55f4c98d67f85fc390":  // unique sig

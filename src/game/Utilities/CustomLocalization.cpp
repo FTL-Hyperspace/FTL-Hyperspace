@@ -290,7 +290,7 @@ HOOK_METHOD(LanguageChooser, OnRender, () -> void)
 }
 
 // Manually re-implement Japanese language for 1.6.9 on Windows
-#ifdef WIN32
+#if FTL_VERSION_NUM < 10612 // the game supports Japanese by itself since 1.6.12
 
 static freetype::font_data *FONT_JA_MISAKI = new freetype::font_data;
 static freetype::font_data *FONT_JA_DOTGOTHIC_24 = new freetype::font_data;

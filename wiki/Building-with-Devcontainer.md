@@ -31,11 +31,11 @@ cmake -DCMAKE_TOOLCHAIN_FILE=/vcpkg/scripts/buildsystems/vcpkg.cmake \
     -DVCPKG_TARGET_TRIPLET=amd64-linux-ftl \
     -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=/vcpkg/scripts/toolchains/amd64-linux-ftl.cmake \
     -DCMAKE_BUILD_TYPE=Release \
-    -DSTEAM_1_6_13_BUILD=ON \
+    -DFTL_VERSION=1.6.13 \
     -S . -B build -G Ninja
 ```
   * Change `amd64-linux-ftl` to `x86-windows-ftl` and `amd64-linux-ftl.cmake` to `x86-windows-ftl.cmake` to configure a Windows build.
-  * (Linux only) `-DSTEAM_1_6_13_BUILD=ON` if the target binary is FTL 1.6.13. Use `-DSTEAM_1_6_13_BUILD=OFF` instead to target FTL 1.6.12. On Windows this option does nothing and can be omitted.
+  * `-DFTL_VERSION=1.6.13` Sets the targeted FTL version (important for varying C-structs).
   * `-DCMAKE_BUILD_TYPE=Release` controls if it's a `Debug` or a `Release` build. Theoretically you may specify `RelWithDebInfo` or `MinSizeRel` as in standard CMake, but these options are not tested.
   * This command line can be inferred from the `.vscode/cmake-kits.json` file.
 

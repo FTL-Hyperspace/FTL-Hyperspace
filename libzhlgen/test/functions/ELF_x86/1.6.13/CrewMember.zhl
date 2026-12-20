@@ -25,17 +25,17 @@ cleanup __cdecl bool CrewMember::Functional(CrewMember *this);
 "5383ec188b5c24208b03891c24ff9088000000":
 cleanup __cdecl bool CrewMember::CountForVictory(CrewMember *this);
 "8b4424040fb68098000000":
-virtual cleanup __cdecl bool CrewMember::CanSabotage(CrewMember *this);
+cleanup __cdecl bool CrewMember::CanSabotage(CrewMember *this);
 "8b54240431c080ba9800000000":
-virtual cleanup __cdecl bool CrewMember::CanMan(CrewMember *this);
+cleanup __cdecl bool CrewMember::CanMan(CrewMember *this);
 "5383ec188b5c242080bb9800000000":
-virtual cleanup __cdecl bool CrewMember::CanRepair(CrewMember *this);
+cleanup __cdecl bool CrewMember::CanRepair(CrewMember *this);
 "5331c083ec188b5c24208b530485d2":
 cleanup __cdecl bool CrewMember::GetControllable(CrewMember *this);
 ".!e9db22ffff":
 cleanup __cdecl bool CrewMember::ShipDamage(CrewMember *this, float amount);
 "5383ec188b5c2420f30f1043280f2e432c":
-virtual cleanup __cdecl bool CrewMember::CanHeal(CrewMember *this);
+cleanup __cdecl bool CrewMember::CanHeal(CrewMember *this);
 "!8b4424048b908803000083420c018b108b82cc000000":
 cleanup __cdecl void CrewMember::Jump(CrewMember *this);
 ".8b44240480b8ad03000000":

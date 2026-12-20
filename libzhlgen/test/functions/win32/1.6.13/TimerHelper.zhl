@@ -1,0 +1,22 @@
+"5589e55653c6":  // unique sig
+__thiscall void TimerHelper::Start(TimerHelper *this, int goal);
+".0fb6":  // non-unique sig
+__thiscall bool TimerHelper::Running(TimerHelper *this);
+".8b":  // non-unique sig
+__thiscall void TimerHelper::ResetMinMax(TimerHelper *this, int min, int max);
+".f3":  // non-unique sig
+__thiscall void TimerHelper::SetMaxTime(TimerHelper *this, float max);
+".c6":  // non-unique sig
+__thiscall void TimerHelper::Stop(TimerHelper *this);
+".80":  // non-unique sig
+__thiscall void TimerHelper::Update(TimerHelper *this);
+".0fb6":  // non-unique sig
+__thiscall bool TimerHelper::Done(TimerHelper *this);
+
+
+struct TimerHelper
+{{
+	TimerHelper(bool isLoop=false) : loop(isLoop) { }
+	
+	void Start(float goal); // float overload
+}};

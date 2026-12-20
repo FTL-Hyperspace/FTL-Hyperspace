@@ -1,0 +1,14 @@
+"8b411085c07407":  // unique sig
+__thiscall void CachedRect::CreatePrimitive(CachedRect *this);
+".660fefc055":  // non-unique sig
+__thiscall void CachedRect::constructor(CachedRect *this);
+".00000000>":  // non-unique sig
+__thiscall void CachedRect::constructor(CachedRect *this, int x, int y, int w, int h);
+".55":  // non-unique sig
+__thiscall void CachedRect::constructor(CachedRect *this, CachedRect *source);
+".5589e557565383":  // non-unique sig
+__thiscall void CachedRect::SetPosition(CachedRect *this, int x, int y);
+".55":  // non-unique sig
+__thiscall void CachedRect::SetSize(CachedRect *this, int w, int h);
+"^55c701????????89e583e4f0e8????????c9c390909090909090909090909090578d7c240883e4f0ff77fc5589e557565389cb83ec":  // non-unique sig
+__thiscall void CachedRect::destructor(CachedRect *this);
