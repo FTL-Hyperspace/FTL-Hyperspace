@@ -601,7 +601,9 @@ struct Room
 /* 301 */
 struct CrewTarget
 {
+#if FTL_VERSION_NUM < 10612 // 1.6.12+ has all functions inlined, thus they were redeclared with a real "virtual func()"
   VTable_CrewTarget *_vtable;
+#endif
   int iShipId;
 };
 
@@ -1501,6 +1503,10 @@ struct OptionsScreen
   ControlsScreen controls;
   TextButton closeButton;
   TextButton wipeProfileButton;
+#if FTL_VERSION_NUM >= 10613
+  bool showSyncAchievements;
+  TextButton syncAchievementsButton;
+#endif
   int choiceFullscreen;
   int choiceVSync;
   int choiceFrameLimit;
@@ -1526,6 +1532,9 @@ struct OptionsScreen
 struct CreditScreen
 {
   float scroll;
+#if FTL_VERSION_NUM >= 10612
+  float scrollSpeed; // new in 1.6.12
+#endif
   std__string shipName;
   std__string crewString;
   float pausing;
@@ -1535,8 +1544,6 @@ struct CreditScreen
   int touchesDown;
   double touchDownTime;
   float skipMessageTimer;
-  char gap5C[3];
-  char _unk;
 };
 
 /* 474 */
@@ -1574,14 +1581,17 @@ struct MainMenu
   ConfirmWindow confirmNewGame;
   ChoiceBox changelog;
   bool bCreditScreen;
+#if FTL_VERSION_NUM < 10612
   char _unk[4];
+#endif
   CreditScreen credits;
   bool bChangedLogin;
   std__vector_12CrewMemberZ1 testCrew;
   bool bChangedScreen;
+#if FTL_VERSION_NUM >= 10613
+  bool bSyncScreen; // new in 1.6.13
+#endif
   std__string error;
-  char gap34A4[3];
-  char _unk2;
 };
 
 /* 150 */
@@ -5462,7 +5472,9 @@ struct MouseControl
   GL_Texture *invalidPointer;
   GL_Texture *selling;
   Animation openDoor;
-  int tooltipFont;
+#if FTL_VERSION_NUM < 10612
+  int tooltipFont; // removed in 1.6.12
+#endif
   std__string tooltip;
   float tooltipTimer;
   bool bMoving;
@@ -5999,6 +6011,9 @@ struct SettingValues
   int dialogKeys;
   bool logging;
   bool bShowChangelog;
+#if FTL_VERSION_NUM >= 10613
+  bool bShowSyncAchievements; // new in 1.6.13
+#endif
   int loadingSaveVersion;
   bool achPopups;
   bool vsync;

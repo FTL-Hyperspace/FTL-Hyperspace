@@ -1,0 +1,18 @@
+"5589e55389cb8b497083e4f0e8????????03536cb81e00000089":  // unique sig
+__thiscall int ReactorButton::GetReactorRefund(ReactorButton *this);
+".55":  // non-unique sig
+__thiscall int ReactorButton::GetReactorCost(ReactorButton *this);
+".57":  // non-unique sig
+__thiscall void ReactorButton::Undo(ReactorButton *this);
+".57":  // non-unique sig
+__thiscall void ReactorButton::Accept(ReactorButton *this);
+
+".!20010000(????????)e8":
+vtable VTableSig_ReactorButton;
+__thiscall void ReactorButton::destructor(ReactorButton *this);
+[7]:
+__thiscall void ReactorButton::OnRender(ReactorButton *this);
+[9]:
+__thiscall void ReactorButton::OnClick(ReactorButton *this);
+__thiscall void ReactorButton::OnRightClick(ReactorButton *this);
+__thiscall bool ReactorButton::OnTouch(ReactorButton *this, TouchAction action, int id, int x, int y, int initialX, int initialY);

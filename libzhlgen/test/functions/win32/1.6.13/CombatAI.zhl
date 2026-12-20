@@ -1,0 +1,20 @@
+"578d7c240883e4f0ff77fc5589e5575389cb83ec208b078941":  // unique sig
+__thiscall void CombatAI::LinkShip(CombatAI *this, ShipManager *ship);
+".57":  // non-unique sig
+__thiscall void CombatAI::SetTarget(CombatAI *this, ShipManager *target);
+".57":  // non-unique sig
+__thiscall void CombatAI::UpdateMindControl(CombatAI *this, bool unk);
+".578d":  // non-unique sig
+__thiscall void CombatAI::DeactiveWeapons(CombatAI *this);
+".55":  // non-unique sig
+__thiscall Pointf CombatAI::ChooseSecondTarget(CombatAI *this, Pointf *weapon_target);
+"578d7c240883e4f0ff77fc5589e557565389cb83ec2c803d????????00c7|5589e557565389ce83e4f083ec3080":  // unique sig
+__thiscall void CombatAI::constructor(CombatAI *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec??a1":  // non-unique sig
+__thiscall int CombatAI::PrioritizeSystem(CombatAI *this, int weaponType);
+".578d":  // non-unique sig
+__thiscall Pointf CombatAI::ChooseTarget(CombatAI *this, int weaponType);
+".80792c0075|.57":  // non-unique sig
+__thiscall void CombatAI::UpdateWeapons(CombatAI *this);
+".578d":  // non-unique sig
+__thiscall void CombatAI::OnLoop(CombatAI *this);

@@ -1,0 +1,136 @@
+"5589e55756538bb948":  // unique sig
+__thiscall void CombatControl::ClearSysBoxes(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::constructor(CombatControl *this);
+".8b81":  // non-unique sig
+__thiscall void CombatControl::ClearCrewSelection(CombatControl *this);
+".8b":  // non-unique sig
+__thiscall ShipManager *CombatControl::GetCurrentTarget(CombatControl *this);
+".8b":  // non-unique sig
+__thiscall bool CombatControl::CurrentTargetIsBoss(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::UpdateHostileBoxFrame(CombatControl *this, WindowFrame ** pFrame, Point loc, Point size);
+".57":  // non-unique sig
+__thiscall void CombatControl::DrawHostileBox(CombatControl *this, GL_Color color, int stencilBit);
+".f3c3":  // non-unique sig
+__thiscall void CombatControl::DrawHostileBoxFrame(CombatControl *this);
+".57":  // non-unique sig
+__thiscall Point CombatControl::GetHostileBoxSize(CombatControl *this);
+".57":  // non-unique sig
+__thiscall Point CombatControl::GetPositionOffset(CombatControl *this);
+".57":  // non-unique sig
+__thiscall Point CombatControl::GetTargetOffset(CombatControl *this);
+".57":  // non-unique sig
+__thiscall Point CombatControl::GetEnemyPosition(CombatControl *this);
+".57":  // non-unique sig
+__thiscall Point CombatControl::GetTargetBoxPosition(CombatControl *this);
+".57":  // non-unique sig
+__thiscall bool CombatControl::IsPointInTargetBox(CombatControl *this, int x, int y);
+".578d7c240883e4f0ff77fc5589e5575389cb83c114":  // unique sig
+__thiscall void CombatControl::OnRenderSelfAiming(CombatControl *this);
+".578d":  // non-unique sig
+__thiscall void CombatControl::SetMouseCursor(CombatControl *this);
+".5589":  // non-unique sig
+__thiscall void CombatControl::SaveState(CombatControl *this, int fd);
+".57":  // non-unique sig
+__thiscall void CombatControl::LoadState(CombatControl *this, int fd);
+".8b":  // non-unique sig
+__thiscall bool CombatControl::IsInCombat(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::RenderShipStatus(CombatControl *this, Pointf pos, GL_Color color);
+".578d":  // non-unique sig
+__thiscall void CombatControl::RenderTarget(CombatControl *this);
+".578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void CombatControl::OnInit(CombatControl *this, Point pos);
+".57":  // non-unique sig
+__thiscall void CombatControl::UpdateWeaponDronePositions(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::AddEnemyShip(CombatControl *this, CompleteShip *ship);
+".578d":  // non-unique sig
+__thiscall void CombatControl::Clear(CombatControl *this);
+".57":  // non-unique sig
+__thiscall Pointf CombatControl::CalculateSecondary(CombatControl *this, Pointf current, int mX, int mY);
+".57":  // non-unique sig
+__thiscall bool CombatControl::CanTargetSelf(CombatControl *this);
+".578d":  // non-unique sig
+__thiscall void CombatControl::UpdateAiming(CombatControl *this);
+".578d":  // non-unique sig
+__thiscall CrewMember *CombatControl::GetSelectedCrew(CombatControl *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall std::string CombatControl::GetCrewTooltip(CombatControl *this, int x, int y);
+".57":  // non-unique sig
+__thiscall std::vector<CrewMember*> CombatControl::GetSelectedCrew(CombatControl *this, int x, int y, int firstX, int firstY);
+".57":  // non-unique sig
+__thiscall bool CombatControl::UpdateTarget(CombatControl *this);
+".578d":  // non-unique sig
+__thiscall int CombatControl::SelectRoom(CombatControl *this, int x, int y);
+".c781":  // non-unique sig
+__thiscall void CombatControl::ClearSelectedRoom(CombatControl *this);
+".57":  // non-unique sig
+__thiscall bool CombatControl::WeaponsArmed(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::DisarmWeapons(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::MouseUp(CombatControl *this, int mX, int mY);
+".55":  // non-unique sig
+__thiscall bool CombatControl::ValidAim(CombatControl *this);
+".55":  // non-unique sig
+__thiscall bool CombatControl::ValidPoint(CombatControl *this, Pointf p);
+".57":  // non-unique sig
+__thiscall void CombatControl::ArmMindControl(CombatControl *this, int value);
+".57":  // non-unique sig
+__thiscall int CombatControl::MindControlArmed(CombatControl *this);
+".^~*e9????????89f9e8(????????)e9":  // non-unique sig
+__thiscall void CombatControl::OnRenderCombat(CombatControl *this);
+".578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall bool CombatControl::HackingArmed(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::DisarmHacking(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::DisarmMindControl(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::ArmTeleporter(CombatControl *this, int value);
+".57":  // non-unique sig
+__thiscall int CombatControl::TeleporterArmed(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::DisarmTeleporter(CombatControl *this);
+".55":  // non-unique sig
+__thiscall std::pair<int,int> CombatControl::GetTeleportationCommand(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::DisarmAll(CombatControl *this);
+".8b44":  // non-unique sig
+__thiscall void CombatControl::LinkGui(CombatControl *this, CommandGui *gui);
+".57":  // non-unique sig
+__thiscall bool CombatControl::SelectTarget(CombatControl *this);
+".8b81":  // non-unique sig
+__thiscall void CombatControl::UpdateSysBoxes(CombatControl *this);
+".5589":  // non-unique sig
+__thiscall void CombatControl::destructor(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::OnRenderInterface(CombatControl *this, bool front);
+".55":  // non-unique sig
+__thiscall void CombatControl::OnLanguageChange(CombatControl *this);
+".57":  // non-unique sig
+__thiscall void CombatControl::OnLoop(CombatControl *this);
+".5589":  // non-unique sig
+__thiscall void CombatControl::Restart(CombatControl *this);
+".57":  // non-unique sig
+__thiscall bool CombatControl::MouseMove(CombatControl *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall bool CombatControl::OnTouchWeaponBoxes(CombatControl *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall bool CombatControl::OnTouch(CombatControl *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d":  // non-unique sig
+__thiscall bool CombatControl::MouseRClick(CombatControl *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall void CombatControl::KeyDown(CombatControl *this, SDLKey key);
+".578d":  // non-unique sig
+__thiscall void CombatControl::LinkShip(CombatControl *this, ShipManager *ship);
+".57":  // non-unique sig
+__thiscall void CombatControl::MouseClick(CombatControl *this, int mX, int mY, bool shift);
+
+
+struct CombatControl
+{{
+    void ArmArtillery(ArtillerySystem* artillerySystem);
+}};

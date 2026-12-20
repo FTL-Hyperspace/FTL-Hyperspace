@@ -11,7 +11,7 @@ cleanup __amd64 void EquipmentBox::SetPosition(EquipmentBox *this, Point p); // 
 ".55":  //
 cleanup __amd64 void EquipmentBox::ForceHitBox(EquipmentBox *this, Globals::Rect* newBox);
 "!.55":  //
-virtual cleanup __amd64 void EquipmentBox::OnRender(EquipmentBox *this, bool isEmpty);
+cleanup __amd64 void EquipmentBox::OnRender(EquipmentBox *this, bool isEmpty);
 ".5548":  //
 noHook __amd64 bool EquipmentBox::IsEmpty(EquipmentBox *this); // 1000d6290 Linux DWARF prototype catalog by linkage
 ".55":  //
@@ -23,7 +23,7 @@ cleanup __amd64 void EquipmentBox::RenderLabels(EquipmentBox *this, bool draggin
 ".55":  //
 cleanup __amd64 void EquipmentBox::RenderIcon(EquipmentBox *this); // 1000d6550 Linux DWARF prototype catalog by linkage
 ".55":  //
-virtual cleanup __amd64 void EquipmentBox::MouseMove(EquipmentBox *this, int mX, int mY);
+cleanup __amd64 void EquipmentBox::MouseMove(EquipmentBox *this, int mX, int mY);
 ".55":  //
 cleanup __amd64 void EquipmentBox::OnTouch(EquipmentBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
 ".55":  //

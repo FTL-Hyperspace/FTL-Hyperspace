@@ -1,0 +1,18 @@
+"5589e55389cb8b??0c":  // unique sig
+__thiscall float AsteroidGenerator::Initialize(AsteroidGenerator *this, int numberOfShips, int shieldCount, bool defense);
+".8b":  // non-unique sig
+__thiscall void AsteroidGenerator::SetNumShips(AsteroidGenerator *this, int ships);
+".80b988":  // non-unique sig
+__thiscall void AsteroidGenerator::OnLoop(AsteroidGenerator *this);
+".5589e553":  // non-unique sig
+__thiscall void AsteroidGenerator::GetNextState(AsteroidGenerator *this);
+".55":  // non-unique sig
+__thiscall void AsteroidGenerator::UpdateState(AsteroidGenerator *this);
+".5589":  // non-unique sig
+__thiscall bool AsteroidGenerator::SaveAsteroids(AsteroidGenerator *this, void* file);
+".55":  // non-unique sig
+__thiscall void AsteroidGenerator::LoadAsteroids(AsteroidGenerator *this, void* file);
+".^5589e5??????????????????????????????00??????????????????0c":  // non-unique sig
+__thiscall void AsteroidGenerator::constructor(AsteroidGenerator *this);
+".~*8b4d??e8(????????)85":  // non-unique sig
+__thiscall Projectile* AsteroidGenerator::GetNextAsteroid(AsteroidGenerator *this);

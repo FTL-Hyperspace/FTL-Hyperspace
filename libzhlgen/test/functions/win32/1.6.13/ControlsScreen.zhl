@@ -1,0 +1,22 @@
+"578d4130":  // unique sig
+__thiscall void ControlsScreen::OnLanguageChange(ControlsScreen *this);
+".578d":  // non-unique sig
+__thiscall void ControlsScreen::OnLoop(ControlsScreen *this);
+".^8b41":  // non-unique sig
+__thiscall void ControlsScreen::Close(ControlsScreen *this);
+".^66":  // non-unique sig
+__thiscall void ControlsScreen::constructor(ControlsScreen *this);
+".578d7c240883e4f0ff77fc5589e557565381ec??01":  // non-unique sig
+__thiscall void ControlsScreen::OnInit(ControlsScreen *this);
+".578d7c240883e4f0ff77fc5589e557565389cf":  // non-unique sig
+__thiscall void ControlsScreen::OnRender(ControlsScreen *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec1c":  // non-unique sig
+__thiscall void ControlsScreen::MouseClick(ControlsScreen *this, int mX, int mY);
+".^~*e8(????????)83ec08e9":  // non-unique sig
+__thiscall void ControlsScreen::MouseMove(ControlsScreen *this, int mX, int mY);
+".~*e8(????????)83ec18e9":  // non-unique sig
+__thiscall void ControlsScreen::OnTouch(ControlsScreen *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".^~*e8(????????)83ec0484":  // non-unique sig
+__thiscall bool ControlsScreen::KeyDown(ControlsScreen *this, SDLKey sym);
+".00>55":  // non-unique sig
+__thiscall void ControlsScreen::destructor(ControlsScreen *this);

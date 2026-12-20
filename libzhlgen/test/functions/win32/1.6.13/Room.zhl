@@ -1,0 +1,107 @@
+"5589e557565389ce83e4f083ec??8b417c":  // unique sig
+__thiscall void Room::destructor(Room *this);
+".578d":  // non-unique sig
+__thiscall void Room::constructor(Room *this, int iShipId, int x, int y, int w, int h, int roomId);
+".5781":  // non-unique sig
+__thiscall void Room::TapRoom(Room *this);
+".8b":  // non-unique sig
+__thiscall void Room::SetStunning(Room *this, bool val);
+".f3":  // non-unique sig
+__thiscall void Room::SetHacked(Room *this, float val);
+".8b":  // non-unique sig
+__thiscall void Room::SetFireCount(Room *this, int newFires);
+".8b":  // non-unique sig
+__thiscall bool Room::IsPrimarySlotFilled(Room *this);
+".8b":  // non-unique sig
+__thiscall void Room::SetPrimaryDirection(Room *this, int val);
+".8b":  // non-unique sig
+__thiscall int Room::GetPrimaryDirection(Room *this);
+".8b":  // non-unique sig
+__thiscall int Room::GetPrimarySlot(Room *this);
+".c7":  // non-unique sig
+__thiscall void Room::ClearPrimarySlot(Room *this);
+".53":  // non-unique sig
+__thiscall void Room::SetPrimarySlot(Room *this, int slot);
+".53":  // non-unique sig
+__thiscall int Room::GetEmptySlots(Room *this, bool intruder);
+".53":  // non-unique sig
+__thiscall bool Room::Full(Room *this, bool intruder);
+".0f":  // non-unique sig
+__thiscall bool Room::Empty(Room *this, bool intruder);
+".55":  // non-unique sig
+__thiscall int Room::GetEmptySlot(Room *this, bool intruder);
+".56":  // non-unique sig
+__thiscall void Room::EmptySlot(Room *this, int slot, bool intruder);
+".56":  // non-unique sig
+__thiscall void Room::FillSlot(Room *this, int slot, bool intruder);
+".55":  // non-unique sig
+__thiscall void Room::Restart(Room *this);
+".55":  // non-unique sig
+noHook Globals::Rect Room::GetRect(Room *this);
+".57":  // non-unique sig
+__thiscall void Room::OnRenderSparks(Room *this);
+".8b41":  // non-unique sig
+__thiscall void Room::OnRenderFire(Room *this);
+".57":  // non-unique sig
+__thiscall void Room::OnRenderSystem(Room *this, int glowLevel);
+".55":  // non-unique sig
+__thiscall void Room::OnRenderFloor(Room *this, float alpha, bool experimental);
+".f3":  // non-unique sig
+__thiscall void Room::OnRenderO2Low(Room *this, float alpha);
+".80":  // non-unique sig
+__thiscall void Room::OnRenderBlackout(Room *this, float alpha);
+".8b44":  // non-unique sig
+__thiscall void Room::SetBlackout(Room *this, bool blackout);
+".80":  // non-unique sig
+__thiscall void Room::OnRenderWalls(Room *this, float alpha);
+".578d":  // non-unique sig
+__thiscall void Room::OnRenderHighlight(Room *this);
+".00>57":  // non-unique sig
+noHook Point Room::GetIntoRoom(Room *this, Point p);
+".f3":  // non-unique sig
+__thiscall void Room::OnCleanup(Room *this);
+".53":  // non-unique sig
+__thiscall bool Room::ContainsPoint(Room *this, int x, int y, bool bIncludeWalls);
+".57":  // non-unique sig
+__thiscall void Room::TriggerSparks(Room *this, bool firstTrigger);
+".578d":  // non-unique sig
+__thiscall void Room::OnLoop(Room *this);
+".578d":  // non-unique sig
+__thiscall std::vector<GL_Line> Room::GetGridLines(Room *this);
+
+
+struct Room depends (Globals, Point) {{
+	Point GetIntoRoom(Point pos)
+	{
+		int posX = pos.x;
+		int posY = pos.y;
+
+		int rectY = this->rect.y;
+		int rectH = this->rect.h;
+
+		int rectX = this->rect.x;
+		int rectW = this->rect.w;
+
+		//printf("%d %d %d %d %d %d\n", posX, posY, rectX, rectW, rectY, rectH);
+
+		if (rectY + rectH - posY > 15 && posY - rectY > 15)
+		{
+			if (rectW + rectX - posX > 15 && posX - rectX > 15)
+			{
+				return Point(-1, -1);
+			}
+		}
+
+		Point center = Point(rectX + rectW / 2, rectY + rectH / 2);
+
+		Point toGrid = Point((posX + 2 * (center.x > posX) - 1) / 35, (posY + 2 * (center.y > posY) - 1) / 35);
+		Point fromGrid = Point(toGrid.x * 35, toGrid.y * 35);
+
+		return Point(fromGrid.x + 17, fromGrid.y + 17);
+	}
+
+	Globals::Rect GetRect()
+	{
+		return this->rect;
+	}
+}};

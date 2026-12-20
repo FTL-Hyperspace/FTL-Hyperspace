@@ -1,0 +1,34 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec4c8b018b401c3d????????0f85??0200000fb6410c84c00f":  // unique sig
+__thiscall void CombatDrone::RenderDrone(CombatDrone *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec7c":  // non-unique sig
+__thiscall void CombatDrone::constructor(CombatDrone *this, int iShipId, int selfId, const DroneBlueprint* bp);
+
+
+".!40040000c701(????????)":
+vtable VTableSig_CombatDrone;
+__thiscall void CombatDrone::destructor(CombatDrone *this);
+[3]:
+__thiscall void CombatDrone::OnLoop(CombatDrone *this);
+[23]:
+__thiscall bool CombatDrone::CanBeDeployed(CombatDrone *this);
+[26]:
+__thiscall void CombatDrone::SaveState(CombatDrone *this, int fd);
+__thiscall void CombatDrone::LoadState(CombatDrone *this, int fd);
+[30]:
+__thiscall void CombatDrone::PickDestination(CombatDrone *this);
+__thiscall void CombatDrone::PickTarget(CombatDrone *this);
+__thiscall bool CombatDrone::HasTarget(CombatDrone *this);
+[39]:
+__thiscall void CombatDrone::SetWeaponTarget(CombatDrone *this, Targetable *target);
+__thiscall bool CombatDrone::ValidTargetObject(CombatDrone *this, Targetable *target);
+[42]:
+__thiscall void CombatDrone::RenderDrone1(CombatDrone *this);
+__thiscall std::string CombatDrone::GetTooltip(CombatDrone *this);
+
+struct CombatDrone depends (DroneBlueprint)
+{{
+	CombatDrone(int shipId, int self, const DroneBlueprint* bp)
+	{
+		this->constructor(shipId, self, bp);
+	}
+}};

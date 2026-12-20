@@ -1,0 +1,28 @@
+"5789c8053802":  // unique sig
+__thiscall int CrewStoreBox::SetInfoBox(CrewStoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+".8b":  // non-unique sig
+__thiscall bool CrewStoreBox::CanHold(CrewStoreBox *this);
+".578d7c240883e4f0ff77fc5589e55756538d7dd08d45cc8d75d889cb83ec??89f9c745cc16":  // non-unique sig
+noHook void CrewStoreBox::constructor(CrewStoreBox *this);
+".57":  // non-unique sig
+__thiscall void CrewStoreBox::constructor(CrewStoreBox *this, ShipManager *ship, int worldLevel, const std::string& type);
+".578d7c240883e4f0ff77fc5589e557565389cf":  // non-unique sig
+__thiscall void CrewStoreBox::Purchase(CrewStoreBox *this);
+".578d7c240883e4f0ff77fc5589e5575389cb83c12483ec40":  // non-unique sig
+__thiscall void CrewStoreBox::MouseMove(CrewStoreBox *this, int mX, int mY);
+".9090909090>5589e557565383e4f083ec208b8154|.9090909090>5589e557565389cb":  // non-unique sig
+__thiscall void CrewStoreBox::destructor(CrewStoreBox *this);
+
+
+struct CrewStoreBox
+{{
+	CrewStoreBox(ShipManager *_ship, int _worldLevel, const std::string& _type)
+	{
+		this->constructor(_ship, _worldLevel, _type);
+	}
+
+	CrewStoreBox()
+	{
+		StoreBox::constructor("storeUI/store_buy_crew", nullptr, nullptr);
+	}
+}};

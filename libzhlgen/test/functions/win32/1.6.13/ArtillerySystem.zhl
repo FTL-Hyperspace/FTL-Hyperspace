@@ -1,0 +1,26 @@
+"8b81c00100008b40":  // unique sig
+__thiscall WeaponBlueprint *ArtillerySystem::GetWeaponInfo(ArtillerySystem *this);
+".8b":  // non-unique sig
+__thiscall void ArtillerySystem::Jump(ArtillerySystem *this);
+".55":  // non-unique sig
+__thiscall void ArtillerySystem::destructor(ArtillerySystem *this);
+".57":  // non-unique sig
+__thiscall std::string ArtillerySystem::GetOverrideTooltip(ArtillerySystem *this);
+".578d":  // non-unique sig
+__thiscall void ArtillerySystem::constructor(ArtillerySystem *this, WeaponBlueprint *weapBlueprint, int roomId, int shipId, int starting_power);
+".57":  // non-unique sig
+__thiscall void ArtillerySystem::SetEnemy(ArtillerySystem *this, Targetable *ship);
+".8b":  // non-unique sig
+__thiscall void ArtillerySystem::SetCloaked(ArtillerySystem *this, bool val);
+".8b":  // non-unique sig
+__thiscall ProjectileFactory *ArtillerySystem::GetWeapon(ArtillerySystem *this);
+".55":  // non-unique sig
+__thiscall Projectile *ArtillerySystem::GetPreparedProjectile(ArtillerySystem *this);
+".57":  // non-unique sig
+__thiscall void ArtillerySystem::OnLoop(ArtillerySystem *this);
+
+
+struct ArtillerySystem
+{{
+	void OnLoop_HS_ManualTarget();
+}};

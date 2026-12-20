@@ -1,7 +1,7 @@
 "488b7f10e9????????90660f1f44000053":  // unique sig
-virtual cleanup __amd64 void CompleteShip::PauseLoop(CompleteShip *this);
+cleanup __amd64 void CompleteShip::PauseLoop(CompleteShip *this);
 "!534889fb488b7f10e8????????488b73":  // unique sig
-virtual cleanup __amd64 void CompleteShip::Restart(CompleteShip *this);
+cleanup __amd64 void CompleteShip::Restart(CompleteShip *this);
 ".534889fb48897718":  // unique sig
 cleanup __amd64 void CompleteShip::constructor(CompleteShip *this, SpaceManager *space, bool unk, int unk2);
 "!.8b96ac08":  // unique sig
@@ -25,7 +25,7 @@ cleanup __amd64 void CompleteShip::LoadState(CompleteShip *this, int unk);
 ".415455534889fb4883ec40488b87":  // unique sig
 cleanup __amd64 void CompleteShip::InitiateTeleport(CompleteShip *this, int targetRoom, int command);
 "!.4157415641554989fd41545549":  // unique sig
-virtual cleanup __amd64 void CompleteShip::OnLoop(CompleteShip *this);
+cleanup __amd64 void CompleteShip::OnLoop(CompleteShip *this);
 ".4154554889f553488b86":  // unique sig
 cleanup __amd64 std::vector<CrewMember*> CompleteShip::GetTeleportingParty(CompleteShip *this);
 ".488b7f10e9????????90660f1f44000048":  // unique sig

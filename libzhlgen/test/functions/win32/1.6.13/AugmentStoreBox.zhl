@@ -1,0 +1,28 @@
+"578d7c240883e4f0ff77fc5589e55783ec148b078b915401000089c1891424e8????????8b7dfc83ec04b8d1":  // unique sig
+__thiscall int AugmentStoreBox::SetInfoBox(AugmentStoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+".578d7c240883e4f0ff77fc5589e557565383ec4c8b":  // non-unique sig
+__thiscall bool AugmentStoreBox::CanHold(AugmentStoreBox *this);
+".578d7c240883e4f0ff77fc5589e55756538d":  // non-unique sig
+__thiscall void AugmentStoreBox::constructor(AugmentStoreBox *this);
+".57":  // non-unique sig
+__thiscall void AugmentStoreBox::constructor(AugmentStoreBox *this, ShipManager *ship, const AugmentBlueprint* bp);
+".578d7c240883e4f0ff77fc5589e557565389??8d??d8":  // non-unique sig
+__thiscall void AugmentStoreBox::Purchase(AugmentStoreBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83c1":  // non-unique sig
+__thiscall void  AugmentStoreBox::MouseMove(AugmentStoreBox *this, int mX, int mY);
+".130f008b5dfcc9c3>55|.3210008b5dfcc9c3>55":  // non-unique sig
+__thiscall void AugmentStoreBox::destructor(AugmentStoreBox *this);
+
+
+struct AugmentStoreBox
+{{
+	AugmentStoreBox(ShipManager *_ship, const AugmentBlueprint* _bp)
+	{
+		this->constructor(_ship, _bp);
+	}
+
+	AugmentStoreBox()
+	{
+		StoreBox::constructor("storeUI/store_weapons", nullptr, nullptr);
+	}
+}};

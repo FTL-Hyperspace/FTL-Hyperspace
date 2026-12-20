@@ -65,7 +65,7 @@ cleanup __amd64 float CrewMember::PositionShift(CrewMember *this);
 ".55534889fb4883ec1880bf20":  // unique sig
 cleanup __amd64 void CrewMember::OnRender(CrewMember *this, bool outlineOnly);
 ".534889fbf30f10472c":  // unique sig
-virtual cleanup __amd64 bool CrewMember::CanHeal(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanHeal(CrewMember *this);
 ".f30f10470cf30f2a8fb4000000f30f1015????????f30f5cc1f30f100d????????0f54c20f2ec87627":  // unique sig
 cleanup __amd64 bool CrewMember::IsBusy1(CrewMember *this);
 "!.41544989fc5589f55331dbf3":  // unique sig
@@ -269,9 +269,9 @@ cleanup __amd64 bool CrewMember::ReadyToFight(CrewMember *this); // 0048e950 DWA
 ".b801000000c3662e0f1f8400000000000fb6":  // unique sig
 cleanup __amd64 bool CrewMember::CanFight(CrewMember *this); // 0048e9a0 DWARF original prototype
 ".0fb687bc000000c30f1f84000000000031":  // unique sig
-virtual cleanup __amd64 bool CrewMember::CanSabotage(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanSabotage(CrewMember *this);
 ".31c080bfbc":  // unique sig
-virtual cleanup __amd64 bool CrewMember::CanMan(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanMan(CrewMember *this);
 ".b801000000c3662e0f1f840000000000b801000000c3662e0f1f840000000000b864":  // unique sig
 cleanup __amd64 bool CrewMember::CanSuffocate(CrewMember *this); // 0048e9f0 DWARF original prototype
 ".b801000000c3662e0f1f840000000000b864":  // unique sig
@@ -289,7 +289,7 @@ cleanup __amd64 bool CrewMember::IsDrone(CrewMember *this); // 0048ea60 DWARF or
 ".b801000000c3662e0f1f840000000000b801000000c3662e0f1f840000000000b846":  // unique sig
 cleanup __amd64 bool CrewMember::CanStim(CrewMember *this); // 0048ea70 DWARF original prototype
 ".5380bfbc":  // unique sig
-virtual cleanup __amd64 bool CrewMember::CanRepair(CrewMember *this);
+cleanup __amd64 bool CrewMember::CanRepair(CrewMember *this);
 ".538b570831c048":  // unique sig
 cleanup __amd64 bool CrewMember::GetControllable(CrewMember *this);
 ".e9????????662e0f1f84000000000090415741564989f6488d":  // unique sig

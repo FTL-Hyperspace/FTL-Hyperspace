@@ -1,0 +1,36 @@
+// Chained with AsteroidGenerator::LoadAsteroids
+"8b442404898184000000c2040090669055":  // unique sig
+__thiscall void AugmentEquipBox::SetShipManager(AugmentEquipBox *this, ShipManager *ship);
+".578d7c240883e4f0ff77fc5589e557565389??83ec4c":  // non-unique sig
+__thiscall void AugmentEquipBox::RemoveItem(AugmentEquipBox *this);
+".578d":  // non-unique sig
+__thiscall void AugmentEquipBox::AddItem(AugmentEquipBox *this, EquipmentBoxItem item);
+".8b81":  // non-unique sig
+__thiscall void AugmentEquipBox::CheckContents(AugmentEquipBox *this);
+".c490>578d|.578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void AugmentEquipBox::RenderIcon(AugmentEquipBox *this);
+".^~*89c1891424e8(????????)8b":  // non-unique sig
+__thiscall void AugmentEquipBox::constructor(AugmentEquipBox *this, Point loc, ShipManager *shipManager, int slot);
+"^31c0c39090909090909090909090909031c0c39090909090909090909090909031c0c390909090909090909090909090b801000000c390909090909090909090b8":  // non-unique sig
+__thiscall bool AugmentEquipBox::IsCargoBox(AugmentEquipBox *this);
+".31":  // non-unique sig
+__thiscall bool AugmentEquipBox::CanHoldDrone(AugmentEquipBox *this);
+".31":  // non-unique sig
+__thiscall bool AugmentEquipBox::CanHoldWeapon(AugmentEquipBox *this);
+".b8":  // non-unique sig
+__thiscall bool AugmentEquipBox::CanHoldAugment(AugmentEquipBox *this);
+".b8":  // non-unique sig
+noHook int AugmentEquipBox::GetType(AugmentEquipBox *this, bool forcedEmpty);
+".55":  // non-unique sig
+__thiscall void AugmentEquipBox::destructor(AugmentEquipBox *this);
+
+
+struct AugmentEquipBox
+{{
+	AugmentEquipBox(Point loc, ShipManager *shipManager, int slot)
+	{
+		this->constructor(loc, shipManager, slot);
+	}
+
+	int GetType(bool forcedEmpty) { return 3;}
+}};

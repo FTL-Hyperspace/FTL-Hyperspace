@@ -1,0 +1,10 @@
+"8d4110c7410c":  // unique sig
+__thiscall void CreditScreen::constructor(CreditScreen *this);
+".55":  // non-unique sig
+__thiscall bool CreditScreen::Done(CreditScreen *this);
+".57":  // non-unique sig
+__thiscall void CreditScreen::OnRender(CreditScreen *this);
+".5589":  // non-unique sig
+__thiscall void CreditScreen::OnTouch(CreditScreen *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall void CreditScreen::Start(CreditScreen *this, const std::string& shipName, const std::vector<std::string>& crewNames);

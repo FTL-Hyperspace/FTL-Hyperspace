@@ -903,6 +903,7 @@ std::string StoreComplete::GetHeadingText(CategoryType type)
     case CategoryType::SYSTEMS:
         return base + "systems";
     }
+    return base; // -Werror=return-type
 }
 
 void StoreComplete::InitHeadings()

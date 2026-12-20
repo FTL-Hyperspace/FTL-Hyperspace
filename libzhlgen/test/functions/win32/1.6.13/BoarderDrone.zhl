@@ -1,0 +1,29 @@
+// Chained with Global_BlueprintManager_Blueprints
+
+
+"!07(????????)c7875c070000????????????????????????47":
+vtable VTableSig_BoarderDrone;
+__thiscall void BoarderDrone::destructor(BoarderDrone *this);
+[13]:
+__thiscall void BoarderDrone::Jump(BoarderDrone *this);
+[24]:
+__thiscall bool BoarderDrone::ReadyToFight(BoarderDrone *this);
+__thiscall bool BoarderDrone::CanFight(BoarderDrone *this);
+[27]:
+__thiscall bool BoarderDrone::CanSabotage(BoarderDrone *this);
+[33]:
+__thiscall int BoarderDrone::GetMaxHealth(BoarderDrone *this);
+[42]:
+__thiscall float BoarderDrone::GetDamageMultiplier(BoarderDrone *this);
+
+struct BoarderDrone
+{{
+	BoarderDrone()
+	{
+	}
+
+	BoarderDrone(const std::string& _type, const std::string& _name, int _shipId, const DroneBlueprint* _blueprint, CrewAnimation *_anim)
+	{
+		this->constructor(_type, _name, _shipId, _blueprint, _anim);
+	}
+}};

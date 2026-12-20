@@ -13,7 +13,7 @@ cleanup __amd64 float CrewDrone::GetMoveSpeedMultipler(CrewDrone *this); // 1000
 ".55":  //
 cleanup __amd64 bool CrewDrone::ShipDamage(CrewDrone *this, float amount);
 "!.55":  //
-virtual cleanup __amd64 void CrewDrone::OnLoop(CrewDrone *this);
+cleanup __amd64 void CrewDrone::OnLoop(CrewDrone *this);
 "!.554889e5f3":  //
 cleanup __amd64 void CrewDrone::BlowUp(CrewDrone *this, bool silent); // 10001c2f0 Linux DWARF prototype catalog by linkage
 ".554889e541":  //
@@ -61,7 +61,7 @@ cleanup __amd64 int CrewDrone::GetMaxHealth(CrewDrone *this); // 10001c870 Linux
 ".55":  //
 cleanup __amd64 bool CrewDrone::PermanentDeath(CrewDrone *this); // 10001c880 Linux DWARF prototype catalog by linkage
 ".554889e583":  //
-virtual cleanup __amd64 bool CrewDrone::ProvidesVision(CrewDrone *this);
+cleanup __amd64 bool CrewDrone::ProvidesVision(CrewDrone *this);
 ".554889e531c05dc30f1f840000000000554889e55dc3662e0f1f840000000000554889e580":  //
 cleanup __amd64 bool CrewDrone::CanStim(CrewDrone *this); // 10001ca50 Linux DWARF prototype catalog by linkage
 ".55":  //

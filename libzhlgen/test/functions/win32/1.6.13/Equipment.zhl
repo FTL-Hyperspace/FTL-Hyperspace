@@ -1,0 +1,60 @@
+"^558d91d0":  // non-unique sig
+__thiscall void Equipment::destructor(Equipment *this);
+"578d7c240883e4f0ff77fc5589e557565389cb83ec4c8b4708":  // unique sig
+__thiscall void Equipment::AddWeapon(Equipment *this, WeaponBlueprint *bp, bool free, bool forceCargo);
+".578d":  // non-unique sig
+__thiscall void Equipment::AddToCargo(Equipment *this, const std::string &name);
+".^578d7c240883e4f0ff77fc5589e557565383":  // non-unique sig
+__thiscall std::vector<std::string> Equipment::GetCargoHold(Equipment *this);
+".^0fb681":  // non-unique sig
+__thiscall bool Equipment::DraggingAugment(Equipment *this);
+".^0fb6":  // non-unique sig
+__thiscall bool Equipment::DraggingDrone(Equipment *this);
+".^0fb6":  // non-unique sig
+__thiscall bool Equipment::DraggingWeapon(Equipment *this);
+".^0fb6":  // non-unique sig
+__thiscall bool Equipment::DraggingCargoBox(Equipment *this);
+".^8b91":  // non-unique sig
+__thiscall void Equipment::Restart(Equipment *this);
+".^55":  // non-unique sig
+__thiscall void Equipment::OnCleanup(Equipment *this);
+".^f3":  // non-unique sig
+__thiscall void Equipment::UpdateInventory(Equipment *this);
+".^578d":  // non-unique sig
+__thiscall void Equipment::AddAugment(Equipment *this, AugmentBlueprint *bp, bool free, bool forceCargo);
+".^578d":  // non-unique sig
+__thiscall bool Equipment::ValidBox(Equipment *this, int boxNum);
+".^578d":  // non-unique sig
+__thiscall void Equipment::AddDrone(Equipment *this, DroneBlueprint *bp, bool free, bool forceCargo);
+".^8b91":  // non-unique sig
+__thiscall bool Equipment::CanHoldDrone(Equipment *this);
+".^5589":  // non-unique sig
+__thiscall bool Equipment::IsCompletelyFull(Equipment *this, int type);
+".^8b91":  // non-unique sig
+__thiscall bool Equipment::CanHoldWeapon(Equipment *this);
+".^55":  // non-unique sig
+__thiscall void Equipment::Jump(Equipment *this);
+".^578d":  // non-unique sig
+__thiscall void Equipment::constructor(Equipment *this);
+".^578d":  // non-unique sig
+__thiscall void Equipment::OnTouch(Equipment *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".^578d":  // non-unique sig
+__thiscall void Equipment::OnRender(Equipment *this);
+".^578d":  // non-unique sig
+__thiscall void Equipment::MouseMove(Equipment *this, int mX, int mY);
+".^80b968":  // non-unique sig
+__thiscall void Equipment::MouseUp(Equipment *this, int mX, int mY);
+".^5589e583":  // non-unique sig
+__thiscall void Equipment::Close(Equipment *this);
+".^55":  // non-unique sig
+__thiscall void Equipment::Open(Equipment *this);
+".578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void Equipment::SetPosition(Equipment *this, Point p);
+".578d7c240883e4f0ff77fc5589e557565389??????????????????8b??48":  // non-unique sig
+__thiscall void Equipment::OnInit(Equipment *this, ShipManager *ship);
+".^578d7c240883e4f0ff77fc5589e5575389cb83ec108b":  // non-unique sig
+__thiscall void Equipment::MouseClick(Equipment *this, int mX, int mY);
+".8b????020000??????02":  // non-unique sig
+__thiscall void Equipment::OnLoop(Equipment *this);
+".8b81400200002b|.8b913c0200003991400200007472":  // non-unique sig
+__thiscall void Equipment::CheckContents(Equipment *this);

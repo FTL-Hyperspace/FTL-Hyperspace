@@ -1,0 +1,2 @@
+// Folded with ArmamentBox::GetHacked in the Windows builds
+declare __thiscall bool ArmamentBox::OffButtonActivated(ArmamentBox *this);

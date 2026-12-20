@@ -1,0 +1,6 @@
+"55660fef??660fef??89e55389cb83e4f083ec208b??10":  // unique sig
+__thiscall void freetype::font_data::init(freetype::font_data *this, const void *buffer, int bufferSize, unsigned int h, bool glow);
+".5589":  // non-unique sig
+__thiscall void freetype::font_data::init_bitmap(freetype::font_data *this, const void *buffer, int bufferSize, int size, int h);
+".5589":  // non-unique sig
+__thiscall void freetype::font_data::clean(freetype::font_data *this);

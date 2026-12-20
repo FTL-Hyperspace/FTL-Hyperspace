@@ -24,7 +24,7 @@ for stamp in HS_BUILD_BRANCH HS_BUILD_HASH; do
 done
 
 case "$COMMAND" in
-    buildscripts/windows/*) PLATFORMS="windows" ;;
+    buildscripts/windows-*/*|buildscripts/build-xinput.sh) PLATFORMS="windows" ;;
     buildscripts/linux-*/*) PLATFORMS="linux" ;;
     buildscripts/buildall*.sh) PLATFORMS="windows linux" ;;
 esac

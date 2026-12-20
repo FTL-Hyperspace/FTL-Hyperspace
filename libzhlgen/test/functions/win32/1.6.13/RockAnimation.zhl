@@ -1,0 +1,22 @@
+"578d7c240883e4f0ff77fc5589????????????81ec??010000??????????????????????8b??10":  // unique sig
+__thiscall void RockAnimation::constructor(RockAnimation *this, const std::string& subRace, int iShipId, Pointf position, bool enemy);
+
+
+".!f083ec10c701(????????)e8????ff":
+vtable VTableSig_RockAnimation;
+__thiscall void RockAnimation::destructor(RockAnimation *this);
+[5]:
+__thiscall void RockAnimation::UpdateFiring(RockAnimation *this);
+[7]:
+__thiscall bool RockAnimation::FireShot(RockAnimation *this);
+__thiscall int RockAnimation::GetFiringFrame(RockAnimation *this);
+__thiscall std::string RockAnimation::GetShootingSound(RockAnimation *this);
+__thiscall std::string RockAnimation::GetDeathSound(RockAnimation *this);
+
+struct RockAnimation depends (Pointf)
+{{
+    RockAnimation(const std::string& subRace, int shipId, Pointf position, bool enemy)
+	{
+		this->constructor(subRace, shipId, position, enemy);
+	}
+}};

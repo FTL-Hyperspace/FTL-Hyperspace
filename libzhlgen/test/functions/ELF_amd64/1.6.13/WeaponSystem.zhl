@@ -33,7 +33,7 @@ cleanup __amd64 void WeaponSystem::SwapWeapons(WeaponSystem *this, int slot1, in
 ".41574156415541544531e4554889fd5348":  // unique sig
 cleanup __amd64 void WeaponSystem::UpdateBonusPower(WeaponSystem *this); // 00653710 DWARF original prototype
 "!.5589":  // non-unique sig
-virtual cleanup __amd64 void WeaponSystem::SetBonusPower(WeaponSystem *this, int amount, int permanentPower);
+cleanup __amd64 void WeaponSystem::SetBonusPower(WeaponSystem *this, int amount, int permanentPower);
 ".41":  // non-unique sig
 cleanup __amd64 void WeaponSystem::OnLoop(WeaponSystem *this);
 "!.4883ec08e8????????bf":  // unique sig

@@ -1,0 +1,21 @@
+"80b9440200000074??0fb681":  // unique sig
+__thiscall bool SystemCustomBox::GetMouseHover(SystemCustomBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec6c8b078b77":  // non-unique sig
+__thiscall void SystemCustomBox::constructor(SystemCustomBox *this, Point pos, ShipSystem *sys, ShipManager *ship);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec3c":  // non-unique sig
+__thiscall void SystemCustomBox::OnTouch(SystemCustomBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d7c240883e4f0ff77fc5589e557565389ce":  // non-unique sig
+__thiscall void SystemCustomBox::OnRender(SystemCustomBox *this, bool ignoreStatus);
+".5781":  // non-unique sig
+__thiscall void SystemCustomBox::MouseMove(SystemCustomBox *this, int mX, int mY);
+"^5589e55389cbc701????????8d8904":  // non-unique sig
+__thiscall void SystemCustomBox::destructor(SystemCustomBox *this);
+
+
+struct SystemCustomBox
+{{
+	SystemCustomBox(Point pos, ShipSystem *sys, ShipManager *ship)
+	{
+		this->constructor(pos, sys, ship);
+	}
+}};

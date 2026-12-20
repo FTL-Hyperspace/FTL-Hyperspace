@@ -1,0 +1,347 @@
+"8b81f004":  // unique sig
+__thiscall void CrewMember::Jump(CrewMember *this);
+".80":  // non-unique sig
+__thiscall bool CrewMember::GetIntruder(CrewMember *this);
+// Folded with GetIntruder in the Windows builds
+declare __thiscall bool CrewMember::NeedsIntruderSlot(CrewMember *this);
+".a1":  // non-unique sig
+__thiscall void CrewMember::SetOutOfGame(CrewMember *this);
+".5566":  // non-unique sig
+__thiscall float CrewMember::PositionShift(CrewMember *this);
+".8b81":  // non-unique sig
+__thiscall bool CrewMember::CanTeleport(CrewMember *this);
+".5589e557565389cf":  // non-unique sig
+__thiscall void CrewMember::destructor(CrewMember *this);
+".55":  // non-unique sig
+__thiscall void CrewMember::Cleanup(CrewMember *this);
+".83797c":  // non-unique sig
+__thiscall bool CrewMember::IsManningArtillery(CrewMember *this);
+".57":  // non-unique sig
+__thiscall void CrewMember::IncreaseSkill(CrewMember *this, int skillId);
+".578d":  // non-unique sig
+__thiscall void CrewMember::CheckSkills(CrewMember *this);
+".8b81":  // non-unique sig
+__thiscall void CrewMember::MasterSkill(CrewMember *this, int skillId);
+".8b":  // non-unique sig
+static cleanup __cdecl int CrewMember::GetSkillFromSystem(int systemId);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetResisted(CrewMember *this, bool resisted);
+".0f":  // non-unique sig
+__thiscall bool CrewMember::GetResisted(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetSkillProgress(CrewMember *this, int skillId, int skillLevel);
+".8b":  // non-unique sig
+__thiscall int CrewMember::GetSkillLevel(CrewMember *this, int skillId);
+".55":  // non-unique sig
+__thiscall std::pair<int, int> CrewMember::GetSkillProgress(CrewMember *this, int skillId);
+".55":  // non-unique sig
+__thiscall float CrewMember::GetSkillModifier(CrewMember *this, int skillId);
+".55":  // non-unique sig
+__thiscall bool CrewMember::BadAtCombat(CrewMember *this);
+".8b81":  // non-unique sig
+__thiscall void CrewMember::EmptySlot(CrewMember *this);
+".5766":  // non-unique sig
+__thiscall bool CrewMember::DirectModifyHealth(CrewMember *this, float health);
+".^0fb6":  // non-unique sig
+__thiscall bool CrewMember::NeedsSlot(CrewMember *this);
+".578d":  // non-unique sig
+__thiscall void CrewMember::ModifyHealth(CrewMember *this, float health);
+".57":  // non-unique sig
+__thiscall bool CrewMember::ApplyDamage(CrewMember *this, float damage);
+".8b":  // non-unique sig
+__thiscall bool CrewMember::RepairingSystem(CrewMember *this);
+".8b41":  // non-unique sig
+__thiscall bool CrewMember::Sabotaging(CrewMember *this);
+".578d":  // non-unique sig
+__thiscall Pointf CrewMember::SelectSabotageTarget(CrewMember *this);
+".c781":  // non-unique sig
+__thiscall void CrewMember::ClearPosition(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall Slot CrewMember::GetSavedPosition(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetSavePosition(CrewMember *this, Slot position);
+".8b":  // non-unique sig
+__thiscall void CrewMember::StopRepairing(CrewMember *this);
+".8b41":  // non-unique sig
+__thiscall bool CrewMember::Repairing(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetFrozen(CrewMember *this, bool frozen);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetFrozenLocation(CrewMember *this, bool frozenLocation);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetTask(CrewMember *this, CrewTask task);
+".57":  // non-unique sig
+__thiscall Slot CrewMember::FindSlot(CrewMember *this, int roomId, int slotId, bool closeEnough);
+".57":  // non-unique sig
+__thiscall bool CrewMember::CheckRoomPath(CrewMember *this, int roomId);
+".5766":  // non-unique sig
+__thiscall void CrewMember::SetPosition(CrewMember *this, Point pos);
+".8b":  // non-unique sig
+__thiscall void CrewMember::ClearTask(CrewMember *this);
+".57":  // non-unique sig
+__thiscall void CrewMember::ClearPath(CrewMember *this);
+".8b51":  // non-unique sig
+__thiscall bool CrewMember::IsBusy(CrewMember *this);
+".c741":  // non-unique sig
+__thiscall bool CrewMember::OnInit(CrewMember *this);
+".f3":  // non-unique sig
+__thiscall Point CrewMember::GetFinalGoal(CrewMember *this);
+".8b44":  // non-unique sig
+__thiscall void CrewMember::CloseDoorBehind(CrewMember *this, Door *door);
+".f3":  // non-unique sig
+__thiscall void CrewMember::Arrived(CrewMember *this);
+".57":  // non-unique sig
+__thiscall float CrewMember::GetMoveSpeed(CrewMember *this);
+".^578d":  // non-unique sig
+__thiscall Point CrewMember::GetNextGoal(CrewMember *this);
+".558b":  // non-unique sig
+__thiscall void CrewMember::SetHealthBoost(CrewMember *this, int healthBoost);
+".57":  // non-unique sig
+__thiscall void CrewMember::InitializeSkills(CrewMember *this);
+".57":  // non-unique sig
+__thiscall void CrewMember::SetCloneReady(CrewMember *this, bool cloneReady);
+".57":  // non-unique sig
+__thiscall void CrewMember::Kill(CrewMember *this, bool noClone);
+".0fb6":  // non-unique sig
+__thiscall bool CrewMember::NeedFrozenLocation(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetCurrentShip(CrewMember *this, int shipId);
+".8b":  // non-unique sig
+__thiscall void CrewMember::CheckFighting(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall void CrewMember::SetDeathNumber(CrewMember *this, int deathNum);
+".8b":  // non-unique sig
+__thiscall void CrewMember::ForceMindControl(CrewMember *this, bool force);
+".57":  // non-unique sig
+__thiscall void CrewMember::RenderSkillUpAnimation(CrewMember *this, Point pos);
+".578d":  // non-unique sig
+__thiscall void CrewMember::Clone(CrewMember *this);
+".57":  // non-unique sig
+__thiscall void CrewMember::UpdateHealth(CrewMember *this);
+".8b41":  // non-unique sig
+__thiscall void CrewMember::OnRenderPath(CrewMember *this);
+".80b9":  // non-unique sig
+__thiscall void CrewMember::OnRenderHealth(CrewMember *this);
+".^578d":  // non-unique sig
+__thiscall Point CrewMember::GetLocation(CrewMember *this);
+".f3":  // non-unique sig
+__thiscall bool CrewMember::AtGoal(CrewMember *this);
+".66":  // non-unique sig
+__thiscall bool CrewMember::AtFinalGoal(CrewMember *this);
+".31c0":  // non-unique sig
+__thiscall int CrewMember::GetIntegerHealth(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall int CrewMember::GetRepairingId(CrewMember *this);
+".53":  // non-unique sig
+__thiscall bool CrewMember::WithinRect(CrewMember *this, int x, int y, int w, int h);
+".57":  // non-unique sig
+__thiscall std::string CrewMember::GetLongName(CrewMember *this);
+".57":  // non-unique sig
+__thiscall void CrewMember::SetName(CrewMember *this, TextString *name, bool force);
+".57":  // non-unique sig
+__thiscall std::string CrewMember::GetName(CrewMember *this);
+".55":  // non-unique sig
+__thiscall void CrewMember::SetCurrentTarget(CrewMember *this, CrewTarget *target, bool unk);
+".57":  // non-unique sig
+__thiscall void CrewMember::CheckForTeleport(CrewMember *this);
+".57":  // non-unique sig
+__thiscall bool CrewMember::GetNewGoal(CrewMember *this);
+".f3c3":  // non-unique sig
+__thiscall void CrewMember::OnCleanup(CrewMember *this);
+".55":  // non-unique sig
+__thiscall void CrewMember::SetMedbay(CrewMember *this, float health);
+".578d":  // non-unique sig
+__thiscall void CrewMember::StartTeleport(CrewMember *this);
+".57":  // non-unique sig
+__thiscall void CrewMember::StartTeleportArrive(CrewMember *this);
+".^f30f1005":  // non-unique sig
+__thiscall bool CrewMember::ContainsPoint(CrewMember *this, int x, int y);
+".5766":  // non-unique sig
+__thiscall void CrewMember::StartRepair(CrewMember *this, Repairable* toRepair);
+".57660f":  // non-unique sig
+__thiscall void CrewMember::UpdateRepair(CrewMember *this);
+".8b819c":  // non-unique sig
+__thiscall void CrewMember::UpdateMovement(CrewMember *this);
+".8d4c24":  // non-unique sig
+static cleanup __cdecl std::string CrewMember::GetSkillTooltip(int skillId, int skillLevel, std::pair<int,int> progress, bool infoScreen);
+".^578d":  // non-unique sig
+__thiscall std::string CrewMember::GetTooltip(CrewMember *this);
+".5589e556":  // non-unique sig
+__thiscall void CrewMember::SetSex(CrewMember *this, bool male);
+".^578d7c240883e4f0ff77fc5589e5575653??ec????????8b37":  // non-unique sig
+__thiscall bool CrewMember::MoveToRoom(CrewMember *this, int roomId, int slotId, bool forceMove);
+".578d7c240883e4f0ff77fc5589e557????????????????????????????00":  // non-unique sig
+__thiscall bool CrewMember::RestorePosition(CrewMember *this);
+".^578d7c240883e4f0ff77fc5589e557565389cb83ec??8b89":  // non-unique sig
+__thiscall void CrewMember::SetRoomPath(CrewMember *this, int slotId, int roomId);
+".^578d":  // non-unique sig
+__thiscall bool CrewMember::SetPath(CrewMember *this, Path *path);
+".^f30f10442404":  // non-unique sig
+__thiscall void CrewMember::SetDamageBoost(CrewMember *this, float damageBoost);
+".^578d":  // non-unique sig
+__thiscall void CrewMember::Restart(CrewMember *this);
+".^8b8188":  // non-unique sig
+__thiscall void CrewMember::SavePosition(CrewMember *this);
+".^8b51":  // non-unique sig
+__thiscall bool CrewMember::RepairingFire(CrewMember *this);
+".^578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void CrewMember::LoadState(CrewMember *this, int fileHelper);
+".^f30f104128":  // non-unique sig
+__thiscall bool CrewMember::CanHeal(CrewMember *this);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void CrewMember::SaveState(CrewMember *this, int fileHelper);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b??8b":  // non-unique sig
+__thiscall void CrewMember::SetCurrentSystem(CrewMember *this, ShipSystem *sys);
+".^578d7c240883e4f0ff77fc5589e5575383":  // non-unique sig
+__thiscall void CrewMember::OnRender(CrewMember *this, bool outlineOnly);
+".578d7c240883e4f0ff77fc5589e557565389cb81ec8c":  // non-unique sig
+__thiscall void CrewMember::OnLoop(CrewMember *this);
+"^8b442404394178":  // non-unique sig
+__thiscall bool CrewMember::InsideRoom(CrewMember *this, int roomId);
+".31":  // non-unique sig
+__thiscall bool CrewMember::MultiShots(CrewMember *this);
+".31":  // non-unique sig
+__thiscall bool CrewMember::PowerReady(CrewMember *this);
+".f3":  // non-unique sig
+__thiscall void CrewMember::ResetPower(CrewMember *this);
+".57":  // non-unique sig
+__thiscall bool CrewMember::ShipDamage(CrewMember *this, float amount);
+".0f":  // non-unique sig
+__thiscall bool CrewMember::CanSabotage(CrewMember *this);
+".31":  // non-unique sig
+__thiscall bool CrewMember::ExactTarget(CrewMember *this);
+".b8":  // non-unique sig
+__thiscall int CrewMember::GetPriority(CrewMember *this);
+".31":  // non-unique sig
+__thiscall bool CrewMember::IsAnaerobic(CrewMember *this);
+".0f":  // non-unique sig
+__thiscall bool CrewMember::ValidTarget(CrewMember *this, int shipId);
+".b8":  // non-unique sig
+__thiscall bool CrewMember::CanSuffocate(CrewMember *this);
+".b8":  // non-unique sig
+__thiscall int CrewMember::GetMaxHealth(CrewMember *this);
+".31":  // non-unique sig
+__thiscall bool CrewMember::IsTelepathic(CrewMember *this);
+".55":  // non-unique sig
+__thiscall bool CrewMember::ReadyToFight(CrewMember *this);
+".f3":  // non-unique sig
+__thiscall void CrewMember::ActivatePower(CrewMember *this);
+".31":  // non-unique sig
+__thiscall bool CrewMember::ProvidesPower(CrewMember *this);
+".d9":  // non-unique sig
+__thiscall float CrewMember::GetRepairSpeed(CrewMember *this);
+".b8":  // non-unique sig
+__thiscall bool CrewMember::PermanentDeath(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall bool CrewMember::ProvidesVision(CrewMember *this);
+".8b":  // non-unique sig
+__thiscall bool CrewMember::CountForVictory(CrewMember *this);
+".8b41":  // non-unique sig
+__thiscall bool CrewMember::GetControllable(CrewMember *this);
+".d9e8":  // non-unique sig
+__thiscall float CrewMember::GetDamageMultiplier(CrewMember *this);
+".d9":  // non-unique sig
+__thiscall float CrewMember::GetMoveSpeedMultipler(CrewMember *this);
+".d9":  // non-unique sig
+__thiscall float CrewMember::GetSuffocationModifier(CrewMember *this);
+".f3":  // non-unique sig
+__thiscall bool CrewMember::FireFightingSoundEffect(CrewMember *this);
+".d9":  // non-unique sig
+__thiscall float CrewMember::GetFireRepairMultiplier(CrewMember *this);
+".0f":  // non-unique sig
+__thiscall bool CrewMember::CanMan(CrewMember *this);
+".b801":  // non-unique sig
+__thiscall bool CrewMember::CanBurn(CrewMember *this);
+".b8":  // non-unique sig
+__thiscall bool CrewMember::CanStim(CrewMember *this);
+".31":  // non-unique sig
+__thiscall bool CrewMember::IsDrone(CrewMember *this);
+".b8":  // non-unique sig
+__thiscall bool CrewMember::CanFight(CrewMember *this);
+".0f":  // non-unique sig
+__thiscall bool CrewMember::IsCloned(CrewMember *this);
+".b8":  // non-unique sig
+__thiscall int CrewMember::BlockRoom(CrewMember *this);
+".80":  // non-unique sig
+__thiscall bool CrewMember::CanRepair(CrewMember *this);
+".^8b01":  // non-unique sig
+__thiscall bool CrewMember::IsCrew(CrewMember *this);
+".0f":  // non-unique sig
+__thiscall bool CrewMember::IsDead(CrewMember *this);
+".^8d51":  // non-unique sig
+__thiscall std::string CrewMember::GetUniqueRepairing(CrewMember *this);
+".^55":  // non-unique sig
+__thiscall std::pair<float, float> CrewMember::GetPowerCooldown(CrewMember *this);
+".^31":  // non-unique sig
+__thiscall bool CrewMember::HasSpecialPower(CrewMember *this);
+".0fb681e0":  // non-unique sig
+__thiscall bool CrewMember::OutOfGame(CrewMember *this);
+".^578d41":  // non-unique sig
+__thiscall std::string CrewMember::GetSpecies(CrewMember *this);
+".^8b01":  // non-unique sig
+__thiscall bool CrewMember::Functional(CrewMember *this);
+".578d7c240883e4f0ff77fc5589e55783ec24":  // non-unique sig
+__thiscall Point CrewMember::GetPosition(CrewMember *this);
+"~*e8(????????)8b45dc83ec1089":  // unique sig
+__thiscall void CrewMember::constructor(CrewMember *this, CrewBlueprint& blueprint, int shipId, bool intruder, CrewAnimation *animation);
+"~*e8(????????)84c075??c704":  // unique sig
+__thiscall bool CrewMember::IsBusy1(CrewMember *this);
+"~*8b0f890424e8(????????)8b":  // unique sig
+__thiscall void CrewMember::SetRoom(CrewMember *this, int roomId);
+"~*75??c7042401000000e8(????????)83ec04e9":  // unique sig
+__thiscall void CrewMember::CycleColorLayer(CrewMember *this, int unk);
+".^~*e8(????????)??6e64":  // non-unique sig
+__thiscall void CrewMember::SetMindControl(CrewMember *this, bool controlled);
+"660fefc05589c8c6|89c8c70100":  // unique sig
+__thiscall Damage CrewMember::GetRoomDamage(CrewMember *this);
+
+
+struct CrewMember depends (CrewAnimation, CrewBlueprint, ShipObject)
+{{
+	CrewMember()
+	{
+
+	}
+
+	CrewMember(CrewBlueprint& bp, int shipId, bool enemy, CrewAnimation *animation)
+	{
+
+		this->constructor(bp, shipId, enemy, animation);
+	}
+
+	ShipObject* GetShipObject()
+	{
+		return (ShipObject*)(this);
+	}
+
+	int GetPowerOwner();
+
+	bool _HS_ValidTarget(int shipId);
+    bool _HS_GetControllable();
+	bool _HS_CanSuffocate();
+	bool _HS_CanFight();
+	bool _HS_CanRepair();
+	bool _HS_CanSabotage();
+	bool _HS_CanMan();
+    bool _HS_CanTeleport();
+	bool _HS_CanBurn();
+	int _HS_GetMaxHealth();
+	float _HS_GetMoveSpeedMultiplier();
+	float _HS_GetRepairSpeed();
+	float _HS_GetDamageMultiplier();
+	bool _HS_ProvidesPower();
+	float _HS_FireRepairMultiplier();
+	bool _HS_IsTelepathic();
+	float _HS_GetSuffocationModifier();
+	bool _HS_IsAnaerobic();
+	bool _HS_HasSpecialPower();
+	std::pair<float, float> _HS_GetPowerCooldown();
+	bool _HS_PowerReady();
+	void _HS_ResetPower();
+	void _HS_ActivatePower();
+
+	inline Point GetGridPosition()
+	{
+		return Point((int)this->x, (int)this->y);
+	}
+}};

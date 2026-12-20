@@ -8,21 +8,22 @@ reference, reference versus pointer, and the return type all count. A mismatch i
 a refused hook and a dead build rather than a silent misbind.
 
 That check runs per platform, on the machine that launches the game. This one runs
-over every FTLGame*.cpp separately, so a signature that only diverges on darwin or
+over every build separately, so a signature that only diverges on darwin or
 win32 shows up here instead of on a player's machine.
 """
 
 import re
 import sys
 from pathlib import Path
+from preprocess import defines_for, preprocess
 
 ROOT = Path(__file__).resolve().parent.parent
 
-PLATFORM_SOURCES = {
-    'linux64': 'FTLGameELF64.cpp',
-    'linux32': 'FTLGameELF32.cpp',
+# The generated header for each platform `buildscripts/<platform>-<version>` compiles
+OS_SOURCES = {
+    'linux': 'FTLGameELF64.cpp',
     'darwin': 'FTLGameMacOSAMD64.cpp',
-    'win32': 'FTLGameWin32.cpp',
+    'windows': 'FTLGameWin32.cpp',
 }
 
 # static FunctionDefinition funcObj("Class::name", typeid(void (Class::*)(int )), ".55", ...
@@ -38,18 +39,6 @@ BUILTIN_TYPE_RE = re.compile(r'unsigned|signed|long|short|int|char|float|double|
 MACRO_SOURCES = {'zhl.h', 'zhl_private.h', 'zhl_internal.h'}
 
 COMMENT_RE = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
-
-# Hooks behind a platform guard, and the platforms that therefore never compile
-# them. Absence of a definition there is expected, not a fault. Add an entry when
-# a guarded hook is reported below, with the guard that puts it here.
-# Keyed by name and argument count: overloads share a name, so LockdownShard has
-# three hooks called constructor and only the three-argument one is guarded.
-NOT_COMPILED_ON = {
-    ('LockdownShard::constructor', 3): {'darwin'},                 # CustomLockdowns.cpp #ifndef __APPLE__
-    ('ShipManager::IsSystemHacked2', 1): {'darwin'},               # OxygenWithoutSystem.cpp #ifndef __APPLE__
-    ('DebugHelper::CrashCatcher', 1): {'darwin', 'linux32', 'linux64'},  # Debugging.cpp #ifdef _WIN32
-    ('Globals::GetNextSpaceId_orig', 0): {'linux32', 'linux64', 'win32'},  # SpaceId.cpp #else of #ifndef __APPLE__
-}
 
 
 def read_paren_group(text, open_index):
@@ -154,10 +143,20 @@ def describe(signature):
     return f'return: {ret}   args: {", ".join(params) if params else "(none)"}'
 
 
-def collect_definitions(path):
-    """Every definition in a generated file, grouped by the name it registers under."""
+def collect_builds():
+    """Every build of buildscripts/<os>-<FTL version>: its generated file and defines."""
+    builds = {}
+    for folder in sorted((ROOT / 'buildscripts').glob('*-*.*.*')):
+        os_name, version = folder.name.split('-', 1)
+        if os_name in OS_SOURCES:
+            builds[folder.name] = (OS_SOURCES[os_name], defines_for(OS_SOURCES[os_name], version))
+    return builds
+
+
+def collect_definitions(path, defines):
+    """Every definition a build compiles from a generated file, grouped by the name it registers under."""
     grouped = {}
-    for number, line in enumerate(path.read_text(errors='replace').splitlines(), 1):
+    for number, line in enumerate(preprocess(path.read_text(errors='replace'), defines).splitlines(), 1):
         match = DEFINITION_RE.search(line)
         if match:
             grouped.setdefault(match.group(1), []).append(
@@ -165,8 +164,8 @@ def collect_definitions(path):
     return grouped
 
 
-def collect_hooks():
-    """Every HOOK_* in the tree, with the signature its author declared."""
+def collect_hooks(builds):
+    """Every HOOK_* in the tree, with the signature its author declared and the builds compiling it."""
     hooks = []
     for source in sorted(list(ROOT.rglob('*.cpp')) + list(ROOT.rglob('*.h'))):
         parts = source.parts
@@ -176,8 +175,15 @@ def collect_hooks():
             continue
         # Blank the comments, keeping newlines so line numbers still line up:
         # a hook inside /* ... */ is not a hook.
+        raw = source.read_text(errors='replace')
+        if not HOOK_RE.search(raw):
+            continue
         text = COMMENT_RE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()),
-                              source.read_text(errors='replace'))
+                              raw)
+        try:
+            compiled = {build: preprocess(text, defines).split('\n') for build, (_, defines) in builds.items()}
+        except ValueError as e:
+            raise SystemExit(f'{source.relative_to(ROOT)}: {e}')
         for match in HOOK_RE.finditer(text):
             line_start = text.rfind('\n', 0, match.start()) + 1
             if text[line_start:match.start()].lstrip().startswith('#define'):
@@ -191,52 +197,57 @@ def collect_hooks():
             leading = (1 if kind == 'GLOBAL' else 2) + (1 if has_priority else 0)
             if len(arguments) <= leading:
                 continue
+            line = text.count('\n', 0, match.start())
             hooks.append({
                 'name': arguments[0] if kind == 'GLOBAL' else f'{arguments[0]}::{arguments[1]}',
                 'declared': arguments[leading],
                 'signature': from_hook(arguments[leading], is_member=(kind == 'METHOD')),
-                'where': f'{source.relative_to(ROOT)}:{text.count(chr(10), 0, match.start()) + 1}',
+                'where': f'{source.relative_to(ROOT)}:{line + 1}',
+                'builds': {build for build, lines in compiled.items() if lines[line].strip()},
             })
     return hooks
 
 
 def main():
-    definitions = {}
-    for platform, filename in PLATFORM_SOURCES.items():
+    builds = collect_builds()
+    definitions, sources = {}, {}
+    for build, (filename, defines) in builds.items():
         path = ROOT / 'generated' / filename
         if path.exists():
-            definitions[platform] = collect_definitions(path)
+            definitions[build] = collect_definitions(path, defines)
+            sources[build] = filename
     if not definitions:
         print('No FTLGame*.cpp found; run libzhlgen/parsefuncs.sh first.')
         return 1
 
-    hooks = collect_hooks()
-    print(f'Hooks: {len(hooks)} | platforms: {", ".join(definitions)}')
+    hooks = collect_hooks(builds)
+    print(f'Hooks: {len(hooks)} | builds: {", ".join(definitions)}')
 
     mismatched, undefined = {}, {}
-    counts = {platform: [0, 0, 0] for platform in definitions}
+    counts = {build: [0, 0, 0] for build in definitions}
 
     # Each platform is judged on its own definitions: a name that exists only on
     # darwin is still missing on linux, and must be reported that way.
+    # Hooks a build does not compile are skipped.
     for hook in hooks:
         if hook['signature'] is None:
             continue
-        for platform, grouped in definitions.items():
-            guard = (hook['name'], len(hook['signature'][1]))
-            if platform in NOT_COMPILED_ON.get(guard, ()):
+        for build, grouped in definitions.items():
+            if build not in hook['builds']:
                 continue
             candidates = grouped.get(hook['name'])
             if not candidates:
-                counts[platform][2] += 1
-                undefined.setdefault(hook['where'], (hook['name'], []))[1].append(platform)
+                counts[build][2] += 1
+                undefined.setdefault(hook['where'], (hook['name'], []))[1].append(build)
             elif any(signature == hook['signature'] for signature, _ in candidates):
-                counts[platform][0] += 1
+                counts[build][0] += 1
             else:
-                counts[platform][1] += 1
-                mismatched.setdefault(hook['where'], (hook, {}))[1][platform] = candidates
+                counts[build][1] += 1
+                mismatched.setdefault(hook['where'], (hook, {}))[1][build] = candidates
 
-    for platform, (resolved, bad, missing) in counts.items():
-        print(f'  {platform:<8} resolve {resolved:>5}   MISMATCH {bad:>4}   name not defined {missing:>4}')
+    width = max(len(build) for build in definitions)
+    for build, (resolved, bad, missing) in counts.items():
+        print(f'  {build:<{width}}  resolve {resolved:>5}   MISMATCH {bad:>4}   name not defined {missing:>4}')
 
     unparsed = [hook for hook in hooks if hook['signature'] is None]
     if unparsed:
@@ -245,23 +256,22 @@ def main():
             print(f'  {hook["name"]}  [{hook["where"]}]  {hook["declared"]}')
 
     if undefined:
-        print(f'\nNAME NOT DEFINED ON SOME PLATFORM: {len(undefined)}'
-              f'  (fails to install unless the hook is behind a platform guard)')
-        for where, (name, platforms) in sorted(undefined.items()):
-            print(f'  {name}  [{where}]  missing on {", ".join(sorted(platforms))}')
+        print(f'\nNAME NOT DEFINED: {len(undefined)}  (the hook fails to install on these builds)')
+        for where, (name, missing) in sorted(undefined.items()):
+            print(f'  {name}  [{where}]  missing on {", ".join(sorted(missing))}')
 
     if mismatched:
         print(f'\nSIGNATURE MISMATCHES: {len(mismatched)}')
-        for where, (hook, per_platform) in sorted(mismatched.items()):
+        for where, (hook, per_build) in sorted(mismatched.items()):
             print(f'\n{hook["name"]}  [{where}]')
             print(f'  declared  {hook["declared"]}')
             print(f'  hook      {describe(hook["signature"])}')
-            for platform in sorted(per_platform):
-                for signature, line in per_platform[platform]:
-                    print(f'  {platform:<8}  {describe(signature)}'
-                          f'   {PLATFORM_SOURCES[platform]}:{line}')
-        return 1
+            for build in sorted(per_build):
+                for signature, line in per_build[build]:
+                    print(f'  {build:<{width}}  {describe(signature)}   {sources[build]}:{line}')
 
+    if undefined or mismatched:
+        return 1
     print('\nEvery hook matches a definition signature on every platform.')
     return 0
 

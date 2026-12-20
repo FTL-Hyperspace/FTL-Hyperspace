@@ -1,0 +1,37 @@
+"578d7c240883e4f0ff77fc5589e5575389cb83ec??c74424046e":  // unique sig
+__thiscall void ShipSelect::constructor(ShipSelect *this);
+".55":  // non-unique sig
+__thiscall void ShipSelect::ClearShipButtons(ShipSelect *this);
+".57":  // non-unique sig
+__thiscall void ShipSelect::MouseMove(ShipSelect *this, int x, int y);
+".80b9":  // non-unique sig
+__thiscall void ShipSelect::OnLoop(ShipSelect *this);
+".5781":  // non-unique sig
+__thiscall int ShipSelect::KeyDown(ShipSelect *this, SDLKey key);
+".57":  // non-unique sig
+__thiscall void ShipSelect::MouseClick(ShipSelect *this);
+".578d":  // non-unique sig
+__thiscall void ShipSelect::OnTouch(ShipSelect *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d":  // non-unique sig
+__thiscall void ShipSelect::SelectShip(ShipSelect *this, int ship);
+".55":  // non-unique sig
+__thiscall void ShipSelect::Close(ShipSelect *this);
+// The binary calls this GetSelection and it is one instruction, a read of
+// selectedShip, which the inline in the struct below already does identically.
+// mac reached the same conclusion and anchored its copy, so no platform binds it:
+// __thiscall int ShipSelect::GetSelectedShip(ShipSelect *this);
+".57":  // non-unique sig
+__thiscall void ShipSelect::Open(ShipSelect *this, int currentId, int currentType);
+".5589e557565389ce":  // non-unique sig
+__thiscall void ShipSelect::destructor(ShipSelect *this);
+".57":  // non-unique sig
+__thiscall void ShipSelect::OnRender(ShipSelect *this);
+
+
+struct ShipSelect
+{{
+    inline int GetSelection()
+    {
+        return this->selectedShip;
+    }
+}};

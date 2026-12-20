@@ -1,0 +1,12 @@
+"^b801000000c39090909090909090909031":  // non-unique sig
+__thiscall int DroneBlueprint::GetType(DroneBlueprint *this);
+".^558d9124":  // non-unique sig
+__thiscall void DroneBlueprint::destructor(DroneBlueprint *this);
+".^578d":  // non-unique sig
+__thiscall void DroneBlueprint::constructor(DroneBlueprint *this);
+".^578d7c240883e4f0ff77fc5589e557565389cb81ec6c":  // non-unique sig
+__thiscall void DroneBlueprint::RenderIcon(DroneBlueprint *this, float scale);
+".^578d":  // non-unique sig
+__thiscall Point DroneBlueprint::GetDimensions(DroneBlueprint *this);
+".^578d":  // non-unique sig
+__thiscall std::string DroneBlueprint::GetEquipmentName(DroneBlueprint *this);

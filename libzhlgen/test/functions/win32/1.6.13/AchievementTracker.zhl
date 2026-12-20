@@ -1,0 +1,57 @@
+"5589e55389cb83e4f083ec10c7010000":  // unique sig
+__thiscall void AchievementTracker::constructor(AchievementTracker *this);
+".57":  // non-unique sig
+__thiscall void AchievementTracker::OnLanguageChange(AchievementTracker *this);
+".5589":  // non-unique sig
+__thiscall void AchievementTracker::SaveGame(AchievementTracker *this, int fd);
+".57":  // non-unique sig
+__thiscall void AchievementTracker::SaveProfile(AchievementTracker *this, int file);
+".57":  // non-unique sig
+__thiscall void AchievementTracker::SetTooltip(AchievementTracker *this, CAchievement *ach);
+".578d":  // non-unique sig
+__thiscall void AchievementTracker::SetInfoBox(AchievementTracker *this, CAchievement *ach, InfoBox &infoBox);
+".578d":  // non-unique sig
+__thiscall int AchievementTracker::GetShipMarker(AchievementTracker *this, const std::string& baseName, const std::string& thisName);
+".80794c000f":  // non-unique sig
+__thiscall void AchievementTracker::OnRender(AchievementTracker *this);
+".5589":  // non-unique sig
+__thiscall CAchievement *AchievementTracker::GetAchievement(AchievementTracker *this, const std::string &achievement);
+".5789":  // non-unique sig
+__thiscall void AchievementTracker::CheckShipAchievements(AchievementTracker *this, int shipId, bool hidePopups);
+".00????>57":  // non-unique sig
+__thiscall void AchievementTracker::ForceUnlock(AchievementTracker *this, const std::string &achievement, int difficulty, int shipMarker);
+".578d":  // non-unique sig
+__thiscall void AchievementTracker::LoadProfile(AchievementTracker *this, int file, int version);
+".578d":  // non-unique sig
+__thiscall void AchievementTracker::SetAchievement(AchievementTracker *this, const std::string& achievement, bool noPopup, bool sendToServer);
+".578d":  // non-unique sig
+__thiscall void AchievementTracker::SetVictoryAchievement(AchievementTracker *this);
+".57b8":  // non-unique sig
+__thiscall void AchievementTracker::LoadAchievementDescriptions(AchievementTracker *this);
+".^~*e8(????????)c9":  // non-unique sig
+__thiscall void AchievementTracker::destructor(AchievementTracker *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void AchievementTracker::LoadGame(AchievementTracker *this, int fd);
+".578d7c240883e4f0ff77fc5589e55756538d":  // non-unique sig
+__thiscall void AchievementTracker::SetSectorEight(AchievementTracker *this);
+".^578d":  // non-unique sig
+__thiscall bool AchievementTracker::GetFlag(AchievementTracker *this, const std::string& flagName);
+".^~*e8(????????)8b45b883":  // non-unique sig
+__thiscall std::vector<CAchievement*> AchievementTracker::GetShipAchievements(AchievementTracker *this, const std::string& ship);
+"~*83ec04e8(????????)807b":  // unique sig
+__thiscall void AchievementTracker::OnLoop(AchievementTracker *this);
+".~*e8(????????)84c0750d":  // non-unique sig
+__thiscall bool AchievementTracker::CheckCrystalUnlock(AchievementTracker *this);
+".~*8945??e8(????????)c7":  // non-unique sig
+__thiscall void AchievementTracker::WipeProfile(AchievementTracker *this);
+".~*b9????????e8(????????)83ec08e9":  // non-unique sig
+__thiscall void AchievementTracker::UnlockShip(AchievementTracker *this, int shipId, int shipType);
+".~*e8(????????)89868c":  // non-unique sig
+__thiscall int AchievementTracker::GetFlagValue(AchievementTracker *this, const std::string& flagName);
+".~*b9????????e8(????????)8b068b":  // non-unique sig
+__thiscall void AchievementTracker::ResetFlags(AchievementTracker *this);
+"578d51248d7c240883e4f0ff77fc5589e5|5789c88d7c240883e4f0ff77fc5589e557565383ec4c8b58":  // unique sig
+__thiscall void AchievementTracker::SetFlag(AchievementTracker *this, const std::string& flagName);
+
+"!b9(????????)e8????????c744240c00000000":
+AchievementTracker* Global_AchievementTracker_Tracker;

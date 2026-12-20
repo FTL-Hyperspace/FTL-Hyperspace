@@ -1,0 +1,17 @@
+"578d7c240883e4f0ff77fc5589e55783ec148b078b915401000089c1891424e8????????8b7dfc83ec04b8c3":  // unique sig
+__thiscall int ItemStoreBox::SetInfoBox(ItemStoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+".578d7c240883e4f0ff77fc5589e55756538d45":  // non-unique sig
+__thiscall void ItemStoreBox::constructor(ItemStoreBox *this, ShipManager *ship, const std::string& resourceName);
+".00>57ba62|.2600>57":  // non-unique sig
+__thiscall void ItemStoreBox::Purchase(ItemStoreBox *this);
+".c9c390>5589e55389":  // non-unique sig
+__thiscall void ItemStoreBox::destructor(ItemStoreBox *this);
+
+
+struct ItemStoreBox
+{{
+	ItemStoreBox(ShipManager *_ship, const std::string& _resourceName)
+	{
+		this->constructor(_ship, _resourceName);
+	}
+}};

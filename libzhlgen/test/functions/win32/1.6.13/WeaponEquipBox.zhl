@@ -1,0 +1,45 @@
+"8b414085c074??57":  // unique sig
+__thiscall void WeaponEquipBox::AddItem(WeaponEquipBox *this, EquipmentBoxItem newItem);
+".2700000000>":  // non-unique sig
+__thiscall void WeaponEquipBox::RemoveItem(WeaponEquipBox *this);
+".2700000000>":  // non-unique sig
+__thiscall void WeaponEquipBox::CheckContents(WeaponEquipBox *this);
+".5589e55389cb8b4d0883e4f0e8????????85c0894340":  // unique sig
+__thiscall void WeaponEquipBox::SetShipManager(WeaponEquipBox *this, ShipManager *ship);
+".578d7c240883e4f0ff77fc5589f889e557565389cb83":  // non-unique sig
+__thiscall void WeaponEquipBox::constructor(WeaponEquipBox *this, Point location, WeaponSystem *sys, int slot);
+"^31c0c39090909090909090909090909031c0c3909090909090909090909090908b41":  // non-unique sig
+__thiscall bool WeaponEquipBox::IsCargoBox(WeaponEquipBox *this);
+".31":  // non-unique sig
+__thiscall bool WeaponEquipBox::CanHoldDrone(WeaponEquipBox *this);
+".8b":  // non-unique sig
+__thiscall bool WeaponEquipBox::CanHoldWeapon(WeaponEquipBox *this);
+".31":  // non-unique sig
+__thiscall bool WeaponEquipBox::CanHoldAugment(WeaponEquipBox *this);
+".31":  // non-unique sig
+noHook int WeaponEquipBox::GetType(WeaponEquipBox *this, bool forcedEmpty);
+".8b":  // non-unique sig
+__thiscall bool WeaponEquipBox::CanDoJob(WeaponEquipBox *this);
+".5589e55389cb83c3":  // non-unique sig
+__thiscall void WeaponEquipBox::destructor(WeaponEquipBox *this);
+
+
+struct WeaponEquipBox
+{{
+	WeaponEquipBox(Point location, WeaponSystem *sys, int slot)
+	{
+		this->constructor(location, sys, slot);
+	}
+
+	int GetType(bool forcedEmpty) { return 0;}
+}};
+
+struct DroneEquipBox
+{{
+	DroneEquipBox(Point location, DroneSystem *sys, int slot)
+	{
+		this->constructor(location, sys, slot);
+	}
+
+	int GetType(bool forcedEmpty) { return 1;}
+}};

@@ -1,0 +1,32 @@
+"578d7c240883e4f0ff77fc5589e557565383ec5c8bb1|83b9dc":  // unique sig
+__thiscall void CloneSystem::OnRenderFloor(CloneSystem *this);
+".578d":  // non-unique sig
+__thiscall void CloneSystem::constructor(CloneSystem *this, int type, int roomId, int shipId, int starting_power);
+"~!f9c706(????????)":
+vtable VTableSig_CloneSystem;
+[35]:
+override __thiscall void ShipSystem::Jump(ShipSystem *this);
+".8b":  // non-unique sig
+static cleanup __cdecl int CloneSystem::GetCloneTime(int level);
+".8b":  // non-unique sig
+static cleanup __cdecl int CloneSystem::GetJumpHealth(int level);
+".55":  // non-unique sig
+__thiscall void CloneSystem::Save(CloneSystem *this, int fd);
+".55":  // non-unique sig
+__thiscall void CloneSystem::Load(CloneSystem *this, int fd);
+".66":  // non-unique sig
+__thiscall float CloneSystem::GetDeathProgress(CloneSystem *this);
+".f30f10":  // non-unique sig
+__thiscall void CloneSystem::SetTimeToClone(CloneSystem *this, float val);
+".55":  // non-unique sig
+__thiscall float CloneSystem::GetProgress(CloneSystem *this);
+".83":  // non-unique sig
+__thiscall float CloneSystem::GetTimeToClone(CloneSystem *this);
+".55":  // non-unique sig
+__thiscall CrewMember* CloneSystem::CloneReady(CloneSystem *this);
+".57":  // non-unique sig
+__thiscall void CloneSystem::RenderCloneIcon(CloneSystem *this, int index);
+".57":  // non-unique sig
+__thiscall void CloneSystem::destructor(CloneSystem *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void CloneSystem::OnLoop(CloneSystem *this);

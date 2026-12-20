@@ -1,0 +1,31 @@
+"578d7c240883e4f0ff77fc5589e557565389ce83ec1c8b89380100008b1fc7042403":  // unique sig
+__thiscall int WeaponStoreBox::SetInfoBox(WeaponStoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+".8b":  // non-unique sig
+__thiscall bool WeaponStoreBox::CanHold(WeaponStoreBox *this);
+".578d7c240883e4f0ff77fc5589e55756538d7dd08d45cc8d75d889cb83ec3c89f9c745cc19":  // non-unique sig
+__thiscall void WeaponStoreBox::constructor(WeaponStoreBox *this);
+".57":  // non-unique sig
+__thiscall void WeaponStoreBox::constructor(WeaponStoreBox *this, ShipManager *ship, Equipment *equip, const WeaponBlueprint *weaponBp);
+"!.000000890424e875e3|!.000000890424e8c5|!.008845d8":  // non-unique sig
+noHook void WeaponStoreBox::__DO_NOT_HOOK_51f180(); // anchor before WeaponStoreBox::Purchase
+".57":  // non-unique sig
+__thiscall void WeaponStoreBox::Purchase(WeaponStoreBox *this);
+".578d7c240883e4f0ff77fc5589e5575389cb83c12483ec408b078b5704c74424080000000089542404890424e8????????8b8b3c01000083ec0c85c97406807b6500750d8d65f85b5f5d8d67f85fc20800e8????????84c075ea8d45e08d7dc88d5de8ba6f":  // non-unique sig
+__thiscall void WeaponStoreBox::MouseMove(WeaponStoreBox *this, int mX, int mY);
+".160f008b5dfcc9c390>|.3510008b5dfcc9c390>":  // non-unique sig
+__thiscall void WeaponStoreBox::destructor(WeaponStoreBox *this);
+
+
+struct WeaponStoreBox
+{{
+	WeaponStoreBox(ShipManager *_ship, Equipment *_equip, const WeaponBlueprint *_bp)
+	{
+		this->constructor(_ship, _equip, _bp);
+	}
+
+	WeaponStoreBox()
+	{
+		StoreBox::constructor("storeUI/store_buy_weapons", nullptr, nullptr);
+		this->bEquipmentBox = true;
+	}
+}};

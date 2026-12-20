@@ -1,0 +1,45 @@
+"8d4c240483e4f0ff71fc5589e55756535183ec488b41??8b??14":  // unique sig
+static cleanup __cdecl Point Globals::LineCollide(Point p1, Point p2, Point p3, Point p4);
+".55":  // non-unique sig
+static cleanup __cdecl bool Globals::PointOnRect(Point p1, Globals::Rect *rect);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf Globals::GetNextPoint(Pointf current, float mag_speed, Pointf dest);
+".5589":  // non-unique sig
+static cleanup __cdecl float Globals::AngleDifference(float angle1, float angle2);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int Globals::GetDirection(const std::string &dir);
+".8b15":  // non-unique sig
+static __cdecl int Globals::GetNextSpaceId();
+".8d4c":  // non-unique sig
+static cleanup __cdecl int Globals::StringToItem(const std::string &name);
+".5589":  // non-unique sig
+static cleanup __cdecl float Globals::AimAhead(Pointf delta, Pointf vr, float muzzleV);
+".8d4c":  // non-unique sig
+static cleanup __cdecl Pointf Globals::GetNextPoint(Pointf current, float mag_speed, float heading);
+".5566":  // non-unique sig
+static cleanup __cdecl float Globals::GetVectorAngle(Point p);
+".5566":  // non-unique sig
+static cleanup __cdecl float Globals::GetVectorAngle(float dx, float dy);
+".5589e557":  // non-unique sig
+static cleanup __cdecl bool Globals::PointOnSegment(Point p, Point p1, Point p2);
+".008dbc2700000000>8d":  // non-unique sig
+static cleanup __cdecl Point *Globals::LineRectCollide(Point *__return_storage_ptr__, Globals::Rect *rect, Point p1, Point p2);
+
+
+".!24(????????)8d7d":
+TextLibrary* Global_Globals_Library;
+
+"8b15(????????)8d420185d2ba650000000f44c2a3????????c3":
+int* Globals_GetNextSpaceId_id;
+
+"!578d7c240883e4f0ff77fc5589e557565389cb83ec4cc7042400000000e8????????803d(????????)00890424":
+bool* Globals_RNG;
+
+"5589e556538d750c83e4f083ec108b5d0889742404891c24e8????????a1(????????)85c0":
+FILE* ftl_log_logfile;
+
+struct Globals::Rect
+{{
+    Rect() {}
+    Rect(int _x, int _y, int _w, int _h) : x(_x), y(_y), w(_w), h(_h) {}
+}};

@@ -1,0 +1,28 @@
+"8b4130c38d":  // unique sig
+__thiscall int ShipInfo::GetAugmentationCount(ShipInfo *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void ShipInfo::Clear(ShipInfo *this);
+".57":  // non-unique sig
+__thiscall std::vector<std::string> ShipInfo::GetAugmentationList(ShipInfo *this);
+".2600>5789c8|.2600>57":  // non-unique sig
+__thiscall void ShipInfo::SetEquipmentLevel(ShipInfo *this, const std::string &blueName, int level);
+".8d??????????00>57":  // non-unique sig
+__thiscall int ShipInfo::HasEquipment(ShipInfo *this, const std::string &blueName);
+"578d7c240883e4f0ff77fc5589e557565389ce8d560483ec4c|578d7c240883e4f0ff77fc5589e557565383ec4c8b5108":  // unique sig
+__thiscall bool ShipInfo::HasAugmentation(ShipInfo *this, const std::string& augment);
+".578d7c240883e4f0ff77fc5589e55756538d??a8":  // non-unique sig
+__thiscall float ShipInfo::GetAugmentationValue(ShipInfo *this, const std::string& augment);
+"578d7c240883e4f0ff77fc5589e557565389cb83c1188d531c83ec4c8b07894dc489d78955cc89042489c68945c8e8????3a0083|578d5118":  // unique sig
+__thiscall void ShipInfo::AddEquipment(ShipInfo *this, const std::string &blueName);
+".578d7c240883e4f0ff77fc5589e557565383ec5c8b078b":  // non-unique sig
+__thiscall void ShipInfo::RemoveEquipment(ShipInfo *this, const std::string &blueName, bool completely);
+"~*e8(????????)83ec048845c7":  // unique sig
+__thiscall bool ShipInfo::AddAugmentation(ShipInfo *this, const std::string& augment);
+"!578d7c240883e4f0ff77fc5589e557565389ce8d560483ec5c|!578d5118":  // non-unique sig
+noHook void ShipInfo::__DO_NOT_HOOK_46a350(); // anchor before ShipInfo::AddAugmentation1
+"!.0424????????e8857f|!.4db8894d90e9|!.0fb607":  // non-unique sig
+noHook void ShipInfo::__DO_NOT_HOOK_46b9a0(); // anchor before ShipInfo::AddAugmentation1
+".57":  // non-unique sig
+__thiscall bool ShipInfo::AddAugmentation1(ShipInfo *this, const std::string &augId);
+".578d7c240883e4f0ff77fc5589e55756538d55":  // non-unique sig
+__thiscall void ShipInfo::RemoveAugmentation(ShipInfo *this, const std::string &augId);

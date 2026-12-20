@@ -1,0 +1,29 @@
+"578d7c240883e4f0ff77fc5589e557565389cb81ec??0000008b078b77088b5704c7":  // unique sig
+__thiscall void MindBox::constructor(MindBox *this, Point pos, MindSystem* sys);
+
+
+".!10c701(????????)":
+vtable VTableSig_MindBox;
+[1]:
+__thiscall void MindBox::destructor(MindBox *this);
+[3]:
+__thiscall bool MindBox::HasButton(MindBox *this);
+[7]:
+__thiscall void MindBox::OnRender(MindBox *this, bool ignoreStatus);
+[9]:
+__thiscall void MindBox::MouseMove(MindBox *this, int mX, int mY);
+__thiscall bool MindBox::MouseClick(MindBox *this, bool force);
+[12]:
+__thiscall void MindBox::OnTouch(MindBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+[18]:
+__thiscall void MindBox::KeyDown(MindBox *this, SDLKey key_sym, bool shift);
+__thiscall int MindBox::GetCooldownLevel(MindBox *this);
+__thiscall float MindBox::GetCooldownFraction(MindBox *this);
+
+struct MindBox
+{{
+	MindBox(Point pos, MindSystem* sys)
+	{
+		this->constructor(pos, sys);
+	}
+}};

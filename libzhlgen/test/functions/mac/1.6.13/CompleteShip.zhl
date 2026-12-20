@@ -37,9 +37,9 @@ cleanup __amd64 void CompleteShip::SetEnemyShip(CompleteShip *this, CompleteShip
 ".55":  //
 cleanup __amd64 bool CompleteShip::DeadCrew(CompleteShip *this);
 "!.55":  //
-virtual cleanup __amd64 void CompleteShip::OnLoop(CompleteShip *this);
+cleanup __amd64 void CompleteShip::OnLoop(CompleteShip *this);
 "!.5548":  //
-virtual cleanup __amd64 void CompleteShip::PauseLoop(CompleteShip *this);
+cleanup __amd64 void CompleteShip::PauseLoop(CompleteShip *this);
 "!.5548":  //
 cleanup __amd64 void CompleteShip::OnRender(CompleteShip *this);
 "!.55":  //
@@ -47,7 +47,7 @@ cleanup __amd64 void CompleteShip::OnRenderShip(CompleteShip *this, bool showInt
 "!.55":  //
 cleanup __amd64 void CompleteShip::OnRenderSpace(CompleteShip *this);
 "!.55":  //
-virtual cleanup __amd64 void CompleteShip::Restart(CompleteShip *this);
+cleanup __amd64 void CompleteShip::Restart(CompleteShip *this);
 ".55":  //
 cleanup __amd64 void CompleteShip::OnCleanup(CompleteShip *this); // 100009250 Linux DWARF prototype catalog by linkage
 ".55":  //

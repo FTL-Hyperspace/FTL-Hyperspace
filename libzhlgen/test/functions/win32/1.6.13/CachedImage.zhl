@@ -1,0 +1,59 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec7c8b71":  // unique sig
+__thiscall void CachedImage::CreatePrimitive(CachedImage *this);
+".6690>":  // non-unique sig
+__thiscall void CachedImage::constructor(CachedImage *this);
+".57":  // non-unique sig
+__thiscall void CachedImage::constructor(CachedImage *this, const std::string& path, int x, int y);
+".578d":  // non-unique sig
+__thiscall void CachedImage::constructor(CachedImage *this, const std::string& path, CachedImage::Centered centered);
+".8d411066|.55":  // non-unique sig
+__thiscall void CachedImage::constructor(CachedImage *this, GL_Texture *texture, int x, int y);
+".538b5424088d|.55":  // non-unique sig
+__thiscall void CachedImage::constructor(CachedImage *this, GL_Texture *texture, CachedImage::Centered centered);
+".57":  // non-unique sig
+__thiscall void CachedImage::constructor(CachedImage *this, const CachedImage &other);
+".578d7c240883e4f0ff77fc5589e557565389cbb9":  // non-unique sig
+__thiscall void CachedImage::SetImage(CachedImage *this, const std::string& imagePath);
+".55":  // non-unique sig
+__thiscall void CachedImage::SetImage(CachedImage *this, GL_Texture *texture);
+".55":  // non-unique sig
+__thiscall void CachedImage::SetPosition(CachedImage *this, int x, int y);
+".55":  // non-unique sig
+__thiscall void CachedImage::SetScale(CachedImage *this, float wScale, float hScale);
+".55":  // non-unique sig
+__thiscall void CachedImage::SetPartial(CachedImage *this, float x_start, float y_start, float x_size, float y_size);
+".55":  // non-unique sig
+__thiscall void CachedImage::SetRotation(CachedImage *this, float _rotation);
+".55":  // non-unique sig
+__thiscall void CachedImage::SetMirrored(CachedImage *this, bool _mirrored);
+"^558d5110":  // non-unique sig
+__thiscall void CachedImage::destructor(CachedImage *this);
+
+
+struct CachedImage
+{{
+	enum Centered
+	{
+	  CENTERED = 0x0,
+	};
+
+	CachedImage(const std::string& path, int x, int y)
+	{
+		constructor(path, x, y);
+	}
+
+	CachedImage(const std::string& path, Centered centered)
+	{
+		constructor(path, centered);
+	}
+
+	CachedImage()
+	{
+
+	}
+
+	CachedImage(const CachedImage &other)
+	{
+		constructor(other);
+	}
+}};

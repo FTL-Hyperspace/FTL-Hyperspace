@@ -1,0 +1,10 @@
+"^5589e557565389ce81":  // non-unique sig
+__thiscall void ShipEvent::destructor(ShipEvent *this);
+".^578d":  // non-unique sig
+__thiscall void ShipEvent::constructor(ShipEvent *this);
+".^578d":  // non-unique sig
+__thiscall void ShipEvent::constructor(ShipEvent *this, const ShipEvent& event);
+".^5589e5565389cb83e4f083ec100f":  // non-unique sig
+__thiscall void ShipEvent::Save(ShipEvent *this, int fd);
+".57":  // non-unique sig
+__thiscall void ShipEvent::Load(ShipEvent *this, int fd);

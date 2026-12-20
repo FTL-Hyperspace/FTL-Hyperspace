@@ -1,0 +1,20 @@
+"f3c38db426000000008dbc27000000008b8138":  // unique sig
+__thiscall void IonDrone::UpdateRepair(IonDrone *this);
+".8b":  // non-unique sig
+__thiscall int IonDrone::BlockRoom(IonDrone *this);
+".55":  // non-unique sig
+__thiscall Damage IonDrone::GetRoomDamage(IonDrone *this);
+".b8":  // non-unique sig
+__thiscall int IonDrone::GetMaxHealth(IonDrone *this);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b815c":  // unique sig
+__thiscall void IonDrone::SetDeployed(IonDrone *this, bool deploy);
+".578d7c240883e4f0ff77fc5589f889e557565389cf8d8d":  // non-unique sig
+__thiscall void IonDrone::constructor(IonDrone *this, int iShipId, DroneBlueprint *blueprint);
+"^b801000000c39090909090909090909031c0c39090909090909090909090909031":  // non-unique sig
+__thiscall bool IonDrone::CanSabotage(IonDrone *this);
+".31":  // non-unique sig
+__thiscall bool IonDrone::ReadyToFight(IonDrone *this);
+".31":  // non-unique sig
+__thiscall bool IonDrone::CanFight(IonDrone *this);
+".c3909090909090>558d|.c3>55":  // non-unique sig
+__thiscall void IonDrone::destructor(IonDrone *this);

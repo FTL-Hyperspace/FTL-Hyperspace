@@ -1,0 +1,38 @@
+"5589e58b45088b550c5d894150895154898140":  // unique sig
+__thiscall void HackingDrone::SetCurrentLocation(HackingDrone *this, Pointf loc);
+".57":  // non-unique sig
+__thiscall void HackingDrone::SetMovementTarget(HackingDrone *this, Targetable *target);
+".8b":  // non-unique sig
+__thiscall bool HackingDrone::CanBeDeployed(HackingDrone *this);
+".^b8":  // non-unique sig
+__thiscall bool HackingDrone::RecallOnJump(HackingDrone *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void HackingDrone::RenderDrone(HackingDrone *this);
+".578d7c":  // non-unique sig
+__thiscall std::string HackingDrone::GetTooltip(HackingDrone *this);
+".578d":  // non-unique sig
+__thiscall void HackingDrone::constructor(HackingDrone *this, int iShipId, int selfId);
+".578d":  // non-unique sig
+__thiscall Pointf HackingDrone::CheckAxis(HackingDrone *this, Pointf p1, Pointf p2);
+".8b41":  // non-unique sig
+__thiscall void HackingDrone::PickDestination(HackingDrone *this);
+".578d":  // non-unique sig
+__thiscall void HackingDrone::SaveState(HackingDrone *this, int fd);
+".57":  // non-unique sig
+__thiscall void HackingDrone::LoadState(HackingDrone *this, int fd);
+".57":  // non-unique sig
+__thiscall CollisionResponse HackingDrone::CollisionMoving(HackingDrone *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+".57":  // non-unique sig
+__thiscall void HackingDrone::SetDestroyed(HackingDrone *this, bool dead, bool rebuildRequired);
+".57":  // non-unique sig
+__thiscall void HackingDrone::OnLoop(HackingDrone *this);
+".578d":  // non-unique sig
+__thiscall void HackingDrone::SetDeployed(HackingDrone *this, bool newDeployed);
+".^558d":  // non-unique sig
+__thiscall void HackingDrone::destructor(HackingDrone *this);
+"^b801000000c390909090909090909090f3":  // non-unique sig
+__thiscall bool HackingDrone::HideUnderOwner(HackingDrone *this);
+".f3":  // non-unique sig
+__thiscall void HackingDrone::RandomizeStartingPosition(HackingDrone *this);
+".^31":  // non-unique sig
+__thiscall bool HackingDrone::CanBeRecovered(HackingDrone *this);

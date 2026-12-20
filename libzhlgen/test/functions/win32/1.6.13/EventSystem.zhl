@@ -1,0 +1,11 @@
+"538b54240885d27813":  // unique sig
+__thiscall void EventSystem::AddEvent(EventSystem *this, int id);
+".55":  // non-unique sig
+__thiscall void EventSystem::OnLoop(EventSystem *this);
+".^56":  // non-unique sig
+__thiscall bool EventSystem::PollEvent(EventSystem *this, int id);
+".^55":  // non-unique sig
+__thiscall void EventSystem::constructor(EventSystem *this);
+
+"!c704240c000000b9(????????)e8????????31c0":
+EventSystem* Global_EventSystem_EventManager;

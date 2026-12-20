@@ -1,0 +1,59 @@
+"^5589e55389cbc701????????c7":  // non-unique sig
+__thiscall void HackingSystem::destructor(HackingSystem *this);
+".^80b9d80100":  // non-unique sig
+__thiscall void HackingSystem::BlowHackingDrone(HackingSystem *this);
+".578d":  // non-unique sig
+__thiscall void HackingSystem::ShipDestroyed(HackingSystem *this);
+".00>57":  // non-unique sig
+__thiscall void HackingSystem::OnLoop(HackingSystem *this);
+".^5589e553":  // non-unique sig
+__thiscall void HackingSystem::Restart(HackingSystem *this);
+".57":  // non-unique sig
+__thiscall void HackingSystem::StopHacking(HackingSystem *this);
+".^578d":  // non-unique sig
+__thiscall void HackingSystem::constructor(HackingSystem *this, int type, int roomId, int shipId, int starting_power);
+"~!00e8????0100c703(????????)":
+vtable VTableSig_HackingSystem;
+[35]:
+override __thiscall void HackingSystem::Jump(HackingSystem *this);
+".^31":  // non-unique sig
+__thiscall bool HackingSystem::NeedsCommand(HackingSystem *this);
+".^80":  // non-unique sig
+__thiscall bool HackingSystem::CanHack(HackingSystem *this);
+".^0f":  // non-unique sig
+__thiscall bool HackingSystem::GetHacking(HackingSystem *this);
+".^80":  // non-unique sig
+__thiscall void HackingSystem::StartHacking(HackingSystem *this, ShipSystem *_sil__DO_NOT_USE_system);
+".^8b":  // non-unique sig
+__thiscall void HackingSystem::ForceSystem(HackingSystem *this, ShipSystem *sys);
+".^8b":  // non-unique sig
+__thiscall void HackingSystem::SetArmed(HackingSystem *this, bool val);
+".^80b9":  // non-unique sig
+__thiscall bool HackingSystem::CanPulse(HackingSystem *this);
+".^55":  // non-unique sig
+__thiscall bool HackingSystem::PulseActive(HackingSystem *this);
+".^80b9":  // non-unique sig
+__thiscall void HackingSystem::InitiatePulse(HackingSystem *this);
+".^8b89":  // non-unique sig
+__thiscall bool HackingSystem::SystemDestroyed(HackingSystem *this);
+".^578d":  // non-unique sig
+__thiscall std::string HackingSystem::GetPulseTooltip(HackingSystem *this);
+".^8d4c24":  // non-unique sig
+static cleanup __cdecl std::string HackingSystem::GetPulseTooltip(ShipSystem *_sil__DO_NOT_USE_system);
+".^8b89":  // non-unique sig
+__thiscall int HackingSystem::GetCurrentSystemId(HackingSystem *this);
+".^80":  // non-unique sig
+__thiscall bool HackingSystem::SoundLoop(HackingSystem *this);
+".^8b44":  // non-unique sig
+static cleanup __cdecl int HackingSystem::GetPulseTimer(int level);
+".^8b":  // non-unique sig
+__thiscall int HackingSystem::GetSpendDrone(HackingSystem *this);
+".^8b89":  // non-unique sig
+__thiscall int HackingSystem::GetQueuedHackingCommand(HackingSystem *this);
+".2600000000>57":  // non-unique sig
+__thiscall void HackingSystem::LoadState(HackingSystem *this, int fd);
+".^578d":  // non-unique sig
+__thiscall void HackingSystem::SaveState(HackingSystem *this, int fd);
+// Calls ShipSystem::Jump, which is folded with ShipSystem::StopHacking in the Windows builds
+declare __thiscall void HackingSystem::Jump(HackingSystem *this);
+

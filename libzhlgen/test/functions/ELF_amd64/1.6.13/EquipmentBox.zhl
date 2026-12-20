@@ -1,33 +1,33 @@
 "4889775889":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::SetPosition(EquipmentBox *this, Point pos);
+cleanup __amd64 void EquipmentBox::SetPosition(EquipmentBox *this, Point pos);
 ".8b476031c939c6":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::MouseMove(EquipmentBox *this, int x, int y);
+cleanup __amd64 void EquipmentBox::MouseMove(EquipmentBox *this, int x, int y);
 ".83fe04743b8b4760":  // unique sig
 cleanup __amd64 void EquipmentBox::OnTouch(EquipmentBox *this, TouchAction action, int id, int x, int y, int initialX, int initialY); // 00515840 DWARF original prototype
 ".48c747700000000048c747780000000048c787800000000000000048c7878800000000000000c3900f1f840000000000488b44":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::Restart(EquipmentBox *this);
+cleanup __amd64 void EquipmentBox::Restart(EquipmentBox *this);
 ".488b44240848894770":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::AddItem(EquipmentBox *this, EquipmentBoxItem item);
+cleanup __amd64 void EquipmentBox::AddItem(EquipmentBox *this, EquipmentBoxItem item);
 ".48c747700000000048c747780000000048c787800000000000000048c7878800000000000000c3900f1f840000000000488b47":  // unique sig
 cleanup __amd64 void EquipmentBox::RemoveItem(EquipmentBox *this); // 005158f0 DWARF original prototype
 ".488b47704885c07407":  // unique sig
-virtual cleanup __amd64 bool EquipmentBox::CanHoldWeapon(EquipmentBox *this);
+cleanup __amd64 bool EquipmentBox::CanHoldWeapon(EquipmentBox *this);
 ".48837f700048":  // unique sig
-virtual cleanup __amd64 bool EquipmentBox::CanHoldDrone(EquipmentBox *this);
+cleanup __amd64 bool EquipmentBox::CanHoldDrone(EquipmentBox *this);
 ".31c0c3906666662e0f1f8400000000004883":  // unique sig
 cleanup __amd64 bool EquipmentBox::CanHoldAugment(EquipmentBox *this); // 005159b0 DWARF original prototype
 ".48837f70007411":  // unique sig
-virtual cleanup __amd64 int EquipmentBox::GetType(EquipmentBox *this, bool forcedEmpty);
+cleanup __amd64 int EquipmentBox::GetType(EquipmentBox *this, bool forcedEmpty);
 ".41545589f541":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::OnRender(EquipmentBox *this, bool isEmpty);
+cleanup __amd64 void EquipmentBox::OnRender(EquipmentBox *this, bool isEmpty);
 ".488b47704885c07417":  // unique sig
 cleanup __amd64 void EquipmentBox::RenderIcon(EquipmentBox *this); // 00516080 DWARF original prototype
 ".534889fb4883ec10":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::destructor(EquipmentBox *this); // 00516330 DWARF original prototype, Itanium D1 destructor
+cleanup __amd64 void EquipmentBox::destructor(EquipmentBox *this); // 00516330 DWARF original prototype, Itanium D1 destructor
 ".41545589f5be????????40":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::UpdateBoxImage(EquipmentBox *this, bool unk);
+cleanup __amd64 void EquipmentBox::UpdateBoxImage(EquipmentBox *this, bool unk);
 ".5589f5be????????534889fb4883ec58":  // unique sig
-virtual cleanup __amd64 void EquipmentBox::RenderLabels(EquipmentBox *this, bool unk);
+cleanup __amd64 void EquipmentBox::RenderLabels(EquipmentBox *this, bool unk);
 ".554889f048c1":  // unique sig
 cleanup __amd64 void EquipmentBox::constructor(EquipmentBox *this, Point pos, int slot);
 ".55534889fb89d748":  // unique sig

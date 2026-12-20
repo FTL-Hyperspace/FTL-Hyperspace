@@ -1,0 +1,64 @@
+"807920008b44":  // unique sig
+__thiscall void Drone::SetDestroyed(Drone *this, bool dead, bool rebuildRequired);
+".8b":  // non-unique sig
+__thiscall void Drone::SetHacked(Drone *this, int val);
+".8b":  // non-unique sig
+__thiscall void Drone::SetDeployed(Drone *this, bool newDeployed);
+".55":  // non-unique sig
+__thiscall void Drone::SaveState(Drone *this, int fd);
+".55":  // non-unique sig
+__thiscall void Drone::LoadState(Drone *this, int fd);
+".8b":  // non-unique sig
+__thiscall void Drone::BlowUp(Drone *this, bool silent);
+".578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void Drone::OnLoop(Drone *this);
+".f30f1041":  // non-unique sig
+__thiscall void Drone::UpdateRebuilding(Drone *this);
+".f30f":  // non-unique sig
+__thiscall bool Drone::Rebuilding(Drone *this);
+".83":  // non-unique sig
+__thiscall float Drone::GetRebuildProgress(Drone *this);
+"^0fb6410cc3":  // non-unique sig
+__thiscall bool Drone::GetPowered(Drone *this);
+".83":  // non-unique sig
+__thiscall bool Drone::GetStunned(Drone *this);
+".57":  // non-unique sig
+__thiscall void Drone::RenderIcon(Drone *this);
+".8b":  // non-unique sig
+__thiscall void Drone::SetPowered(Drone *this, bool powered);
+".0f":  // non-unique sig
+__thiscall bool Drone::GetDeployed(Drone *this);
+".57":  // non-unique sig
+__thiscall Slot Drone::GetDroneSlot(Drone *this);
+".31":  // non-unique sig
+__thiscall bool Drone::RecallOnJump(Drone *this);
+".b8":  // non-unique sig
+__thiscall bool Drone::CanBeDeployed(Drone *this);
+".31":  // non-unique sig
+__thiscall bool Drone::CanBeRecovered(Drone *this);
+".b8":  // non-unique sig
+__thiscall int Drone::GetDroneHealth(Drone *this);
+".c2":  // non-unique sig
+__thiscall void Drone::SetCurrentShip(Drone *this, int iShipId);
+".8b":  // non-unique sig
+__thiscall int Drone::GetRequiredPower(Drone *this);
+".57":  // non-unique sig
+__thiscall Point Drone::GetWorldLocation(Drone *this);
+".55":  // non-unique sig
+__thiscall void Drone::SetWorldLocation(Drone *this, Point p);
+".57":  // non-unique sig
+__thiscall void Drone::SetInstantPowered(Drone *this);
+".f3":  // non-unique sig
+__thiscall void Drone::OnInit(Drone *this);
+".57":  // non-unique sig
+__thiscall std::string Drone::GetName(Drone *this);
+".c208":  // non-unique sig
+__thiscall void Drone::SetSlot(Drone *this, int slotId, int roomId);
+".f3":  // non-unique sig
+__thiscall void Drone::OnDestoy(Drone *this);
+".0f":  // non-unique sig
+__thiscall bool Drone::Destroyed(Drone *this);
+".31":  // non-unique sig
+__thiscall bool Drone::NeedsRoom(Drone *this);
+".f3":  // non-unique sig
+__thiscall void Drone::destructor(Drone *this);

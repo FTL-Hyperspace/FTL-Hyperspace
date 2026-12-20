@@ -1,0 +1,91 @@
+"578d7c240883e4f0ff77fc5589f889e557565389cf81ec??0100008b70048b????????89":  // unique sig
+__thiscall void CrewDrone::constructor(CrewDrone *this, const std::string& type, const std::string& name, int shipId, const DroneBlueprint* blueprint, CrewAnimation *anim);
+".578d7c240883e4f0ff77fc5589e557568db15c":  // unique sig
+__thiscall void CrewDrone::OnLoop(CrewDrone *this);
+"^8b410485c074":  // non-unique sig
+__thiscall bool CrewDrone::ProvidesVision(CrewDrone *this);
+
+
+".!01(????????)89":
+vtable VTableSig_CrewDrone;
+__thiscall void CrewDrone::destructor(CrewDrone *this);
+[12]:
+__thiscall bool CrewDrone::IsDrone(CrewDrone *this);
+__thiscall void CrewDrone::Jump(CrewDrone *this);
+__thiscall bool CrewDrone::GetIntruder(CrewDrone *this);
+__thiscall void CrewDrone::SaveState(CrewDrone *this, int fd);
+__thiscall void CrewDrone::LoadState(CrewDrone *this, int fd);
+[18]:
+__thiscall void CrewDrone::OnRender(CrewDrone *this, bool outlineOnly);
+[21]:
+__thiscall bool CrewDrone::Functional(CrewDrone *this);
+__thiscall bool CrewDrone::CountForVictory(CrewDrone *this);
+__thiscall bool CrewDrone::GetControllable(CrewDrone *this);
+__thiscall bool CrewDrone::ReadyToFight(CrewDrone *this);
+__thiscall bool CrewDrone::CanFight(CrewDrone *this);
+__thiscall bool CrewDrone::CanRepair(CrewDrone *this);
+__thiscall bool CrewDrone::CanSabotage(CrewDrone *this);
+__thiscall bool CrewDrone::CanMan(CrewDrone *this);
+__thiscall bool CrewDrone::CanTeleport(CrewDrone *this);
+[31]:
+__thiscall bool CrewDrone::CanSuffocate(CrewDrone *this);
+__thiscall bool CrewDrone::CanBurn(CrewDrone *this);
+__thiscall int CrewDrone::GetMaxHealth(CrewDrone *this);
+[35]:
+__thiscall bool CrewDrone::PermanentDeath(CrewDrone *this);
+__thiscall bool CrewDrone::ShipDamage(CrewDrone *this, float amount);
+[40]:
+__thiscall float CrewDrone::GetMoveSpeedMultipler(CrewDrone *this);
+[57]:
+__thiscall bool CrewDrone::CanStim(CrewDrone *this);
+__thiscall void CrewDrone::BlowUp(CrewDrone *this, bool silent);
+__thiscall void CrewDrone::OnDestoy(CrewDrone *this);
+__thiscall bool CrewDrone::NeedsRoom(CrewDrone *this);
+__thiscall void CrewDrone::SetDeployed(CrewDrone *this, bool deploy);
+__thiscall Point CrewDrone::GetWorldLocation(CrewDrone *this);
+__thiscall void CrewDrone::SetWorldLocation(CrewDrone *this, Point p);
+__thiscall Slot CrewDrone::GetDroneSlot(CrewDrone *this);
+__thiscall int CrewDrone::GetDroneHealth(CrewDrone *this);
+__thiscall void CrewDrone::SetPowered(CrewDrone *this, bool powered);
+__thiscall void CrewDrone::SetInstantPowered(CrewDrone *this);
+__thiscall void CrewDrone::SetCurrentShip(CrewDrone *this, int shipId);
+__thiscall bool CrewDrone::Destroyed(CrewDrone *this);
+
+struct CrewDrone depends (CrewMember, DroneBlueprint)
+{{
+	virtual ~CrewDrone()
+	{
+		this->destructor();
+	}
+
+	CrewDrone()
+	{
+	}
+
+	CrewDrone(const std::string& type, const std::string& name, int shipId, const DroneBlueprint* blueprint, CrewAnimation *anim)
+	{
+		this->constructor(type, name, shipId, blueprint, anim);
+	}
+
+	inline std::string& GetRace();
+
+	bool _HS_ValidTarget(int shipId);
+	bool _HS_GetControllable();
+	bool _HS_CanFight();
+	bool _HS_CanRepair();
+	bool _HS_CanSabotage();
+	bool _HS_CanMan();
+	bool _HS_CanSuffocate();
+	bool _HS_CanBurn();
+	float _HS_GetMoveSpeedMultiplier();
+	float _HS_GetRepairSpeed();
+	int _HS_GetMaxHealth();
+	float _HS_GetDamageMultiplier();
+	bool _HS_ProvidesPower();
+	float _HS_GetFireRepairMultiplier();
+	bool _HS_IsTelepathic();
+	float _HS_GetSuffocationModifier();
+	bool _HS_IsAnaerobic();
+	int _HS_BlockRoom();
+
+}};

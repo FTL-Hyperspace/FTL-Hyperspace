@@ -1,0 +1,168 @@
+"5589e58b45088b550c5d89415c":  // unique sig
+__thiscall void StarMap::SetPosition(StarMap *this, Point unk0);
+".80b910":  // non-unique sig
+__thiscall void StarMap::KeyDown(StarMap *this, int unk0);
+".~*e8(????????)03":  // non-unique sig
+__thiscall int StarMap::GetNextDangerMove(StarMap *this);
+"80790400740a":  // unique sig
+__thiscall void StarMap::Open(StarMap *this);
+".80b9c0":  // non-unique sig
+__thiscall void StarMap::Close(StarMap *this);
+".2600000000>":  // non-unique sig
+__thiscall void StarMap::SetOpen(StarMap *this, bool unk0);
+".2600000000>57":  // non-unique sig
+__thiscall void StarMap::InitMapTitle(StarMap *this);
+".578d":  // non-unique sig
+__thiscall void StarMap::InitNoFuelText(StarMap *this);
+".57":  // non-unique sig
+__thiscall void StarMap::InitBossMessageBox(StarMap *this);
+".55":  // non-unique sig
+__thiscall void StarMap::OnLanguageChange(StarMap *this);
+".55":  // non-unique sig
+__thiscall int StarMap::GetRandomSectorChoice(StarMap *this);
+".56":  // non-unique sig
+__thiscall bool StarMap::NeighboringSector(StarMap *this, int potentialSector);
+".57":  // non-unique sig
+__thiscall void StarMap::GetSelectedSector(StarMap *this, int unk0, int unk1, int unk2);
+".578d":  // non-unique sig
+__thiscall void StarMap::StartSecretSector(StarMap *this);
+".57":  // non-unique sig
+__thiscall void StarMap::ReachSector(StarMap *this, Sector * unk0);
+".578d":  // non-unique sig
+__thiscall void StarMap::UpdateSectorMap(StarMap *this, Sector * unk0);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void StarMap::SaveGame(StarMap *this, int file);
+".f3":  // non-unique sig
+__thiscall void StarMap::InitStatistics(StarMap *this);
+".f3":  // non-unique sig
+__thiscall void StarMap::PrintStatistics(StarMap *this);
+".f3":  // non-unique sig
+__thiscall void StarMap::AnalyzeMap(StarMap *this);
+".8b":  // non-unique sig
+__thiscall void StarMap::ModifyPursuit(StarMap *this, int unk0);
+"31c083b9800000003b7f46|881afdff83ec04eba6906690>|31c083b980":  // unique sig
+__thiscall int StarMap::GetNextDangerMove1(StarMap *this);
+".8b4150":  // non-unique sig
+__thiscall bool StarMap::AtBeacon(StarMap *this);
+".80":  // non-unique sig
+__thiscall void StarMap::GetWaitLocation(StarMap *this);
+".8b":  // non-unique sig
+__thiscall void StarMap::StartBeacon(StarMap *this);
+".538b44":  // non-unique sig
+__thiscall void StarMap::LocationsConnected(StarMap *this, Location * unk0, Location * unk1);
+".57":  // non-unique sig
+__thiscall Point StarMap::PointToGrid(StarMap *this, float x, float y);
+".00000000>":  // non-unique sig
+__thiscall void StarMap::TravelToLocation(StarMap *this, Location * unk0);
+".8b":  // non-unique sig
+__thiscall void StarMap::ForceExitBeacon(StarMap *this);
+".f3":  // non-unique sig
+__thiscall void StarMap::OnRenderFogEffect(StarMap *this);
+".56":  // non-unique sig
+__thiscall void StarMap::LocationHasBoss(StarMap *this, Location * unk0);
+".56":  // non-unique sig
+__thiscall void StarMap::LocationHasStore(StarMap *this, Location * unk0);
+".8b":  // non-unique sig
+__thiscall void StarMap::LocationHasShip(StarMap *this, Location * unk0);
+".8b":  // non-unique sig
+__thiscall void StarMap::AdvanceWorldLevel(StarMap *this);
+".55578b|.568b":  // non-unique sig
+__thiscall void StarMap::ReverseBossPath(StarMap *this);
+".80":  // non-unique sig
+__thiscall void StarMap::ForceBossJump(StarMap *this);
+".57":  // non-unique sig
+__thiscall void StarMap::ClearBoss(StarMap *this);
+".8b":  // non-unique sig
+__thiscall void StarMap::SetBossStage(StarMap *this, int stage);
+".31":  // non-unique sig
+__thiscall void StarMap::CheckGameOver(StarMap *this);
+".57":  // non-unique sig
+__thiscall std::string StarMap::GetPotentialSectorChoiceName(StarMap *this);
+".578d":  // non-unique sig
+__thiscall void StarMap::RenderLabels(StarMap *this);
+".~*e8(????????)83ec08b9":  // non-unique sig
+__thiscall std::string StarMap::GetLocationText(StarMap *this, const Location* loc);
+".578d7c":  // non-unique sig
+__thiscall void StarMap::DeleteMap(StarMap *this);
+".57":  // non-unique sig
+__thiscall void StarMap::MouseClick(StarMap *this, int unk0, int unk1);
+".578d":  // non-unique sig
+__thiscall void StarMap::AddSectorColumn(StarMap *this);
+".5589":  // non-unique sig
+__thiscall void StarMap::PushSectorColumn(StarMap *this);
+".57":  // non-unique sig
+__thiscall void StarMap::SelectNewSector(StarMap *this, int unk0);
+".57":  // non-unique sig
+__thiscall void StarMap::GenerateSectorMap(StarMap *this);
+".578d":  // non-unique sig
+__thiscall void StarMap::DrawConnection(StarMap *this, const Pointf& pos1, const Pointf& pos2, const GL_Color& color);
+".578d":  // non-unique sig
+__thiscall void StarMap::constructor(StarMap *this);
+"578d7c240883e4f0ff77fc5589e557565389fe81|578d7c240883e4f0ff77fc5589e55756538d85d0":  // unique sig
+__thiscall void StarMap::RenderSectorName(StarMap *this, Sector * unk0, GL_Color unk1);
+".578d":  // non-unique sig
+__thiscall void StarMap::RenderSectorMap(StarMap *this);
+".578d7c240883e4f0ff77fc5589f889e557565389cb81|.578d":  // non-unique sig
+__thiscall void StarMap::SetupNoFuel(StarMap *this, int seed, const std::string& forceEscape);
+".578d":  // non-unique sig
+__thiscall void StarMap::TurnIntoFleetLocation(StarMap *this, Location *loc);
+".578d":  // non-unique sig
+__thiscall void StarMap::UpdateBoss(StarMap *this);
+".578d":  // non-unique sig
+__thiscall void StarMap::UpdateDangerZone(StarMap *this);
+".00008dbc2700000000>":  // non-unique sig
+__thiscall Location* StarMap::GetNewLocation(StarMap *this);
+".80":  // non-unique sig
+__thiscall void StarMap::OnLoop(StarMap *this);
+"80b98008000000740c|f42500906690>|000000>80b980":  // unique sig
+__thiscall void StarMap::UpdateBoss1(StarMap *this);
+".578d7c240883e4f0ff77fc5589e557565381":  // non-unique sig
+__thiscall void StarMap::GenerateNebulas(StarMap *this, const std::vector<std::string>& names);
+".578d":  // non-unique sig
+__thiscall void StarMap::GenerateEvents(StarMap *this, bool tutorial);
+".578d":  // non-unique sig
+__thiscall void StarMap::AddConnections(StarMap *this, Location * unk0);
+".57":  // non-unique sig
+__thiscall bool StarMap::MapConnected(StarMap *this);
+".578d7c240883e4f0ff77fc5589e5":  // non-unique sig
+__thiscall void StarMap::ConnectLocations(StarMap *this, Point unk0, Point unk1);
+".~*e8(????????)83ec0883":  // non-unique sig
+__thiscall void StarMap::PopulateGrid(StarMap *this, Point unk0);
+"578d7c240883e4f0ff77fc5589e557565383ec4c8b078b5f|5589e557565383e4f083ec308b45088b08":  // unique sig
+__thiscall Location *StarMap::PopClosestLoc(StarMap *this, std::vector<Location*>& vec, std::map<Location*, int>& map);
+".578d7c240883e4f0ff77fc5589e55756538d????????????????00":  // non-unique sig
+__thiscall std::vector<Location*> StarMap::Dijkstra1(StarMap *this, Location *start, Location *finish, bool include_unknown);
+".57":  // non-unique sig
+__thiscall bool StarMap::AddQuest(StarMap *this, const std::string& questEvent, bool force);
+".578d":  // non-unique sig
+__thiscall Location* StarMap::GenerateMap(StarMap *this, bool tutorial, bool seed);
+".578d":  // non-unique sig
+__thiscall Location* StarMap::NewGame(StarMap *this, bool unk0);
+".578d":  // non-unique sig
+__thiscall std::vector<Location*> StarMap::Dijkstra(StarMap *this, Location * start, Location * finish, bool include_unknown);
+".578d7c240883e4f0ff77fc5589e5":  // non-unique sig
+__thiscall void StarMap::MouseMove(StarMap *this, int x, int y);
+"578d7c240883e4f0ff77fc5589e557565389ce81ec8c0000008b0780|578d7c240883e4f0ff77fc5589f889e557565389cb81ec8c0000008b17":  // unique sig
+__thiscall void StarMap::OnTouch(StarMap *this, TouchAction unk0, int unk1, int unk2, int unk3, int unk4, int unk5);
+".578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall Location* StarMap::LoadGame(StarMap *this, int fileHelper);
+".578d":  // non-unique sig
+__thiscall void StarMap::RenderLeftInsetButton(StarMap *this, float unk0, float unk1, bool unk2);
+".578d":  // non-unique sig
+__thiscall void StarMap::RenderDistressButtons(StarMap *this);
+".578d":  // non-unique sig
+__thiscall void StarMap::OnRender(StarMap *this);
+"!578d7c240883e4f0ff77fc5589e55756538d7dc889":  // non-unique sig
+noHook void StarMap::__DO_NOT_HOOK_5fd3c0(); // anchor before StarMap::OnRender1
+"!.578d7c240883e4f0ff77fc5589e557565389cb81ec8c01|!.2c4d2600|!.fbffd9":  // non-unique sig
+noHook void StarMap::__DO_NOT_HOOK_601080(); // anchor before StarMap::OnRender1
+".80790400740c|.578d7c240883e4f0ff77fc5589e557565389cf81ec9c|.80":  // non-unique sig
+__thiscall void StarMap::OnRender1(StarMap *this);
+".578d7c":  // non-unique sig
+__thiscall void StarMap::destructor(StarMap *this);
+
+
+struct StarMap
+{{
+    bool WillBeOvertaken(Location* loc);
+}};

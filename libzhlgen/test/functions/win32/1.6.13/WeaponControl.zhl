@@ -1,0 +1,72 @@
+"8b410c8b8068":  // unique sig
+__thiscall int WeaponControl::NumArmamentSlots(WeaponControl *this);
+".55":  // non-unique sig
+__thiscall void WeaponControl::RenderWarnings(WeaponControl *this);
+".57":  // non-unique sig
+__thiscall ArmamentBox *WeaponControl::CreateArmamentBox(WeaponControl *this, Point loc);
+".57":  // non-unique sig
+__thiscall void WeaponControl::SwapArmaments(WeaponControl *this, unsigned int a, unsigned int b);
+".57":  // non-unique sig
+__thiscall SDLKey WeaponControl::ArmamentHotkey(WeaponControl *this, unsigned int i);
+".^8d51":  // non-unique sig
+__thiscall TextString WeaponControl::HolderLabel(WeaponControl *this);
+".578d7c240883e4f0ff77fc5589e557565389":  // non-unique sig
+__thiscall void WeaponControl::OnLanguageChange(WeaponControl *this);
+".578d":  // non-unique sig
+__thiscall void WeaponControl::DeselectArmament(WeaponControl *this, unsigned int i);
+".57":  // non-unique sig
+__thiscall void WeaponControl::SelectArmament(WeaponControl *this, unsigned int armamentSlot);
+".00>57":  // non-unique sig
+__thiscall void WeaponControl::constructor(WeaponControl *this);
+".^578d":  // non-unique sig
+__thiscall void WeaponControl::SelectArmament1(WeaponControl *this, unsigned int i);
+".8d4c24":  // non-unique sig
+static cleanup __cdecl void WeaponControl::RenderBeamAiming(Pointf one, Pointf two, bool bAutoFire);
+".^578d":  // non-unique sig
+__thiscall void WeaponControl::CheckWeapons(WeaponControl *this);
+".5589e557565383":  // non-unique sig
+__thiscall void WeaponControl::RenderAiming(WeaponControl *this);
+".5589":  // non-unique sig
+__thiscall void WeaponControl::RenderSelfAiming(WeaponControl *this);
+".57":  // non-unique sig
+__thiscall void WeaponControl::SetAutofiring(WeaponControl *this, bool on, bool simple);
+".578d":  // non-unique sig
+__thiscall void WeaponControl::SetCurrentTarget(WeaponControl *this, Targetable *target);
+".57":  // non-unique sig
+__thiscall void WeaponControl::Fire(WeaponControl *this, std::vector<Pointf>& points, int target, bool autoFire);
+".55":  // non-unique sig
+__thiscall void WeaponControl::destructor(WeaponControl *this);
+".578d":  // non-unique sig
+__thiscall void WeaponControl::OnLoop(WeaponControl *this);
+".5589e553":  // non-unique sig
+__thiscall void WeaponControl::OnLanguageChange1(WeaponControl *this);
+".57":  // non-unique sig
+__thiscall void WeaponControl::OnRender(WeaponControl *this, bool unk);
+".57":  // non-unique sig
+__thiscall void WeaponControl::Restart(WeaponControl *this);
+".57":  // non-unique sig
+__thiscall bool WeaponControl::LButton(WeaponControl *this, int x, int y, bool holdingShift);
+".57":  // non-unique sig
+__thiscall void WeaponControl::RButton(WeaponControl *this, int mX, int mY, bool shift);
+".57":  // non-unique sig
+__thiscall void WeaponControl::MouseMove(WeaponControl *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall bool WeaponControl::OnTouch(WeaponControl *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall bool WeaponControl::KeyDown(WeaponControl *this, SDLKey key);
+".578d":  // non-unique sig
+__thiscall void WeaponControl::LinkShip(WeaponControl *this, ShipManager *ship);
+".~*e8(????????)8b4b0483":  // non-unique sig
+__thiscall void WeaponControl::ArmWeapon(WeaponControl *this, int index);
+".~*89f9e8(????????)89":  // non-unique sig
+__thiscall void WeaponControl::OnLoop1(WeaponControl *this);
+"90>????????????????????????????????8b??10??????????????????ff????????????00000000??????????????????????????????c0":  // unique sig
+__thiscall void WeaponControl::SetOpen(WeaponControl *this, bool open);
+
+
+struct WeaponControl
+{{
+	void RenderAimingNew(bool player);
+	void RenderAimingWeapon(ProjectileFactory *weapon, bool player, int i);
+	inline GL_Primitive *GetAimingPrimitive(ProjectileFactory *weapon, int i);
+}};

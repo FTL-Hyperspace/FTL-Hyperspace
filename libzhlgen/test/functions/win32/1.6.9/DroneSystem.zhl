@@ -39,7 +39,7 @@ __thiscall bool DroneSystem::PowerDrone1(DroneSystem *this, Drone *drone, bool u
 ".578d7c240883e4f0ff77fc5589e557565383ec2c8b8170":  // unique sig
 __thiscall void DroneSystem::UpdateBonusPower(DroneSystem *this);
 ".5589e556538b750889cb83e4f0e8????????39f089d90f4fc6898370010000e8????????8d65f85b5e5dc208009066905756":  // unique sig
-virtual __thiscall void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
+__thiscall void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
 ".5756538b5424108b7c241485d278??8bb1c0":  // unique sig
 __thiscall void DroneSystem::SwapDrones(DroneSystem *this, int slot1, int slot2); // 006132c0 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389ce83ec1c8b1f8b7f":  // unique sig

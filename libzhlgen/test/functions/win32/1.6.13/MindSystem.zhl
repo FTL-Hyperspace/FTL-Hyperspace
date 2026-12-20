@@ -1,0 +1,51 @@
+"8b4424048881dd01":  // unique sig
+__thiscall void MindSystem::SetBlocked(MindSystem *this, bool val);
+".8b":  // non-unique sig
+__thiscall void MindSystem::SetSuperShields(MindSystem *this, bool val);
+".55":  // non-unique sig
+__thiscall void MindSystem::Save(MindSystem *this, int fd);
+".83":  // non-unique sig
+__thiscall float MindSystem::GetControlProgress(MindSystem *this);
+".f3":  // non-unique sig
+__thiscall bool MindSystem::InUse(MindSystem *this);
+".55":  // non-unique sig
+__thiscall bool MindSystem::Charged(MindSystem *this);
+".57":  // non-unique sig
+__thiscall void MindSystem::ReleaseCrew(MindSystem *this);
+".55":  // non-unique sig
+__thiscall void MindSystem::ShipDestroyed(MindSystem *this);
+".57":  // non-unique sig
+__thiscall void MindSystem::SetHackingLevel(MindSystem *this, int hackingLevel);
+".578d":  // non-unique sig
+__thiscall void MindSystem::ForceReady(MindSystem *this);
+".8b":  // non-unique sig
+__thiscall void MindSystem::SetCanUse(MindSystem *this, bool val);
+".55":  // non-unique sig
+__thiscall void MindSystem::QueueMindControl(MindSystem *this, std::vector<CrewMember*> *crew, int roomId, int shipId);
+".80":  // non-unique sig
+__thiscall bool MindSystem::CanUse(MindSystem *this);
+".578d":  // non-unique sig
+__thiscall void MindSystem::InitiateMindControl(MindSystem *this);
+".578d":  // non-unique sig
+__thiscall void MindSystem::Load(MindSystem *this, int fd);
+".57":  // non-unique sig
+__thiscall void MindSystem::OnLoop(MindSystem *this);
+".^8b81cc":  // non-unique sig
+__thiscall int MindSystem::GetArmed(MindSystem *this);
+".55":  // non-unique sig
+__thiscall void MindSystem::SetArmed(MindSystem *this, int armed);
+".^578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void MindSystem::constructor(MindSystem *this, int type, int roomId, int shipId, int starting_power);
+"~!05????????c703(????????)c74308":
+vtable VTableSig_MindSystem;
+[35]:
+override __thiscall void MindSystem::Jump(MindSystem *this);
+".^5589e55389cb83e4f083ec108b81e8010000c701????????c74108????????85c07408890424e8????????8b83d001000085c07408890424e8????????89d9e8????????8b":  // non-unique sig
+__thiscall void MindSystem::destructor(MindSystem *this);
+".bf00000000>":  // non-unique sig
+__thiscall int MindSystem::GetMindPowerLevel(MindSystem *this);
+".eb??908db42600000000>":  // non-unique sig
+__thiscall int MindSystem::GetControlLimit(MindSystem *this);
+// Calls ShipSystem::Jump, which is folded with ShipSystem::StopHacking in the Windows builds
+declare __thiscall void MindSystem::Jump(MindSystem *this);
+

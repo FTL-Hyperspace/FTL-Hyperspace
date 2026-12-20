@@ -1,0 +1,25 @@
+"578d7c240883e4f0ff77fc5589f889e557565389cf8db5":  // unique sig
+__thiscall void IonDroneAnimation::constructor(IonDroneAnimation *this, int iShipId, Pointf position, bool enemy);
+
+
+".!ec30c701(????????)|.!0f0000c701(????????)":
+vtable VTableSig_IonDroneAnimation;
+__thiscall void IonDroneAnimation::destructor(IonDroneAnimation *this);
+[2]:
+__thiscall void IonDroneAnimation::OnRender(IonDroneAnimation *this, float scale, int selectedState, bool outlineOnly);
+__thiscall void IonDroneAnimation::OnRenderProps(IonDroneAnimation *this);
+__thiscall void IonDroneAnimation::OnUpdateEffects(IonDroneAnimation *this);
+[6]:
+__thiscall void IonDroneAnimation::UpdateShooting(IonDroneAnimation *this);
+__thiscall bool IonDroneAnimation::FireShot(IonDroneAnimation *this);
+__thiscall int IonDroneAnimation::GetFiringFrame(IonDroneAnimation *this);
+[11]:
+__thiscall void IonDroneAnimation::Restart(IonDroneAnimation *this);
+
+struct IonDroneAnimation
+{{
+	IonDroneAnimation(int _shipId, Pointf _position, bool _hostile)
+	{
+		this->constructor(_shipId, _position, _hostile);
+	}
+}};

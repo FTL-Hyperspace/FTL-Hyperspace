@@ -45,7 +45,7 @@ cleanup __amd64 void DroneSystem::UpdateBonusPower(DroneSystem *this);
 ".41574989ff41564155415455534883ec38e8":  // unique sig
 cleanup __amd64 void DroneSystem::OnLoop(DroneSystem *this);
 "!.55":  // non-unique sig
-virtual cleanup __amd64 void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
+cleanup __amd64 void DroneSystem::SetBonusPower(DroneSystem *this, int amount, int permanentPower);
 ".85":  // non-unique sig
 cleanup __amd64 void DroneSystem::SwapDrones(DroneSystem *this, int slot1, int slot2); // 00641c00 DWARF original prototype
 ".41544189d4554889fd4889f753488b064889f3ff50":  // unique sig

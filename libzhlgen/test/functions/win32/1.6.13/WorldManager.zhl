@@ -1,0 +1,95 @@
+"578d7c240883e4f0ff77fc5589f889e557565383ec4c8b50|578d7c240883e4f0ff77fc5589f889e557565383ec5c8b70":  // unique sig
+__thiscall void WorldManager::ModifyStatusEffect1(WorldManager *this, StatusEffect effect, ShipManager *target, int targetType);
+"578d7c240883e4f0ff77fc5589e5575389cb8d490883ec10c741f800":  // unique sig
+__thiscall void WorldManager::constructor(WorldManager *this);
+".57":  // non-unique sig
+__thiscall int WorldManager::OnInit(WorldManager *this);
+".57":  // non-unique sig
+__thiscall int WorldManager::PossibleDamage(WorldManager *this, EventDamage damage);
+".578d":  // non-unique sig
+__thiscall void WorldManager::CreateStore(WorldManager *this, LocationEvent* event);
+".57":  // non-unique sig
+__thiscall bool WorldManager::CheckRequirements(WorldManager *this, LocationEvent* event, bool hidden);
+".00>57":  // non-unique sig
+__thiscall bool WorldManager::AddBoarders(WorldManager *this, BoardingEvent& boardingEvent);
+".8b":  // non-unique sig
+__thiscall CommandGui *WorldManager::CreateCommandGui(WorldManager *this);
+".55":  // non-unique sig
+__thiscall void WorldManager::CountCrews(WorldManager *this);
+".55":  // non-unique sig
+__thiscall void WorldManager::CheckMusic(WorldManager *this);
+".5589":  // non-unique sig
+__thiscall bool WorldManager::HostileEnvironment(WorldManager *this);
+".c2":  // non-unique sig
+__thiscall void WorldManager::PrepareNextLocation(WorldManager *this, LocationEvent *event, bool boss);
+".57":  // non-unique sig
+__thiscall void WorldManager::ModifyEnvironment(WorldManager *this, int envFlag, int envTarget);
+".57":  // non-unique sig
+__thiscall void WorldManager::ModifyStatusEffect(WorldManager *this, StatusEffect effect, ShipManager *target, int targetType);
+".57":  // non-unique sig
+noHook void WorldManager::ModifyAllStatusEffects(WorldManager *this, ShipManager *target, int targetType);
+".c2":  // non-unique sig
+__thiscall void WorldManager::KeyDown(WorldManager *this, SDLKey sym);
+".578d7c":  // non-unique sig
+__thiscall void WorldManager::AddShip(WorldManager *this, CompleteShip *ship);
+".~*89f9890424e8(????????)83ec0480":  // non-unique sig
+__thiscall void WorldManager::CheckStatusEffects(WorldManager *this, std::vector<StatusEffect>& vec);
+".578d7c240883e4f0ff77fc5589e557565389ce81":  // non-unique sig
+__thiscall CompleteShip *WorldManager::CreateShip(WorldManager *this, ShipEvent* shipEvent, bool boss);
+".578d":  // non-unique sig
+__thiscall void WorldManager::ClearLocation(WorldManager *this);
+".5589":  // non-unique sig
+__thiscall void WorldManager::OnCleanup(WorldManager *this);
+"^~*e8(????????)8b??18ffffff8bb5":  // non-unique sig
+__thiscall std::vector<std::string> WorldManager::RetrieveShipList(WorldManager *this, LocationEvent *event, bool boss);
+".578d7c240883e4f0ff77fc5589e557565389??8d":  // non-unique sig
+__thiscall LocationEvent *WorldManager::ModifyResources(WorldManager *this, LocationEvent *event);
+".00>57":  // non-unique sig
+__thiscall void WorldManager::CreateChoiceBox(WorldManager *this, LocationEvent* event);
+".578d":  // non-unique sig
+__thiscall void WorldManager::CreateChoiceBox1(WorldManager *this, LocationEvent *event);
+".578d":  // non-unique sig
+__thiscall void WorldManager::CreateLocation(WorldManager *this, Location *loc);
+".578d":  // non-unique sig
+__thiscall void WorldManager::TestBlueprints(WorldManager *this);
+".578d7c240883e4f0ff77fc5589e557565389ce":  // non-unique sig
+__thiscall void WorldManager::CreateNewGame(WorldManager *this);
+".57":  // non-unique sig
+__thiscall void WorldManager::StartGame(WorldManager *this, ShipManager *ship);
+".57":  // non-unique sig
+__thiscall void WorldManager::Restart(WorldManager *this);
+".57":  // non-unique sig
+__thiscall void WorldManager::CheckLoadEvent(WorldManager *this);
+"578d7c240883e4f0ff77fc5589e557565389cb81ecdc0000008b89":  // unique sig
+__thiscall bool WorldManager::CheckForNewLocation(WorldManager *this, bool savingGame);
+".5589e55389cb8b89e40d000083e4f0e86c|.578d":  // non-unique sig
+__thiscall void WorldManager::SaveGame(WorldManager *this);
+".8d??00000000>55":  // non-unique sig
+__thiscall void WorldManager::PrepareAutoSave(WorldManager *this);
+".578d7c240883e4f0ff77fc5589e557565381":  // non-unique sig
+__thiscall void WorldManager::UpdateLocation(WorldManager *this, LocationEvent* event);
+".578d":  // non-unique sig
+__thiscall void WorldManager::UpdateLocation1(WorldManager *this, LocationEvent *event);
+".578d7c240883e4f0ff77fc5589e557565389ce83":  // non-unique sig
+__thiscall void WorldManager::PauseLoop(WorldManager *this);
+"~*0f85????????e8(????????)b9":  // unique sig
+__thiscall void WorldManager::OnLoop(WorldManager *this);
+".ff90>57660f|.ffff>578d":  // non-unique sig
+__thiscall void WorldManager::LoadGame(WorldManager *this, const std::string& fileName);
+".5589":  // non-unique sig
+__thiscall void WorldManager::destructor(WorldManager *this);
+
+
+struct WorldManager
+{{
+	bool SwitchShip(std::string shipName);
+    bool SwitchShipTransfer(std::string shipName, int overrideSystem);
+
+    void ModifyAllStatusEffects(ShipManager *target, int targetType)
+    {
+        for (StatusEffect effect : this->currentEffects)
+        {
+            this->ModifyStatusEffect(effect, target, targetType);
+        }
+    }
+}};

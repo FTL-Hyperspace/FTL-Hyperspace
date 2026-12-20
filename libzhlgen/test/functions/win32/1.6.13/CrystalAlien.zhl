@@ -1,0 +1,32 @@
+"578d7c240883e4f0ff77fc5589e557565389ce83ec1c8b1f891c24e8????????f30f10865c":  // unique sig
+__thiscall void CrystalAlien::SaveState(CrystalAlien *this, int fd);
+".578d7c240883e4f0ff77fc5589e557565389cb83ec2c":  // non-unique sig
+__thiscall void CrystalAlien::LoadState(CrystalAlien *this, int fd);
+".5589e55389cb83e4f083ec10e8????????b9":  // unique sig
+__thiscall void CrystalAlien::OnLoop(CrystalAlien *this);
+"f30f10815c0700000f2e81600700007a":  // unique sig
+__thiscall void CrystalAlien::ActivatePower(CrystalAlien *this);
+".^~*e8(????????)89b5":  // non-unique sig
+__thiscall void CrystalAlien::constructor(CrystalAlien *this, const CrewBlueprint& blueprint, int shipId, bool intruder);
+"^f30f10815c":  // non-unique sig
+__thiscall bool CrystalAlien::PowerReady(CrystalAlien *this);
+".f3":  // non-unique sig
+__thiscall void CrystalAlien::ResetPower(CrystalAlien *this);
+".b8":  // non-unique sig
+__thiscall int CrystalAlien::GetMaxHealth(CrystalAlien *this);
+".b8":  // non-unique sig
+__thiscall bool CrystalAlien::HasSpecialPower(CrystalAlien *this);
+".55":  // non-unique sig
+__thiscall std::pair<float, float> CrystalAlien::GetPowerCooldown(CrystalAlien *this);
+".57":  // non-unique sig
+__thiscall std::string CrystalAlien::GetUniqueRepairing(CrystalAlien *this);
+".d9":  // non-unique sig
+__thiscall float CrystalAlien::GetMoveSpeedMultipler(CrystalAlien *this);
+".d9":  // non-unique sig
+__thiscall float CrystalAlien::GetSuffocationModifier(CrystalAlien *this);
+".31":  // non-unique sig
+__thiscall bool CrystalAlien::FireFightingSoundEffect(CrystalAlien *this);
+".d9":  // non-unique sig
+__thiscall float CrystalAlien::GetFireRepairMultiplier(CrystalAlien *this);
+".55c7":  // non-unique sig
+__thiscall void CrystalAlien::destructor(CrystalAlien *this);

@@ -1,0 +1,11 @@
+// Chained with BeamWeapon::destructor
+"^558d91a800":  // non-unique sig
+__thiscall void Blueprint::destructor(Blueprint *this);
+".c204009090909090909090909090909057":  // non-unique sig
+__thiscall void Blueprint::RenderIcon(Blueprint *this, float scale);
+".57":  // non-unique sig
+__thiscall std::string Blueprint::GetNameLong(Blueprint *this);
+".578d":  // non-unique sig
+__thiscall std::string Blueprint::GetNameShort(Blueprint* this);
+".b805":  // non-unique sig
+__thiscall int Blueprint::GetType(Blueprint *this);

@@ -6,7 +6,7 @@
             "VCPKG_HOST_TRIPLET": "amd64-linux-ftl",
             "VCPKG_TARGET_TRIPLET": "amd64-linux-ftl",
             "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "/vcpkg/scripts/toolchains/amd64-linux-ftl.cmake",
-            "STEAM_1_6_13_BUILD": "ON"
+            "FTL_VERSION": "1.6.13"
         }
     },
     {
@@ -16,7 +16,7 @@
             "VCPKG_HOST_TRIPLET": "amd64-linux-ftl",
             "VCPKG_TARGET_TRIPLET": "amd64-linux-ftl",
             "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "/vcpkg/scripts/toolchains/amd64-linux-ftl.cmake",
-            "STEAM_1_6_13_BUILD": "OFF"
+            "FTL_VERSION": "1.6.12"
         }
     },
     {
@@ -25,7 +25,8 @@
         "cmakeSettings": {
             "VCPKG_HOST_TRIPLET": "x86-windows-ftl",
             "VCPKG_TARGET_TRIPLET": "x86-windows-ftl",
-            "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "/vcpkg/scripts/toolchains/x86-windows-ftl.cmake"
+            "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "/vcpkg/scripts/toolchains/x86-windows-ftl.cmake",
+            "FTL_VERSION": "1.6.9"
         }
     }
 ]

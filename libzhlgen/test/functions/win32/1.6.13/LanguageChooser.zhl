@@ -1,0 +1,23 @@
+"578d7c240883e4f0ff77fc5589f889e557565389ce83ec4c8b??04":  // unique sig
+__thiscall void LanguageChooser::OnTouch(LanguageChooser *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall void LanguageChooser::MouseMove(LanguageChooser *this, int mX, int mY);
+".56":  // non-unique sig
+__thiscall void LanguageChooser::MouseClick(LanguageChooser *this, int mX, int mY);
+".5589e557":  // non-unique sig
+__thiscall void LanguageChooser::destructor(LanguageChooser *this);
+".5589e55389":  // non-unique sig
+__thiscall void LanguageChooser::Open(LanguageChooser *this);
+".8b":  // non-unique sig
+__thiscall void LanguageChooser::OnLoop(LanguageChooser *this);
+".578d7c240883e4f0ff77fc5589e557565389ce8d":  // non-unique sig
+__thiscall void LanguageChooser::OnRender(LanguageChooser *this);
+".8b4128":  // non-unique sig
+__thiscall int LanguageChooser::GetChoice(LanguageChooser *this);
+".578d7c240883e4f0ff77fc5589e557565389cf8d4d|.90>57":  // non-unique sig
+__thiscall void LanguageChooser::OnInit(LanguageChooser *this);
+".8b41":  // non-unique sig
+__thiscall void LanguageChooser::OnInit1(LanguageChooser *this);
+
+"!83ec1ca1(????????)c1e30301d8":
+std::vector<std::string>* Global_OptionsScreen_languageList;

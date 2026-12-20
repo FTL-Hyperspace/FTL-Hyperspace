@@ -54,17 +54,28 @@ In the command prompt, type `wsl`, navigate to the folder you want to clone the 
 
 This will clone the current Hyperspace repository from GitHub to your computer. If you plan to contribute to Hyperspace, instead of cloning the original repository, you can create a fork and clone that instead.
 
-Once the repo is cloned, you can `cd` into `FTL-Hyperspace/buildscripts/windows/` to enter the folder where the Windows build scripts are located.
+Once the repo is cloned, you can `cd` into `FTL-Hyperspace/buildscripts/windows-1.6.x/` to enter the folder where the Windows build scripts are located.
 
 [[/img/building-tutorial/reachsh.png]]
 
 ### Building Hyperspace
 
-Ensure that you have Docker Desktop running, otherwise the build will not start. While still in WSL, inside `FTL-Hyperspace/buildscripts/windows/`, run `./build-releaseonly-from-docker.sh`
+Ensure that you have Docker Desktop running, otherwise the build will not start. While still in WSL, inside `FTL-Hyperspace/buildscripts/windows-1.6.x/`, run `./build-releaseonly-from-docker.sh`
 
 If everything has been set up correctly, the build will start. The first build of Hyperspace will take some time as it has to install all dependencies and build from scratch, subsequent builds will be faster.
 
-At the end of the build process, you should find `Hyperspace.dll` inside `FTL-Hyperspace\build-windows-release\`.
+At the end of the build process, you should find a build of Hyperspace in one of the locations:
+
+| Script folder | Output |
+|---|---|
+| `windows-1.6.9` | `build-windows-1.6.9-release\Hyperspace.dll` |
+| `windows-1.6.12` | `build-windows-1.6.12-release\Hyperspace.1.6.12.x86.dll` |
+| `windows-1.6.13` | `build-windows-1.6.13-release\Hyperspace.1.6.13.x86.dll` |
+
+(All versions are built with the same Docker image.)
+
+The loader `xinput1_4.dll` is required for every build, it inject hyperspace into the FTL process load-chain.
+You need to build it with `buildscripts/build-xinput-from-docker.sh` and it is stored at `build-windows-loader\xinput1_4.dll`.
 
 # Troubleshooting
 

@@ -1,0 +1,65 @@
+// Chained with AchievementTracker::SetSectorEight
+"^558d91a4":  // non-unique sig
+__thiscall void Animation::destructor(Animation *this);
+".^5589e557565389cb83e4f083ec40":  // non-unique sig
+__thiscall void Animation::OnRender(Animation *this, float opacity, GL_Color color, bool mirror);
+".^578d":  // non-unique sig
+__thiscall void Animation::InitPrimitives(Animation *this);
+".^5766":  // non-unique sig
+__thiscall void Animation::Update(Animation *this);
+".^578d":  // non-unique sig
+__thiscall std::string Animation::GetSoundQueue(Animation *this, int frame);
+".^8b44":  // non-unique sig
+__thiscall void Animation::MaskY(Animation *this, int mask_pos, int mask_size);
+".^8b44":  // non-unique sig
+__thiscall void Animation::MaskX(Animation *this, int mask_pos, int mask_size);
+".^5589":  // non-unique sig
+__thiscall int Animation::RandomStart(Animation *this);
+".8b":  // non-unique sig
+__thiscall void Animation::SetStartY(Animation *this, int y);
+".^8079":  // non-unique sig
+__thiscall int Animation::CalculateCurrentFrame(Animation *this);
+".^0fb6":  // non-unique sig
+__thiscall bool Animation::Done(Animation *this);
+".^8b51":  // non-unique sig
+__thiscall void Animation::SetCurrentFrame(Animation *this, int frame);
+".f3":  // non-unique sig
+__thiscall void Animation::SetFadeOut(Animation *this, float val);
+".^f30f1051":  // non-unique sig
+__thiscall void Animation::SetProgress(Animation *this, float progress);
+".^578d":  // non-unique sig
+__thiscall void Animation::LoadState(Animation *this, int fd);
+".^5589":  // non-unique sig
+__thiscall void Animation::SaveState(Animation *this, int fd);
+".^c781c8":  // non-unique sig
+__thiscall void Animation::ClearPrimitives(Animation *this);
+".^5589e557565383":  // non-unique sig
+__thiscall void Animation::constructor(Animation *this, GL_Texture *image, float length, AnimationDescriptor descriptor, Pointf position);
+".57":  // non-unique sig
+__thiscall void Animation::constructor(Animation *this, const std::string &image, float length, AnimationDescriptor descriptor, Pointf position);
+".00>578d":  // non-unique sig
+__thiscall void Animation::Start(Animation *this, bool reset);
+".578d":  // non-unique sig
+__thiscall void Animation::StartReverse(Animation *this, bool reset);
+".578d7c240883e4f0ff77fc5589e557565383":  // non-unique sig
+__thiscall void Animation::AddSoundQueue(Animation *this, int frame, const std::string& sound);
+".~*0f44fae8(????????)83":  // non-unique sig
+__thiscall void Animation::SetAnimationId(Animation *this, GL_Texture *tex);
+"~*e8(????????)8d4764f3":  // unique sig
+__thiscall void Animation::constructor(Animation *this, const std::string& _image, int _length, float _time, Pointf _position, int _imageWidth, int _imageHeight, int _stripStartX, int _numFrames);
+
+
+struct Animation
+{{
+	Animation()
+	{
+	}
+	Animation(const std::string& _image, int _length, float _time, Pointf _position, int _imageWidth, int _imageHeight, int _stripStartX, int _numFrames)
+	{
+		this->constructor(_image, _length, _time, _position, _imageWidth, _imageHeight, _stripStartX, _numFrames);
+	}
+	inline void Stop()
+	{
+		tracker.Stop(false);
+	}
+}};

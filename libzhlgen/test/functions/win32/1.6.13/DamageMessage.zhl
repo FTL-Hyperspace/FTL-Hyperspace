@@ -1,0 +1,31 @@
+"5589e5565383e4f083ec108b51":  // unique sig
+__thiscall void DamageMessage::destructor(DamageMessage *this);
+".80":  // non-unique sig
+__thiscall void DamageMessage::OnRender(DamageMessage *this);
+".57":  // non-unique sig
+__thiscall void DamageMessage::OnLoop(DamageMessage *this);
+"~*e8(????????)89??a402":  // unique sig
+__thiscall void DamageMessage::constructor(DamageMessage *this, float length, Pointf pos, DamageMessage::MessageType type);
+".578d7c240883e4f0ff77fc5589e557565389ce":  // non-unique sig
+__thiscall void DamageMessage::constructor(DamageMessage *this, float length, int amount, Pointf pos, bool unk);
+
+
+struct DamageMessage
+{{
+
+	enum MessageType
+	{
+	  MISS = 0x0,
+	  RESIST = 0x1,
+	};
+
+	DamageMessage(float length, Pointf pos, MessageType type)
+	{
+		constructor(length, pos, type);
+	}
+
+	DamageMessage(float length, int amount, Pointf pos, bool unk)
+	{
+		constructor(length, amount, pos, unk);
+	}
+}};

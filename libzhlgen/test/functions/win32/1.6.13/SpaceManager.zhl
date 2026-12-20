@@ -1,0 +1,88 @@
+"0fb6818803":  // unique sig
+__thiscall int SpaceManager::GetScreenShake(SpaceManager *this);
+".57":  // non-unique sig
+__thiscall void SpaceManager::SaveSpace(SpaceManager *this, int fileHelper);
+".57":  // non-unique sig
+__thiscall ImageDesc SpaceManager::SwitchPlanet(SpaceManager *this, const std::string& name);
+".^8b54":  // non-unique sig
+__thiscall ImageDesc SpaceManager::SwitchBeacon(SpaceManager *this);
+".5789":  // non-unique sig
+__thiscall void SpaceManager::StartAsteroids(SpaceManager *this, int shieldCount, bool unk);
+".57":  // non-unique sig
+__thiscall void SpaceManager::SetFireLevel(SpaceManager *this, bool state);
+".57":  // non-unique sig
+__thiscall void SpaceManager::SetPlanetaryDefense(SpaceManager *this, bool state, int target);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::SetPulsarLevel(SpaceManager *this, bool pulsarLevel);
+".0f":  // non-unique sig
+__thiscall bool SpaceManager::DangerousEnvironment(SpaceManager *this);
+".57":  // non-unique sig
+__thiscall void SpaceManager::MouseMove(SpaceManager *this, int x, int y, int unk);
+".57":  // non-unique sig
+__thiscall SpaceDrone* SpaceManager::GetSelectedDrone(SpaceManager *this, int x, int y, int unk);
+".57":  // non-unique sig
+__thiscall float SpaceManager::GetFlashOpacity(SpaceManager *this);
+".55":  // non-unique sig
+__thiscall GL_Color SpaceManager::GetColorTint(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnRenderBackground(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnRenderFleet(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnRenderForeground(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::SetDangerZone(SpaceManager *this, int fleetType);
+".57":  // non-unique sig
+__thiscall void SpaceManager::OnRenderAsteroids(SpaceManager *this, int fieldLayers, float unk2);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnRenderProjectiles(SpaceManager *this, int iShipId, int layerCommand);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnInit(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::Restart(SpaceManager *this);
+".c6":  // non-unique sig
+__thiscall void SpaceManager::ClearEnvironment(SpaceManager *this);
+".57":  // non-unique sig
+__thiscall void SpaceManager::Clear(SpaceManager *this);
+".55":  // non-unique sig
+__thiscall void SpaceManager::ClearProjectiles(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::UpdateProjectile(SpaceManager *this, Projectile *proj);
+".55":  // non-unique sig
+__thiscall void SpaceManager::TransferProjectile(SpaceManager *this, Projectile *proj);
+".578d7c240883e4f0ff77fc5589????????????????????????????00":  // non-unique sig
+__thiscall void SpaceManager::AddShip(SpaceManager *this, ShipManager *ship);
+".578d7c240883e4f0ff77fc5589e557565389??31":  // non-unique sig
+__thiscall void SpaceManager::UpdatePDS(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnLoopNebulas(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::OnLoop(SpaceManager *this);
+".578d":  // non-unique sig
+__thiscall void SpaceManager::SetNebula(SpaceManager *this, bool state);
+".57":  // non-unique sig
+__thiscall void SpaceManager::SetStorm(SpaceManager *this, bool state);
+".^578d7c240883e4f0ff77fc5589e557565389ce83ec4c8b07":  // non-unique sig
+__thiscall void SpaceManager::LoadSpace(SpaceManager *this, int fileHelper);
+".^578d7c240883e4f0ff77fc5589e55753":  // non-unique sig
+__thiscall void SpaceManager::SwitchImages(SpaceManager *this, ImageDesc planet, ImageDesc unk1, ImageDesc unk2);
+".00>57":  // non-unique sig
+__thiscall ImageDesc SpaceManager::SwitchBackground(SpaceManager *this, const std::string& name);
+".^578d7c240883e4f0ff77fc5589e55756":  // non-unique sig
+__thiscall void SpaceManager::UpdatePlanetImage(SpaceManager *this);
+".^578d7c240883e4f0ff77fc5589e557565389??8d":  // non-unique sig
+__thiscall void SpaceManager::constructor(SpaceManager *this);
+".5589e557565383e4f083ec208b5904|.578d7c240883e4f0ff77fc5589e55783":  // non-unique sig
+__thiscall void SpaceManager::AddProjectile(SpaceManager *this, Projectile *proj);
+
+
+struct SpaceManager
+{{
+	LaserBlast* CreateLaserBlast(WeaponBlueprint *weapon, Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading);
+	Asteroid* CreateAsteroid(Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading);
+	Missile* CreateMissile(WeaponBlueprint *weapon, Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading);
+	BombProjectile* CreateBomb(WeaponBlueprint *weapon, int ownerId, Pointf target, int targetSpace);
+	BeamWeapon* CreateBeam(WeaponBlueprint *weapon, Pointf position, int space, int ownerId, Pointf target1, Pointf target2, int targetSpace, int length, float heading);
+	LaserBlast* CreateBurstProjectile(WeaponBlueprint *weapon, const std::string &image, bool fake, Pointf position, int space, int ownerId, Pointf target, int targetSpace, float heading);
+	PDSFire* CreatePDSFire(WeaponBlueprint *weapon, Point position, Pointf target, int targetSpace, bool smoke);
+}};

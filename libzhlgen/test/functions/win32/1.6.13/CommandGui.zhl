@@ -1,0 +1,130 @@
+"578d7c240883e4f0ff77fc5589e557565389cb8d45":  // unique sig
+__thiscall void CommandGui::CheckGameover(CommandGui *this);
+".8b44":  // non-unique sig
+__thiscall void CommandGui::SetPaused(CommandGui *this, bool val, bool isAutoPause);
+".8b":  // non-unique sig
+__thiscall void CommandGui::SetBossDead(CommandGui *this, bool val);
+".55":  // non-unique sig
+__thiscall void CommandGui::SpaceBar(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::ExportData(CommandGui *this, int fd);
+".57":  // non-unique sig
+__thiscall void CommandGui::ImportData(CommandGui *this, int fd);
+".57":  // non-unique sig
+__thiscall void CommandGui::AddWeapon(CommandGui *this, WeaponBlueprint *blueprint, bool free);
+".57":  // non-unique sig
+__thiscall void CommandGui::AddAugment(CommandGui *this, AugmentBlueprint *augment, bool free);
+".57":  // non-unique sig
+__thiscall void CommandGui::AddDrone(CommandGui *this, DroneBlueprint *blueprint, bool free);
+".55":  // non-unique sig
+__thiscall int CommandGui::GetChoice(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::NewLocation(CommandGui *this, const std::string& mainText, std::vector<ChoiceText> *choices, ResourceEvent& resources, bool testingEvents);
+".578d":  // non-unique sig
+__thiscall void CommandGui::LinkSpace(CommandGui *this, SpaceManager *space);
+".57":  // non-unique sig
+__thiscall void CommandGui::RunCommand(CommandGui *this, std::string& command);
+".578d":  // non-unique sig
+__thiscall void CommandGui::CheckCommandPrompt(CommandGui *this);
+".80":  // non-unique sig
+__thiscall void CommandGui::ForceJumpComplete(CommandGui *this);
+".0f":  // non-unique sig
+__thiscall bool CommandGui::IsJumpComplete(CommandGui *this);
+".8b81":  // non-unique sig
+__thiscall Location *CommandGui::GetNewLocation(CommandGui *this);
+".57":  // non-unique sig
+__thiscall int CommandGui::GetCommand(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::Victory(CommandGui *this);
+".80b9":  // non-unique sig
+__thiscall void CommandGui::ConfirmUpgrades(CommandGui *this);
+"80b97a2e00000074|80b96e2f00000075|578d7c240883e4f0ff77fc5589e557565389cb8d45":  // unique sig
+__thiscall void CommandGui::CheckGameover1(CommandGui *this);
+".803d":  // non-unique sig
+__thiscall bool CommandGui::IsGameOver(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::KeyUp(CommandGui *this, SDLKey sym);
+".57":  // non-unique sig
+__thiscall void CommandGui::OnTextInput(CommandGui *this, int ch);
+".57":  // non-unique sig
+__thiscall void CommandGui::OnTextEvent(CommandGui *this, CEvent::TextEvent event);
+".80":  // non-unique sig
+noHook void CommandGui::SetSecretSector(CommandGui *this, bool secret);
+".55":  // non-unique sig
+__thiscall bool CommandGui::CanSave(CommandGui *this);
+".55":  // non-unique sig
+__thiscall bool CommandGui::CanAutoSave(CommandGui *this);
+".578d":  // non-unique sig
+__thiscall Pointf CommandGui::UpdateShake(CommandGui *this);
+".578d":  // non-unique sig
+__thiscall void CommandGui::LinkShip(CommandGui *this,CompleteShip *ship);
+".57":  // non-unique sig
+__thiscall void CommandGui::LinkMap(CommandGui *this, StarMap *map);
+".57":  // non-unique sig
+__thiscall void CommandGui::OnInit(CommandGui *this);
+".5589":  // non-unique sig
+__thiscall void CommandGui::OnCleanup(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::AddEnemyShip(CommandGui *this, CompleteShip *ship);
+".5589":  // non-unique sig
+__thiscall void CommandGui::ClearLocation(CommandGui *this);
+".0f":  // non-unique sig
+__thiscall bool CommandGui::IsPaused(CommandGui *this);
+".bf00000000>":  // non-unique sig
+__thiscall void CommandGui::RenderPause(CommandGui *this);
+".578d":  // non-unique sig
+__thiscall Point CommandGui::GetWorldCoordinates(CommandGui *this, Point point, bool fromTarget);
+".57":  // non-unique sig
+__thiscall void CommandGui::RenderPlayerShip(CommandGui *this, Point &shipCenter, float jumpScale);
+".57":  // non-unique sig
+__thiscall void CommandGui::LButtonUp(CommandGui *this, int mX, int mY, bool shiftHeld);
+".57":  // non-unique sig
+__thiscall void CommandGui::RButtonDown(CommandGui *this, int mX, int mY, bool shift);
+".c20c0090":  // non-unique sig
+__thiscall void CommandGui::RButtonUp(CommandGui *this, int mX, int mY, bool shift);
+".57":  // non-unique sig
+__thiscall std::pair<std::string, int> CommandGui::LoadEvent(CommandGui *this);
+".80b9":  // non-unique sig
+__thiscall void CommandGui::ShowWriteError(CommandGui *this);
+".c681????000000":  // non-unique sig
+__thiscall void CommandGui::ClearWriteError(CommandGui *this);
+".55":  // non-unique sig
+__thiscall void CommandGui::destructor(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::SetStore(CommandGui *this, Store *store, bool bOpen);
+".57":  // non-unique sig
+__thiscall Store* CommandGui::CreateNewStore(CommandGui *this, int sectorNumber);
+".57":  // non-unique sig
+__thiscall void CommandGui::Restart(CommandGui *this);
+".bf00000000>":  // non-unique sig
+__thiscall void CommandGui::Close(CommandGui *this);
+".57":  // non-unique sig
+__thiscall void CommandGui::KeyDown(CommandGui *this, SDLKey key, bool shiftHeld);
+".578d":  // non-unique sig
+__thiscall void CommandGui::RenderStatic(CommandGui *this);
+".578d":  // non-unique sig
+__thiscall void CommandGui::LButtonDown(CommandGui *this, int mX, int mY, bool shiftHeld);
+".578d":  // non-unique sig
+__thiscall void CommandGui::MouseMove(CommandGui *this, int mX, int mY);
+".578d":  // non-unique sig
+__thiscall void CommandGui::MouseMove1(CommandGui *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall void CommandGui::OnLoop(CommandGui *this);
+".578d":  // non-unique sig
+__thiscall void CommandGui::OnTouch(CommandGui *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".578d":  // non-unique sig
+__thiscall void CommandGui::OnLanguageChange(CommandGui *this);
+".578d":  // non-unique sig
+__thiscall void CommandGui::constructor(CommandGui *this);
+
+
+struct CommandGui
+{{
+    void SetSecretSector(bool secret)
+    {
+        if (secret)
+        {
+            this->secretSector = true;
+        }
+    }
+}};

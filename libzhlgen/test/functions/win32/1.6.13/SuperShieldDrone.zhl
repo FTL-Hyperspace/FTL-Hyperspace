@@ -1,0 +1,33 @@
+"578d7c240883e4f0ff77fc5589e557565389cb8d75d883ec3c8b????????8b":  // unique sig
+__thiscall void SuperShieldDrone::constructor(SuperShieldDrone *this, int iShipId, int selfId, DroneBlueprint *blueprint);
+"8b4424048981cc":  // unique sig
+__thiscall void SuperShieldDrone::SetShieldSystem(SuperShieldDrone *this, Shields *shieldSystem);
+
+
+".!70050000c701(????????)":
+vtable VTableSig_SuperShieldDrone;
+__thiscall void SuperShieldDrone::destructor(SuperShieldDrone *this);
+[3]:
+__thiscall void SuperShieldDrone::OnLoop(SuperShieldDrone *this);
+[26]:
+__thiscall void SuperShieldDrone::SaveState(SuperShieldDrone *this, int fd);
+__thiscall void SuperShieldDrone::LoadState(SuperShieldDrone *this, int fd);
+[32]:
+__thiscall bool SuperShieldDrone::HasTarget(SuperShieldDrone *this);
+[34]:
+__thiscall float SuperShieldDrone::GetWeaponCooldown(SuperShieldDrone *this);
+[37]:
+__thiscall Projectile *SuperShieldDrone::GetNextProjectile(SuperShieldDrone *this);
+__thiscall void SuperShieldDrone::SetMovementTarget(SuperShieldDrone *this, Targetable *target);
+__thiscall void SuperShieldDrone::SetWeaponTarget(SuperShieldDrone *this, Targetable *target);
+[42]:
+__thiscall void SuperShieldDrone::RenderDrone(SuperShieldDrone *this);
+__thiscall std::string SuperShieldDrone::GetTooltip(SuperShieldDrone *this);
+
+struct SuperShieldDrone
+{{
+	SuperShieldDrone(int iShipId, int selfId, DroneBlueprint *blueprint)
+	{
+		this->constructor(iShipId, selfId, blueprint);
+	}
+}};

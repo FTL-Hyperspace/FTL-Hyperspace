@@ -1,0 +1,20 @@
+"5589e5575389cbc7":  // unique sig
+__thiscall void SpaceStatus::constructor(SpaceStatus *this);
+".55":  // non-unique sig
+__thiscall void SpaceStatus::destructor(SpaceStatus *this);
+".57":  // non-unique sig
+__thiscall void SpaceStatus::OnInit(SpaceStatus *this, SpaceManager *space, Point pos);
+".578d":  // non-unique sig
+__thiscall void SpaceStatus::SetPosition(SpaceStatus *this, Point p);
+".57":  // non-unique sig
+__thiscall void SpaceStatus::RenderWarningText(SpaceStatus *this, int effect, int textOffset);
+".578d":  // non-unique sig
+__thiscall void SpaceStatus::SetIncomingFire(SpaceStatus *this, bool val);
+".57":  // non-unique sig
+__thiscall void SpaceStatus::OnLoop(SpaceStatus *this);
+".578d":  // non-unique sig
+__thiscall void SpaceStatus::MouseMove(SpaceStatus *this, int mX, int mY);
+".578d":  // non-unique sig
+__thiscall void SpaceStatus::OnRender(SpaceStatus *this);
+".8b44":  // non-unique sig
+__thiscall void SpaceStatus::OnTouch(SpaceStatus *this, TouchAction action, int id, int x, int y, int initialX, int initialY);

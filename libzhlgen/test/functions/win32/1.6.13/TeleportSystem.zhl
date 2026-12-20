@@ -1,0 +1,43 @@
+"^578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b3783":  // non-unique sig
+__thiscall void TeleportSystem::SetHackingLevel(TeleportSystem *this, int hackingLevel);
+".57":  // non-unique sig
+__thiscall void TeleportSystem::OnRenderFloor(TeleportSystem *this);
+".578d":  // non-unique sig
+__thiscall void TeleportSystem::constructor(TeleportSystem *this, int systemId, int roomId, int shipId, int startingPower);
+"~!ff83ec10c703(????????)":
+vtable VTableSig_TeleportSystem;
+[35]:
+override __thiscall void TeleportSystem::Jump(TeleportSystem *this);
+".83":  // non-unique sig
+__thiscall float TeleportSystem::GetChargedPercent(TeleportSystem *this);
+".55":  // non-unique sig
+__thiscall bool TeleportSystem::Charged(TeleportSystem *this);
+".55":  // non-unique sig
+__thiscall void TeleportSystem::ClearCrewLocations(TeleportSystem *this);
+".5389ca|.56":  // non-unique sig
+__thiscall void TeleportSystem::UpdateCrewLocation(TeleportSystem *this, int unk);
+".8b":  // non-unique sig
+__thiscall int TeleportSystem::GetArmed(TeleportSystem *this);
+".57":  // non-unique sig
+__thiscall void TeleportSystem::SetArmed(TeleportSystem *this, int armed);
+".57":  // non-unique sig
+__thiscall void TeleportSystem::ForceReady(TeleportSystem *this);
+".57":  // non-unique sig
+__thiscall bool TeleportSystem::CanSend(TeleportSystem *this);
+".5589":  // non-unique sig
+__thiscall bool TeleportSystem::CanReceive(TeleportSystem *this, bool countHacked);
+".8b44":  // non-unique sig
+__thiscall void TeleportSystem::SetCanSend(TeleportSystem *this, bool val);
+".8b":  // non-unique sig
+__thiscall void TeleportSystem::SetCanReceive(TeleportSystem *this, bool val);
+".57":  // non-unique sig
+__thiscall void TeleportSystem::InitiateTeleport(TeleportSystem *this);
+".f30f":  // non-unique sig
+__thiscall void TeleportSystem::SetCharge(TeleportSystem *this, float val);
+".57":  // non-unique sig
+__thiscall void TeleportSystem::OnLoop(TeleportSystem *this);
+".190f008b5dfcc9c390>|.3910008b5dfcc9c390>55":  // non-unique sig
+__thiscall void TeleportSystem::destructor(TeleportSystem *this);
+// Calls ShipSystem::Jump, which is folded with ShipSystem::StopHacking in the Windows builds
+declare __thiscall void TeleportSystem::Jump(TeleportSystem *this);
+

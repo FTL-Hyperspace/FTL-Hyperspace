@@ -1,0 +1,19 @@
+"578d7c240883e4f0ff77fc5589e5575383ec408b0739417474??8d65f85b5f5d8d67f85fc2040089f68dbc270000000089cbe8????????c7":  // unique sig
+__thiscall void Asteroid::OnRenderSpecific(Asteroid *this, int spaceId);
+".578d7c240883e4f0ff77fc5589e5575389cb83ec4080b9b0000000007415":  // non-unique sig
+__thiscall void Asteroid::OnUpdate(Asteroid *this);
+".^~*e8(????????)8b??208b":  // non-unique sig
+__thiscall void Asteroid::constructor(Asteroid *this, Pointf pos, int destinationSpace);
+"^b802000000c39090909090909090909055":  // non-unique sig
+__thiscall int Asteroid::GetType(Asteroid *this);
+".55":  // non-unique sig
+__thiscall void Asteroid::destructor(Asteroid *this);
+
+
+struct Asteroid
+{{
+	Asteroid(Pointf pos, int destinationSpace)
+	{
+		this->constructor(pos, destinationSpace);
+	}
+}};

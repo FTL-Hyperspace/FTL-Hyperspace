@@ -1,0 +1,47 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec??8b4f0c8b47":  // unique sig
+__thiscall void OxygenSystem::constructor(OxygenSystem *this, int numRooms, int roomId, int shipId, int startingPower);
+".83a9":  // non-unique sig
+__thiscall void OxygenSystem::RemoveRoom(OxygenSystem *this);
+".53":  // non-unique sig
+__thiscall float OxygenSystem::GetOxygenLevel(OxygenSystem *this, int roomId);
+".8b":  // non-unique sig
+__thiscall void OxygenSystem::ModifyRoomOxygen(OxygenSystem *this, int roomId, float value);
+".8b":  // non-unique sig
+__thiscall void OxygenSystem::SetRoomOxygen(OxygenSystem *this, int roomId, float amount);
+".57":  // non-unique sig
+__thiscall void OxygenSystem::ComputeAirLoss(OxygenSystem *this, int roomId, float base_loss, bool silent);
+".57":  // non-unique sig
+__thiscall void OxygenSystem::UpdateBreach(OxygenSystem *this, int roomId, int count, bool silent);
+".57":  // non-unique sig
+__thiscall void OxygenSystem::UpdateAirlock(OxygenSystem *this, int roomId, int count);
+".8b81":  // non-unique sig
+__thiscall void OxygenSystem::EmptyOxygen(OxygenSystem *this, int roomId);
+".57":  // non-unique sig
+noHook void OxygenSystem::RedistributeOxygen(OxygenSystem *this);
+".90>55":  // non-unique sig
+__thiscall float OxygenSystem::GetRefillSpeed(OxygenSystem *this);
+
+
+".!c4010000c701(????????)":
+vtable VTableSig_OxygenSystem;
+__thiscall void OxygenSystem::destructor(OxygenSystem *this);
+[11]:
+__thiscall bool OxygenSystem::Functioning(OxygenSystem *this);
+[35]:
+override __thiscall void ShipSystem::Jump(ShipSystem *this);
+[36]:
+__thiscall void OxygenSystem::OnRender(OxygenSystem *this);
+[39]:
+__thiscall void OxygenSystem::OnLoop(OxygenSystem *this);
+[41]:
+__thiscall void OxygenSystem::Restart(OxygenSystem *this);
+
+struct OxygenSystem
+{{
+	OxygenSystem(int numRooms, int roomId, int shipId, int startingPower)
+	{
+		this->constructor(numRooms, roomId, shipId, startingPower);
+	}
+
+    void RedistributeOxygen();
+}};

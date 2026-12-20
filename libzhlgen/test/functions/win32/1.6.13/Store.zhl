@@ -1,0 +1,59 @@
+"578d7c240883e4f0ff77fc5589e55783ec1483b9":  // unique sig
+__thiscall bool Store::KeyDown(Store *this, SDLKey key);
+".^c6":  // non-unique sig
+__thiscall void Store::Open(Store *this);
+".8b91":  // non-unique sig
+__thiscall void Store::OnLoop(Store *this);
+".57":  // non-unique sig
+__thiscall void Store::Close(Store *this);
+".5589e553":  // non-unique sig
+__thiscall void Store::constructor(Store *this);
+".55":  // non-unique sig
+__thiscall void Store::SaveStore(Store *this, int file);
+".57":  // non-unique sig
+__thiscall void Store::RelinkShip(Store *this, ShipManager *ship, Equipment *equip);
+".8b":  // non-unique sig
+__thiscall bool Store::HasType(Store *this, int type);
+".8b":  // non-unique sig
+__thiscall int Store::GetConfirmLocation(Store *this);
+".55":  // non-unique sig
+__thiscall void Store::Clear(Store *this);
+".57":  // non-unique sig
+__thiscall void Store::InitHeading(Store *this, int index, Point pos);
+".8b44":  // non-unique sig
+__thiscall void Store::SetWorldLevel(Store *this, int world);
+".8d":  // non-unique sig
+static __cdecl void Store::DrawBuySellTabText();
+".578d":  // non-unique sig
+__thiscall void Store::CreateStoreBoxes(Store *this, int type, Equipment *equip);
+".578d":  // non-unique sig
+__thiscall void Store::MouseMove(Store *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall void Store::MouseClick(Store *this, int x, int y);
+".578d":  // non-unique sig
+__thiscall void Store::OnTouch(Store *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall void Store::OnRender(Store *this);
+".5589":  // non-unique sig
+__thiscall void Store::destructor(Store *this);
+".57":  // non-unique sig
+__thiscall void Store::SetPositions(Store *this);
+".00>57":  // non-unique sig
+__thiscall void Store::SetPosition(Store *this, Point pos);
+".578d7c240883e4f0ff77fc5589e5":  // non-unique sig
+__thiscall void Store::OnInit(Store *this, ShipManager *shopper, Equipment *equip, int worldLevel);
+".^578d7c240883e4f0ff77fc5589e557565389cb81ecbc":  // non-unique sig
+__thiscall void Store::MouseMove1(Store *this, int mX, int mY);
+"^8b817c06":  // non-unique sig
+__thiscall bool Store::PriorityPopup(Store *this);
+".^~*8b8584fbffff890424e8(????????)83":  // non-unique sig
+__thiscall void Store::LoadStore(Store *this, int file, int worldLevel);
+
+
+struct Store
+{{
+	Store()
+	{
+		this->constructor();
+	}
+}};

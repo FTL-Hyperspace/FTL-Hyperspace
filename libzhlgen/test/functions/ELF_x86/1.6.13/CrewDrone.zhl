@@ -3,9 +3,9 @@ cleanup __cdecl void CrewDrone::constructor(CrewDrone *this, const std::string& 
 "f30f1044????0f57c90f2ec877??31c0c38db42600000000":
 cleanup __cdecl bool CrewDrone::ShipDamage(CrewDrone *this, float amount);
 "5589e557565383ec4c8b5d088db340050000":
-virtual cleanup __cdecl void CrewDrone::OnLoop(CrewDrone *this);
+cleanup __cdecl void CrewDrone::OnLoop(CrewDrone *this);
 "8b4424048b500485d2":
-virtual cleanup __cdecl bool CrewDrone::ProvidesVision(CrewDrone *this);
+cleanup __cdecl bool CrewDrone::ProvidesVision(CrewDrone *this);
 "e9ebb504008d7426":
 cleanup __cdecl void CrewDrone::SetCurrentShip(CrewDrone *this, int shipId);
 "5557565383ec2c8b442440c700????????c78040050000????????8b80800600008d50f481fa????????0f853f030000":

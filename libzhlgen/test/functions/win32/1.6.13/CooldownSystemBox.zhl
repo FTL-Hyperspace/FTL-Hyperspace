@@ -1,0 +1,27 @@
+"8b015589e583e4f0ff504c":  // unique sig
+__thiscall int CooldownSystemBox::GetCooldownBarHeight(CooldownSystemBox *this);
+".ff908db42600000000>":  // non-unique sig
+__thiscall void CooldownSystemBox::OnRender(CooldownSystemBox *this, bool ignoreStatus);
+".5589e556":  // non-unique sig
+__thiscall void CooldownSystemBox::destructor(CooldownSystemBox *this);
+".578d7c240883e4f0ff77fc5589e557565381":  // non-unique sig
+__thiscall void CooldownSystemBox::constructor(CooldownSystemBox *this, Point pos, ShipSystem *sys, bool roundDown);
+".5589":  // non-unique sig
+__thiscall void CooldownSystemBox::DrawCooldownBoxStencil(CooldownSystemBox *this, int stencilBit);
+"^8b15????????89c8":  // non-unique sig
+__thiscall GL_Color CooldownSystemBox::GetCooldownColor(CooldownSystemBox *this);
+".b8":  // non-unique sig
+__thiscall int CooldownSystemBox::GetCooldownLevel(CooldownSystemBox *this);
+".d9":  // non-unique sig
+__thiscall float CooldownSystemBox::GetCooldownFraction(CooldownSystemBox *this);
+
+
+struct CooldownSystemBox
+{{
+	CooldownSystemBox(Point pos, ShipSystem *sys, bool roundDown)
+	{
+		this->constructor(pos, sys, roundDown);
+	}
+
+	CooldownSystemBox() { }
+}};

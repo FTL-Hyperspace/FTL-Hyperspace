@@ -34,8 +34,9 @@ Hyperspace for macOS is an x86_64 build, on Apple Silicon too.
 With [Docker Desktop](https://www.docker.com/products/docker-desktop/) running, a Mac can build the Windows and Linux versions too:
 
 ```sh
-buildscripts/windows/build-releaseonly-from-docker.sh
-buildscripts/linux-1.6.13/build-releaseonly-from-docker.sh
+buildscripts/windows-<version>/build-releaseonly-from-docker.sh
+buildscripts/linux-<version>/build-releaseonly-from-docker.sh
+buildscripts/build-xinput-from-docker.sh
 ```
 
 On Apple Silicon the Docker image runs under emulation, which is slower.

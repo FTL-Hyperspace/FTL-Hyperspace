@@ -1,0 +1,22 @@
+"^578d7c240883e4f0ff77fc5589e557565389cb83ec2c8b17807a18":  // non-unique sig
+__thiscall std::string TextString::GetText(TextString *this);
+".^578d":  // non-unique sig
+__thiscall bool TextString::empty(TextString *this);
+".^578d7c240883e4f0ff77fc5589e55756538d75":  // non-unique sig
+__thiscall TextString *TextString::add_assign(TextString *this, const std::string &other);
+
+
+struct TextString depends (TextLibrary)
+{{
+	TextString() : TextString("", true)
+	{
+
+	}
+
+	TextString(const std::string& str, bool literal) : data(str), isLiteral(literal)
+	{
+
+	}
+
+	void operator+=(const std::string &other);
+}};

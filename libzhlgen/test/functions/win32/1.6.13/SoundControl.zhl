@@ -1,0 +1,55 @@
+"660fefc083ec04f30f2a4124":  // unique sig
+__thiscall float SoundControl::GetMusicVolume(SoundControl *this);
+".66":  // non-unique sig
+__thiscall float SoundControl::GetSoundVolume(SoundControl *this);
+".57":  // non-unique sig
+__thiscall bool SoundControl::AddChannelToMixer(SoundControl *this, int track);
+".578d":  // non-unique sig
+__thiscall void SoundControl::StopChannel(SoundControl *this, int channel, float fade);
+".57":  // non-unique sig
+__thiscall void SoundControl::SetChannelVolume(SoundControl *this, int channel, float volume);
+".80":  // non-unique sig
+__thiscall void SoundControl::OnCleanup(SoundControl *this);
+".^5766":  // non-unique sig
+__thiscall bool SoundControl::OnInit(SoundControl *this);
+".578d":  // non-unique sig
+__thiscall void SoundControl::SetMusicVolume(SoundControl *this, float val);
+".57":  // non-unique sig
+__thiscall void SoundControl::SetSoundVolume(SoundControl *this, float val);
+".578d7c240883e4f0ff77fc5589e557565381":  // non-unique sig
+__thiscall void SoundControl::AddMusicStream(SoundControl *this, const std::string& name, int pos, int size);
+".ff????????????>57":  // non-unique sig
+__thiscall bool SoundControl::DynamicTrack(SoundControl *this, const std::string &track);
+".578d":  // non-unique sig
+__thiscall void SoundControl::AddMusicTrack(SoundControl *this, const std::string &name, const std::string &track1, const std::string &track2);
+".^578d7c240883e4f0ff77fc5589e557565383ec6c":  // non-unique sig
+__thiscall void SoundControl::AddSoundFile(SoundControl *this, const std::string& name, void *buffer, int size);
+".578d7c240883e4f0ff77fc5589e557565383ec6c8b":  // non-unique sig
+__thiscall void SoundControl::StopPlaylist1(SoundControl *this, int fadeout);
+".803900??????????00":  // non-unique sig
+__thiscall void SoundControl::StartCombat(SoundControl *this);
+".8039":  // non-unique sig
+__thiscall void SoundControl::StopCombat(SoundControl *this);
+".8039000f":  // non-unique sig
+__thiscall void SoundControl::Restart(SoundControl *this);
+".^578d":  // non-unique sig
+__thiscall void SoundControl::OnLoop(SoundControl *this, bool gamePaused);
+".^578d":  // non-unique sig
+__thiscall void SoundControl::PauseLoops1(SoundControl *this, bool gamePaused);
+".~*e8(????????)66":  // non-unique sig
+__thiscall void SoundControl::PauseLoops(SoundControl *this, bool gamePaused);
+".57b8":  // non-unique sig
+__thiscall void SoundControl::ParseSoundFile(SoundControl *this, char *buffer, const std::string &filename);
+".^578d7c240883e4f0ff77fc5589e557565383ec5c80":  // non-unique sig
+__thiscall void SoundControl::StartPlaylist(SoundControl *this, std::vector<std::string> &playlist);
+".^*e8(????????)c9":  // non-unique sig
+__thiscall void SoundControl::SwitchTracks(SoundControl *this);
+".^578d7c240883e4f0ff77fc5589e557????????????????????89":  // non-unique sig
+__thiscall void SoundControl::StopPlaylist(SoundControl *this, int fadeOut);
+".578d7c240883e4f0ff77fc5589e557565383ec4c":  // non-unique sig
+__thiscall void SoundControl::UpdateSoundLoop(SoundControl *this, const std::string& loopId, float count);
+".^578d":  // non-unique sig
+__thiscall int SoundControl::PlaySoundMix(SoundControl *this, const std::string& soundName, float volume, bool loop);
+
+"!8b4b08e8????????0fb6c0b9(????????)890424e8????????b9":
+SoundControl* Global_SoundControl_Sounds;

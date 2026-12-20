@@ -1,0 +1,20 @@
+"b801000000c20400908db4260000000080":  // unique sig
+__thiscall bool InputBox::KeyUp(InputBox *this, SDLKey sym);
+".80":  // non-unique sig
+__thiscall void InputBox::OnRender(InputBox *this);
+".578d7c240883e4f0ff77fc5589e5575383":  // non-unique sig
+__thiscall bool InputBox::KeyDown(InputBox *this, SDLKey sym);
+".57":  // non-unique sig
+__thiscall void InputBox::OnInit(InputBox *this);
+".57":  // non-unique sig
+__thiscall std::string InputBox::GetInput(InputBox *this);
+".578d":  // non-unique sig
+__thiscall void InputBox::TextInput(InputBox *this,int ch);
+".55c6":  // non-unique sig
+__thiscall void InputBox::StopInput(InputBox *this);
+".57":  // non-unique sig
+__thiscall void InputBox::TextEvent(InputBox *this, CEvent::TextEvent event);
+".578d":  // non-unique sig
+__thiscall void InputBox::StartInput(InputBox *this);
+"^5589e557565389??83e4f083ec108b591c":  // non-unique sig
+__thiscall void InputBox::destructor(InputBox *this);

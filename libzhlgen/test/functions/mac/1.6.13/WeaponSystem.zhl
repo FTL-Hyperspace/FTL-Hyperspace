@@ -20,7 +20,7 @@ cleanup __amd64 float WeaponSystem::GetMaxCooldown(WeaponSystem *this); // 1001f
 ".55":  //
 cleanup __amd64 void WeaponSystem::SwapWeapons(WeaponSystem *this, int slot1, int slot2); // 1001fd290 Linux DWARF prototype catalog by linkage
 "!.55":  //
-virtual cleanup __amd64 void WeaponSystem::SetBonusPower(WeaponSystem *this, int amount, int permanentPower);
+cleanup __amd64 void WeaponSystem::SetBonusPower(WeaponSystem *this, int amount, int permanentPower);
 ".55":  //
 cleanup __amd64 void WeaponSystem::UpdateBonusPower(WeaponSystem *this); // 1001fd310 Linux DWARF prototype catalog by linkage
 ".55":  //

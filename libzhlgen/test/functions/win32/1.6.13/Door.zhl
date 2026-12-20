@@ -1,0 +1,133 @@
+"80b9e8010000007407":  // unique sig
+__thiscall bool Door::ApplyDamage(Door *this, float amount);
+".^578d":  // non-unique sig
+__thiscall Point Door::GetPosition(Door *this);
+".5589e556":  // non-unique sig
+__thiscall void Door::SaveState(Door *this, int fd);
+".57":  // non-unique sig
+__thiscall void Door::LoadState(Door *this, int fd);
+".90>57":  // non-unique sig
+__thiscall void Door::AccelerateAnimation(Door *this);
+".^8b44":  // non-unique sig
+__thiscall int Door::GetBaseHealth(Door *this, int val);
+".80b9":  // non-unique sig
+__thiscall void Door::SetBlastDoor(Door *this, int val);
+".^578d":  // non-unique sig
+__thiscall void Door::FakeClose(Door *this);
+".8b81d0":  // non-unique sig
+__thiscall void Door::ResetHealth(Door *this);
+".57":  // non-unique sig
+__thiscall void Door::SetLockdown(Door* this, bool val);
+".57":  // non-unique sig
+noHook Point Door::GetEntryWay(Door *this, int roomId);
+".578d":  // non-unique sig
+__thiscall bool Door::InEntryWay(Door *this, Point p);
+".8b442404":  // non-unique sig
+__thiscall void Door::TurnIntoAirlock(Door *this, int roomId);
+".578d":  // non-unique sig
+noHook Point Door::GetCenterPoint(Door *this);
+".57":  // non-unique sig
+__thiscall Point Door::GetCornerPoint(Door *this);
+".57":  // non-unique sig
+__thiscall void Door::Close(Door *this);
+".83b9b400000004c6":  // non-unique sig
+__thiscall void Door::Open(Door *this);
+".578d7c240883e4f0ff77fc5589e5575653":  // non-unique sig
+__thiscall void Door::Manipulate(Door *this);
+".57":  // non-unique sig
+__thiscall void Door::StartAnimIfNecessary(Door *this);
+".5589e553":  // non-unique sig
+__thiscall bool Door::IsAnimating(Door *this);
+".57":  // non-unique sig
+__thiscall Point Door::GetAnimPosition(Door *this);
+".55":  // non-unique sig
+__thiscall GL_Color Door::GetColor(Door *this);
+".57":  // non-unique sig
+__thiscall void Door::OnRender(Door *this, float alpha, bool bForceView, bool useLargeSprites);
+".5589":  // non-unique sig
+__thiscall void Door::OnRenderHighlight(Door *this, float r, float g, float b);
+".^660fef??53":  // non-unique sig
+__thiscall void Door::GetFrameInfo(Door *this, Point *origin_ret, Point *size_ret);
+".^578d":  // non-unique sig
+__thiscall void Door::OnLoop(Door *this);
+".^578d7c":  // non-unique sig
+__thiscall void Door::UpdateAnimations(Door *this);
+".^8b??3c0200008b":  // non-unique sig
+__thiscall bool Door::IsSealed(Door *this, int shipId);
+".578d7c240883e4f0ff77fc5589e557??????????????8d":  // non-unique sig
+__thiscall void Door::PauseLoop(Door *this);
+".00>8b????????????????????????????????ffff":  // non-unique sig
+__thiscall int Door::ConnectingRoom(Door *this, int roomId);
+".^5589e557565389??83e4":  // non-unique sig
+__thiscall void Door::destructor(Door *this);
+".57":  // non-unique sig
+__thiscall void Door::constructor(Door *this, int roomId1, int roomId2, int locX, int locY, bool bVertical, int doorId, int shipId);
+"^31c08b542404":  // non-unique sig
+__thiscall bool Door::ValidTarget(Door *this, int shipId);
+".d9":  // non-unique sig
+__thiscall float Door::PositionShift(Door *this);
+".31":  // non-unique sig
+__thiscall bool Door::IsCrew(Door *this);
+".^b801000000c3":  // non-unique sig
+__thiscall bool Door::MultiShots(Door *this);
+".^8b":  // non-unique sig
+__thiscall bool Door::InsideRoom(Door *this, int roomId);
+"~*e8(????????)83ec0884c08b??14":  // unique sig
+__thiscall bool Door::ConnectsRooms(Door *this, int roomId1, int roomId2);
+"~*8b45cc890424e8(????????)83ec0c":  // unique sig
+__thiscall bool Door::ContainsPoint(Door *this, int loc_x, int loc_y, float scale);
+"578d7c240883e4f0ff77fc5589e557565389cb83ec1c83|83b9b400000004c64120":  // unique sig
+__thiscall void Door::FakeOpen(Door *this);
+
+
+struct Door depends (Point, ShipGraph)
+{{
+public:
+	Point GetCenterPoint()
+	{
+		Point ret = Point(this->x, this->y);
+		return ret;
+	}
+	Point GetEntryWay(int room)
+	{
+		Point pos1 = Point(this->x, this->y);
+		Point pos2;
+
+		if (this->bVertical)
+		{
+			pos2 = Point(pos1.x + 17, pos1.y);
+			pos1 = Point(this->x - 17, pos1.y);
+		}
+		else
+		{
+			pos2 = Point(this->x, pos1.y + 17);
+			pos1 = Point(this->x, this->y - 18);
+		}
+
+		auto shipInfo = ShipGraph::GetShipInfo(this->iShipId);
+
+		if (room == shipInfo->GetSelectedRoom(pos2.x, pos2.y, false))
+		{
+			return pos2;
+		}
+		else
+		{
+			return pos1;
+		}
+	}
+
+	//Vanilla method returns false in all cases when the door is forced open or locked down
+	bool HS_ContainsPoint(int loc_x, int loc_y, float scale, bool force)
+	{
+		if (!force) return ContainsPoint(loc_x, loc_y, scale);
+		bool wasForcedOpen = forcedOpen.running;
+		bool wasLockedDown = lockedDown.running;
+		forcedOpen.running = false;
+		lockedDown.running = false;
+		bool ret = ContainsPoint(loc_x, loc_y, scale);
+		forcedOpen.running = wasForcedOpen;
+		lockedDown.running = wasLockedDown;
+
+		return ret;
+	}
+}};

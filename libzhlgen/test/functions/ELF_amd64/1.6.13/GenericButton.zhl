@@ -5,13 +5,13 @@ cleanup __amd64 void GenericButton::SetHitBox(GenericButton *this, const Globals
 ".c6474900c647":  // unique sig
 cleanup __amd64 void GenericButton::Reset(GenericButton *this); // 004e1ba0 DWARF original prototype
 ".8b57084889f08b4f0c48c1f82039d6":  // unique sig
-virtual cleanup __amd64 void GenericButton::SetLocation(GenericButton *this, Point pos);
+cleanup __amd64 void GenericButton::SetLocation(GenericButton *this, Point pos);
 ".4084f640887748":  // unique sig
-virtual cleanup __amd64 void GenericButton::SetActive(GenericButton *this, bool active);
+cleanup __amd64 void GenericButton::SetActive(GenericButton *this, bool active);
 "!.4883c728e9????????90":  // unique sig
 cleanup __amd64 void GenericButton::OnLoop(GenericButton *this); // 004e1c40 DWARF original prototype
 ".8b4710440fb647":  // unique sig
-virtual cleanup __amd64 void GenericButton::MouseMove(GenericButton *this, int x, int y, bool silent);
+cleanup __amd64 void GenericButton::MouseMove(GenericButton *this, int x, int y, bool silent);
 ".55534889fb4883ec180f":  // unique sig
 cleanup __amd64 bool GenericButton::OnTouch(GenericButton *this, TouchAction action, int id, int x, int y, int initialX, int initialY); // 004e1cc0 DWARF original prototype
 ".534889fb488d7f084883c3":  // unique sig
@@ -19,11 +19,11 @@ cleanup __amd64 void GenericButton::constructor(GenericButton *this); // 004e251
 "!.f3c3662e":  // unique sig
 cleanup __amd64 void GenericButton::OnRender(GenericButton *this); // 004e5020 DWARF original prototype
 ".f3":  // unique sig
-virtual cleanup __amd64 void GenericButton::OnClick(GenericButton *this);
+cleanup __amd64 void GenericButton::OnClick(GenericButton *this);
 ".f3":  // unique sig
-virtual cleanup __amd64 void GenericButton::OnRightClick(GenericButton *this);
+cleanup __amd64 void GenericButton::OnRightClick(GenericButton *this);
 ".f3":  // unique sig
-virtual cleanup __amd64 void GenericButton::ResetPrimitives(GenericButton *this);
+cleanup __amd64 void GenericButton::ResetPrimitives(GenericButton *this);
 
 
 struct GenericButton

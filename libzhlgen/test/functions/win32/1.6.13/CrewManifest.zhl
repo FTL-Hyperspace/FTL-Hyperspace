@@ -1,0 +1,42 @@
+"578d7c240883e4f0ff77fc5589fa89e557565389cf83ec3c8b5a|578d7c240883e4f0ff77fc5589e557565389ce83ec3c8b5f":  // unique sig
+__thiscall void CrewManifest::SetPosition(CrewManifest *this, Point p);
+".55":  // non-unique sig
+__thiscall bool CrewManifest::LockWindow(CrewManifest *this);
+".57":  // non-unique sig
+__thiscall void CrewManifest::constructor(CrewManifest *this);
+".5589":  // non-unique sig
+__thiscall void CrewManifest::ClearCrew(CrewManifest *this);
+".57":  // non-unique sig
+__thiscall void CrewManifest::OnKeyDown(CrewManifest *this, SDLKey key);
+".57":  // non-unique sig
+__thiscall void CrewManifest::OnKeyUp(CrewManifest *this, SDLKey key);
+".57":  // non-unique sig
+__thiscall void CrewManifest::OnTextInput(CrewManifest *this, SDLKey key);
+".57":  // non-unique sig
+__thiscall void CrewManifest::OnTextEvent(CrewManifest *this, CEvent::TextEvent event);
+".57":  // non-unique sig
+__thiscall void CrewManifest::Update(CrewManifest *this);
+".55":  // non-unique sig
+__thiscall void CrewManifest::destructor(CrewManifest *this);
+".578d":  // non-unique sig
+__thiscall void CrewManifest::OnInit(CrewManifest *this, ShipManager *ship);
+".55":  // non-unique sig
+__thiscall void CrewManifest::Close(CrewManifest *this);
+".55":  // non-unique sig
+__thiscall void CrewManifest::Open(CrewManifest *this);
+".57":  // non-unique sig
+__thiscall void CrewManifest::MouseClick(CrewManifest *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall void CrewManifest::OnTouch(CrewManifest *this, TouchAction action, int id, int x, int y, int initialX, int initialY);
+".57":  // non-unique sig
+__thiscall void CrewManifest::OnRender(CrewManifest *this);
+".578d":  // non-unique sig
+__thiscall void CrewManifest::MouseMove(CrewManifest *this, int mX, int mY);
+"^8b811c02":  // non-unique sig
+__thiscall bool CrewManifest::PriorityPopup(CrewManifest *this);
+
+
+struct CrewManifest
+{{
+	void _HS_MouseUp(int mX, int mY);
+}};

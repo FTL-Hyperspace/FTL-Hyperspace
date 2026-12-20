@@ -1,0 +1,21 @@
+"b8c3000000c2":  // unique sig
+__thiscall int RepairStoreBox::SetInfoBox(RepairStoreBox *this, InfoBox &box, int forceSystemInfoWidth);
+".578d7c240883e4f0ff77fc5589e557565389ce8d4dcc|.bf00000000>578d7c240883e4f0ff77fc5589f8":  // non-unique sig
+__thiscall void RepairStoreBox::constructor(RepairStoreBox *this, ShipManager *ship, bool repairAll, int price);
+".578d7c240883e4f0ff77fc5589e5575389cb83c1":  // non-unique sig
+__thiscall void RepairStoreBox::OnLoop(RepairStoreBox *this);
+".578d":  // non-unique sig
+__thiscall void RepairStoreBox::Purchase(RepairStoreBox *this);
+".578d7c240883e4f0ff77fc5589e557565389cb":  // non-unique sig
+__thiscall void RepairStoreBox::OnRender(RepairStoreBox *this);
+"^558d916401":  // non-unique sig
+__thiscall void RepairStoreBox::destructor(RepairStoreBox *this);
+
+
+struct RepairStoreBox
+{{
+	RepairStoreBox(ShipManager *_ship, bool _repairAll, int _price)
+	{
+		this->constructor(_ship, _repairAll, _price);
+	}
+}};

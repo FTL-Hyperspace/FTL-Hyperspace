@@ -1,7 +1,7 @@
 "c20800908db6000000008dbf000000008b01":  // unique sig
 __thiscall void SpaceDrone::MouseMove(SpaceDrone *this, int mX, int mY); // 0041d8f0 DWARF original prototype
 ".5589e556538b750883e4f085":  // unique sig
-virtual __thiscall void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable *target);
+__thiscall void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable *target);
 ".5589e58b45088b550c5d894150895154c2":  // unique sig
 __thiscall void SpaceDrone::SetCurrentLocation(SpaceDrone *this, Pointf loc); // 0041d9f0 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b37893424e8????????8b43":  // unique sig
@@ -17,7 +17,7 @@ __thiscall Pointf SpaceDrone::GetSpeed(SpaceDrone *this); // 0041e690 DWARF orig
 ".5589e5538b0189cb83e4f08b4030":  // unique sig
 __thiscall void SpaceDrone::RandomizeStartingPosition(SpaceDrone *this); // 0041eb90 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b018b378b50":  // unique sig
-virtual __thiscall void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
+__thiscall void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
 ".578d7c240883e4f0ff77fc5589e5575383ec308b07394148":  // unique sig
 __thiscall void SpaceDrone::OnRender(SpaceDrone *this, int spaceId); // 0041ef90 DWARF original prototype
 ".5589e5538b0189cb83e4f08b401c":  // unique sig
@@ -47,7 +47,7 @@ __thiscall void SpaceDrone::UpdatePoweredDown(SpaceDrone *this); // 00426670 DWA
 ".5589e5538b4150":  // unique sig
 __thiscall void SpaceDrone::UpdateLocation(SpaceDrone *this); // 00428600 DWARF original prototype
 ".578d7c240883e4f0ff77fc5589e557565389cb81ec8c0000008b01ff":  // unique sig
-virtual __thiscall Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
+__thiscall Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
 ".5531c089e55dc24000909090909090905531c089e55dc24400909090909090908b":  // unique sig
 __thiscall bool SpaceDrone::DamageArea(SpaceDrone *this, Pointf location, Damage damage, bool forceHit); // 00722310 DWARF original prototype
 ".5531c089e55dc24400909090909090908b":  // unique sig

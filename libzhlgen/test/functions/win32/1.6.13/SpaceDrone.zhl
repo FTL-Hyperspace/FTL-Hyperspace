@@ -1,0 +1,63 @@
+"578d7c240883e4f0ff77fc5589e557565389cb83ec1c8b018b378b50":  // unique sig
+__thiscall void SpaceDrone::SetDeployed(SpaceDrone *this, bool deployed);
+".0fb681a0":  // non-unique sig
+__thiscall bool SpaceDrone::BlowingUp(SpaceDrone *this);
+".80":  // non-unique sig
+__thiscall bool SpaceDrone::UpdateExplosion(SpaceDrone *this);
+".80":  // non-unique sig
+__thiscall void SpaceDrone::Ionize(SpaceDrone *this, int amount);
+".57":  // non-unique sig
+__thiscall bool SpaceDrone::ContainsPoint(SpaceDrone *this, int mX, int mY);
+".57":  // non-unique sig
+__thiscall void SpaceDrone::UpdatePoweredDown(SpaceDrone *this);
+".^578d7c240883e4f0ff77fc5589e5575389cb83ec30":  // non-unique sig
+__thiscall void SpaceDrone::SetDestination(SpaceDrone *this, float angle, float distance);
+".578d7c240883e4f0ff77fc5589e557????????????????????????????????00":  // non-unique sig
+__thiscall float SpaceDrone::UpdateAimingAngle(SpaceDrone *this, Pointf location, float percentage, float forceDesired);
+".55????????????????????????????????83e4":  // non-unique sig
+__thiscall void SpaceDrone::UpdateLocation(SpaceDrone *this);
+".578d7c240883e4f0ff77fc5589e557565389cb81ec8c":  // non-unique sig
+__thiscall Projectile* SpaceDrone::GetNextProjectile(SpaceDrone *this);
+".^578d7c240883e4f0ff77fc5589e557565389cb????????????????????????8b":  // non-unique sig
+__thiscall void SpaceDrone::constructor(SpaceDrone* this, int iShipId, int selfId, DroneBlueprint *blueprint);
+".^5589e556538b75":  // non-unique sig
+__thiscall void SpaceDrone::SetMovementTarget(SpaceDrone *this, Targetable *target);
+
+".!030000c701(????????)":
+vtable VTableSig_SpaceDrone;
+__thiscall void SpaceDrone::destructor(SpaceDrone *this);
+[3]:
+__thiscall void SpaceDrone::OnLoop(SpaceDrone *this);
+[24]:
+__thiscall bool SpaceDrone::RecallOnJump(SpaceDrone *this);
+__thiscall bool SpaceDrone::CanBeRecovered(SpaceDrone *this);
+__thiscall void SpaceDrone::SaveState(SpaceDrone *this, int fd);
+__thiscall void SpaceDrone::LoadState(SpaceDrone *this, int fd);
+__thiscall void SpaceDrone::BlowUp(SpaceDrone *this, bool silent);
+__thiscall bool SpaceDrone::GetStunned(SpaceDrone *this);
+__thiscall void SpaceDrone::PickDestination(SpaceDrone *this);
+__thiscall void SpaceDrone::PickTarget(SpaceDrone *this);
+__thiscall bool SpaceDrone::HasTarget(SpaceDrone *this);
+__thiscall bool SpaceDrone::ValidTarget(SpaceDrone *this);
+__thiscall float SpaceDrone::GetWeaponCooldown(SpaceDrone *this);
+__thiscall void SpaceDrone::RandomizeStartingPosition(SpaceDrone *this);
+__thiscall bool SpaceDrone::HideUnderOwner(SpaceDrone *this);
+[39]:
+__thiscall void SpaceDrone::SetWeaponTarget(SpaceDrone *this, Targetable *target);
+__thiscall bool SpaceDrone::ValidTargetObject(SpaceDrone *this, Targetable *target);
+__thiscall void SpaceDrone::OnRender(SpaceDrone *this, int spaceId);
+__thiscall void SpaceDrone::RenderDrone(SpaceDrone *this);
+__thiscall std::string SpaceDrone::GetTooltip(SpaceDrone *this);
+__thiscall Pointf SpaceDrone::GetWorldCenterPoint(SpaceDrone *this);
+__thiscall void SpaceDrone::SetCurrentLocation(SpaceDrone *this, Pointf loc);
+__thiscall void SpaceDrone::MouseMove(SpaceDrone *this, int mX, int mY);
+__thiscall Pointf SpaceDrone::GetRandomTargettingPoint(SpaceDrone *this, bool valuable);
+__thiscall Globals::Ellipse SpaceDrone::GetShieldShape(SpaceDrone *this);
+__thiscall int SpaceDrone::GetSpaceId(SpaceDrone *this);
+__thiscall Pointf SpaceDrone::GetSpeed(SpaceDrone *this);
+__thiscall int SpaceDrone::GetOwnerId(SpaceDrone *this);
+__thiscall int SpaceDrone::GetSelfId(SpaceDrone *this);
+__thiscall CollisionResponse SpaceDrone::CollisionMoving(SpaceDrone *this, Pointf start, Pointf finish, Damage damage, bool raytrace);
+__thiscall bool SpaceDrone::DamageBeam(SpaceDrone *this, Pointf current, Pointf last, Damage damage);
+__thiscall bool SpaceDrone::DamageArea(SpaceDrone *this, Pointf location, Damage damage, bool forceHit);
+__thiscall CrewDrone *SpaceDrone::GetBoardingDrone(SpaceDrone *this);

@@ -1,0 +1,67 @@
+".1a5bc38d742600>|.8d4c240483e4f031":  // non-unique sig
+static cleanup __cdecl void FileHelper::deleteFile(const std::string& fileName);
+".8d4c":  // non-unique sig
+static cleanup __cdecl std::string FileHelper::getResourceFile(const std::string &resourceFile);
+".8d4c":  // non-unique sig
+static cleanup __cdecl std::string FileHelper::getUserFolder();
+".8d4c":  // non-unique sig
+static cleanup __cdecl std::string FileHelper::getSaveFile();
+".8d4c":  // non-unique sig
+static cleanup __cdecl void FileHelper::initFileHelper();
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::fileLength_orig(int fd);
+".8d4c":  // non-unique sig
+static cleanup __cdecl bool FileHelper::fileExists(const std::string& fileName);
+".8d4c":  // non-unique sig
+static cleanup __cdecl void FileHelper::renameFile(const std::string& fileName, const std::string& newName);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::createBinaryFile(const std::string& fileName);
+".a1????????a3":  // non-unique sig
+static cleanup __cdecl int FileHelper::createSaveFile();
+".a1":  // non-unique sig
+static cleanup __cdecl int FileHelper::createStatsFile();
+".55":  // non-unique sig
+static cleanup __cdecl void FileHelper::deleteSaveFile();
+".8d4c":  // non-unique sig
+static cleanup __cdecl void FileHelper::deleteAllSaveFiles();
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::getPosition(int file);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::readBinaryFile(const std::string& fileName);
+".8d4c":  // non-unique sig
+static cleanup __cdecl void FileHelper::closeBinaryFile(int file);
+".8d4c":  // non-unique sig
+static cleanup __cdecl std::string FileHelper::readString(int file);
+".8d4c":  // non-unique sig
+static cleanup __cdecl float FileHelper::readFloat(int file);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::readInteger(int file);
+".8d4c":  // non-unique sig
+static cleanup __cdecl bool FileHelper::seekPosition(int file, int pos);
+".8d4c":  // non-unique sig
+static cleanup __cdecl char* FileHelper::readBuffer(int file, int len, bool nullTerminate);
+".8d4c":  // non-unique sig
+static cleanup __cdecl void FileHelper::readData(int file, void* data, int len);
+".8d4c":  // non-unique sig
+static cleanup __cdecl bool FileHelper::writeData(int file, void* data, int len);
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::readSaveFile();
+".8d4c":  // non-unique sig
+static cleanup __cdecl int FileHelper::readStatsFile();
+".8d4c":  // non-unique sig
+static cleanup __cdecl bool FileHelper::saveFileExists();
+".8d4c":  // non-unique sig
+static cleanup __cdecl bool FileHelper::writeFloat(int file, float data);
+".8d4c240483e4f0ff71fc5589e557":  // non-unique sig
+static cleanup __cdecl bool FileHelper::writeString(int file, const std::string& data);
+"^8d4c240483e4f0ff71fc5589e556535183ec3c80":  // non-unique sig
+static cleanup __cdecl bool FileHelper::writeInt(int file, int data);
+
+
+struct FileHelper
+{{
+        static int fileLength(int fd)
+	{
+		return fileLength_orig(fd);
+	}
+}};
